@@ -477,7 +477,26 @@ function updateControls(){
   $('shadowColor').value=it.shadowColor||'#293f4b';
  }
 }
-function createText(){const it={id:'e'+(++seq),kind:'text',text:'Seu texto aqui',color:'#123b62',font:'Arial',fontSize:64,x:500,y:artH()/2,scale:1,rotation:0};state.items.push(it);state.selected=it.id;render();recordHistory();$('textValue').focus();$('textValue').select();}
+function createText(){
+ if($('newTextDialog'))return;
+ if(state.items.length>=150){toast('Limite de 150 camadas atingido.');return;}
+ const d=document.createElement('dialog');d.id='newTextDialog';d.setAttribute('aria-labelledby','newTextTitle');
+ d.innerHTML='<form id="newTextForm"><h2 id="newTextTitle">Adicionar texto</h2><p>Digite o texto que deseja inserir na arte.</p><label for="newTextDraft">Texto</label><input id="newTextDraft" type="text" maxlength="120" placeholder="Escreva aqui..." autocomplete="off" enterkeyhint="done" required><div class="new-text-actions"><button id="cancelNewText" type="button">Cancelar</button><button id="insertNewText" type="submit" disabled>Inserir na arte</button></div></form>';
+ document.body.append(d);
+ const field=$('newTextDraft'),insert=$('insertNewText'),form=$('newTextForm');
+ const close=()=>{if(d.open)d.close();d.remove();};
+ field.addEventListener('input',()=>{insert.disabled=!field.value.trim();});
+ $('cancelNewText').addEventListener('click',close);
+ d.addEventListener('cancel',ev=>{ev.preventDefault();close();});
+ form.addEventListener('submit',ev=>{
+  ev.preventDefault();const value=field.value.trim();if(!value)return;
+  if(state.items.length>=150){close();toast('Limite de 150 camadas atingido.');return;}
+  const it={id:'e'+(++seq),kind:'text',text:value,color:'#123b62',font:'Arial',fontSize:64,x:500,y:artH()/2,scale:1,rotation:0};
+  const b=boundsHalfSize(it);it.scale*=Math.min(1,450/Math.max(1,b.hx),artH()*.45/Math.max(1,b.hy));
+  close();state.items.push(it);state.selected=it.id;render();recordHistory();toast('Texto inserido na arte.');
+ });
+ try{d.showModal();field.focus({preventScroll:true});}catch(e){d.remove();toast('Não foi possível abrir o editor de texto.');}
+}
 async function loadFileAsImage(file){
  if(!file||!file.type.startsWith('image/'))throw new Error('Selecione uma imagem PNG ou JPG.');
  if(file.size>25*1024*1024)throw new Error('Imagem muito grande. Escolha arquivo de até 25 MB.');
