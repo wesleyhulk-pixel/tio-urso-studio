@@ -706,27 +706,27 @@ $('shirtCollarColor')?.addEventListener('input',ev=>{state.shirtCollarColor=ev.t
 function renderStudioView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));document.querySelectorAll('.tab').forEach(t=>{t.classList.toggle('selected',t.dataset.view===name);t.setAttribute('aria-current',t.dataset.view===name?'page':'false');});if(name==='mockup'){ $('mockControls').hidden=!rotaryProducts.has(state.product);renderMockup();}if(name==='gallery')refreshGallery();if(name==='preco')calculate();if(name==='export')updateOrientationUI();window.scrollTo({top:0,behavior:'instant'});}
 let studioView='home',studioDepth=0,studioExitAt=0;
 const studioBackButton=document.getElementById('studioBack');
-history.replaceState({studioGuard:true},'');
-history.pushState({studioView:'home',depth:0},'');
+window.history.replaceState({studioGuard:true},'');
+window.history.pushState({studioView:'home',depth:0},'');
 function switchView(name){
  if(!document.getElementById('view-'+name))return;
- if(name!==studioView){studioDepth++;history.pushState({studioView:name,depth:studioDepth},'');studioView=name;}
- studioExitAt=0;renderStudioView(name);studioBackButton.hidden=name==='home'&&studioDepth===0;
+ if(name!==studioView){studioDepth++;window.history.pushState({studioView:name,depth:studioDepth},'');studioView=name;}
+ studioExitAt=0;renderStudioView(name);if(studioBackButton)studioBackButton.hidden=name==='home'&&studioDepth===0;
 }
-function studioGoBack(){history.back();}
-studioBackButton.addEventListener('click',studioGoBack);
+function studioGoBack(){window.history.back();}
+studioBackButton?.addEventListener('click',studioGoBack);
 window.addEventListener('popstate',event=>{
  const entry=event.state;
  if(entry?.studioView){
   studioView=entry.studioView;studioDepth=entry.depth||0;studioExitAt=0;
-  renderStudioView(studioView);studioBackButton.hidden=studioView==='home'&&studioDepth===0;return;
+  renderStudioView(studioView);if(studioBackButton)studioBackButton.hidden=studioView==='home'&&studioDepth===0;return;
  }
  if(entry?.studioGuard){
   const now=Date.now();
-  if(now-studioExitAt<2000){history.back();return;}
+  if(now-studioExitAt<2000){window.history.back();return;}
   studioExitAt=now;studioView='home';studioDepth=0;
-  history.pushState({studioView:'home',depth:0},'');
-  renderStudioView('home');studioBackButton.hidden=true;
+  window.history.pushState({studioView:'home',depth:0},'');
+  renderStudioView('home');if(studioBackButton)studioBackButton.hidden=true;
   toast('Pressione novamente para sair');
  }
 });
