@@ -468,7 +468,7 @@ function updateControls(){
  $('selectionControls').classList.toggle('layer-locked',!!it.locked);
  $('selectionControls').querySelectorAll('input,select,button').forEach(el=>{el.disabled=!!it.locked;});
  $('textControls').hidden=it.kind!=='text';$('textEffects').hidden=it.kind!=='text';$('colorControl').hidden=it.kind!=='text';$('fontFamily').parentElement.hidden=it.kind!=='text';
- if(it.kind==='text'){$('textValue').value=it.text;$('textColor').value=it.color;$('fontFamily').value=it.font||'Arial';updateFontSample(it.font||'Arial');$('textColorSample').style.backgroundColor=it.color||'#123b62';$('fontSelectedName').textContent=state.customFonts[it.font]?.label||it.font||'Arial';$('fontSelectedName').style.fontFamily=`"${String(it.font||'Arial').replace(/["\\]/g,'')}",sans-serif`;}
+ if(it.kind==='text'){$('textValue').value=it.text;$('textColor').value=it.color;$('fontFamily').value=it.font||'Arial';updateFontSample(it.font||'Arial');$('textColorSample').style.backgroundColor=it.color||'#123b62';$('fontSelectedName').textContent=state.customFonts[it.font]?.label||fontLibrary[it.font]?.label||it.font||'Arial';$('fontSelectedName').style.fontFamily=`"${String(it.font||'Arial').replace(/["\\]/g,'')}",sans-serif`;}
  if(it.kind==='text'){
   $('twoToneToggle').checked=!!it.twoTone;$('textColor2').value=it.color2||'#00d3e7';
   $('outlineColor').value=it.outlineColor||'#ffffff';$('outlineSize').value=it.outlineSize||0;
@@ -724,9 +724,26 @@ function updateFontSample(family){$('fontSample').style.fontFamily=`"${String(fa
 async function requestFontLoad(family){
  try{if(document.fonts&&family){await document.fonts.load(`bold 64px "${String(family).replace(/["\\]/g,'')}"`);render();}}catch(_){render();}
 }
+const fontLibrary=Object.create(null);
+let fontDBPromise;
+function openFontDB(){
+ if(!fontDBPromise)fontDBPromise=new Promise((resolve,reject)=>{
+  const req=indexedDB.open('tio-urso-studio-fonts',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('fonts',{keyPath:'family'});
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ }).catch(err=>{fontDBPromise=null;throw err;});
+ return fontDBPromise;
+}
+async function fontDBRead(){const db=await openFontDB();return new Promise((resolve,reject)=>{const req=db.transaction('fonts','readonly').objectStore('fonts').getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function fontDBPut(entry){const db=await openFontDB();return new Promise((resolve,reject)=>{const tx=db.transaction('fonts','readwrite');tx.objectStore('fonts').put(entry);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}
+async function loadFontLibrary(){
+ try{for(const entry of await fontDBRead()){if(!/^TUS_[a-z0-9]+$/i.test(entry.family)||!entry.src)continue;try{await loadCustomFont(entry.family,entry.src);fontLibrary[entry.family]={label:entry.label,src:entry.src};}catch(_){}}
+ refreshFontOptions();if(!$('fontOverlay').hidden)fontGalleryRender();
+ }catch(err){console.warn('Biblioteca de fontes:',err);}
+}
 function refreshFontOptions(){
  for(const opt of [...fontSelector.options])if(opt.dataset.custom)opt.remove();
- for(const [family,info] of Object.entries(state.customFonts||{})){
+ for(const [family,info] of Object.entries({...fontLibrary,...state.customFonts})){
   const opt=new Option('★ '+info.label,family);opt.dataset.custom='1';fontSelector.add(opt);
  }
 }
@@ -737,20 +754,29 @@ async function loadCustomFont(family,src){
  await fontFace.load();document.fonts.add(fontFace);
 }
 $('importFont').addEventListener('click',()=>$('fontPicker').click());
+let fontImportBusy=false;
 $('fontPicker').addEventListener('change',async ev=>{
- const file=ev.target.files[0];ev.target.value='';if(!file)return;
+ const files=[...ev.target.files];ev.target.value='';if(!files.length||fontImportBusy)return;
+ fontImportBusy=true;const action=$('fontImportAction');action.disabled=true;action.textContent='Importando…';
+ let added=0,duplicates=0,failed=0;const errors=[];
  try{
-  if(!/\.(ttf|otf)$/i.test(file.name))throw new Error('Escolha uma fonte TTF ou OTF.');
-  if(file.size>2*1024*1024)throw new Error('A fonte deve ter até 2 MB.');
-  const src=await readAsDataUrl(file),family='TUS_'+Date.now().toString(36);
-  await loadCustomFont(family,src);
-  state.customFonts[family]={label:file.name.replace(/\.(ttf|otf)$/i,''),src};
-  refreshFontOptions();changeItem(it=>{it.font=family;},'font');
-  toast('Fonte importada. Salve o projeto para preservá-la.');
- }catch(err){toast('Falha na fonte: '+err.message);}
+  for(const file of files){
+   try{
+    if(!/\.(ttf|otf)$/i.test(file.name))throw new Error('Formato não suportado');
+    if(file.size>2*1024*1024)throw new Error('Limite de 2 MB por fonte');
+    const src=await readAsDataUrl(file);
+    if(Object.values(fontLibrary).some(f=>f.src===src)){duplicates++;continue;}
+    const family='TUS_'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+    const label=file.name.replace(/\.(ttf|otf)$/i,'').slice(0,90);
+    await loadCustomFont(family,src);await fontDBPut({family,label,src});fontLibrary[family]={label,src};added++;
+   }catch(err){failed++;errors.push(file.name+': '+err.message);}
+  }
+  fontCategory='Minhas fontes';$('fontSearch').value='';document.querySelectorAll('.font-category').forEach(el=>el.classList.toggle('active',el.dataset.fontCategory===fontCategory));
+  refreshFontOptions();fontGalleryRender();toast(added+' importada(s) · '+duplicates+' repetida(s) · '+failed+' falha(s)'+(failed?' — '+errors[0]:''));
+ }finally{fontImportBusy=false;action.disabled=false;action.textContent='＋ Importar fontes TTF/OTF';}
 });
 $('fontFamily').addEventListener('change',ev=>{
- const family=ev.target.value;changeItem(it=>{it.font=family;},'font');
+ const family=ev.target.value;if(!selected()||selected().kind!=='text'||selected().locked)return;if(fontLibrary[family])state.customFonts[family]={...fontLibrary[family]};changeItem(it=>{it.font=family;},'font');
  updateFontSample(family);requestFontLoad(family);
 });
 $('twoToneToggle').addEventListener('change',ev=>changeItem(it=>{it.twoTone=ev.target.checked;},'twoTone'));
@@ -1583,7 +1609,7 @@ function setBlankProject(productKey='caneca'){
  state.items=[];state.selected=null;state.bg='#ffffff';
  state.shirtZone='frente';state.shirtDesigns={};state.shirtColor='#ffffff';state.shirtTrimColor='#d9dee4';state.shirtCollarColor='#d9dee4';
  state.mugFinishColor='#ffffff';state.mockSceneChoice='madeira';state.mockSceneImage=null;
- state.mockTableStyle='madeira';state.customFonts={};customSceneImage=null;
+ state.mockTableStyle='madeira';state.customFonts={};customSceneImage=null;refreshFontOptions();
  imageCache.clear();drag=null;activeGuides=null;lastLayerSignature='';
  $('product').value=state.product;$('backgroundColor').value='#ffffff';
  $('bgColorSample').style.backgroundColor='#ffffff';
@@ -1732,7 +1758,7 @@ function openSheet(id){closeSheet();$(id).hidden=false;document.body.style.overf
 document.querySelectorAll('[data-close-sheet]').forEach(btn=>btn.addEventListener('click',closeSheet));
 overlays.forEach(id=>$(id).addEventListener('click',event=>{if(event.target===$(id))closeSheet();}));
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeSheet();});
-function fontList(){const query=$('fontSearch').value.trim().toLocaleLowerCase('pt-BR');return [...fontSelector.options].filter(opt=>(fontCategory==='Todas'||(fontCategories[opt.value]||'Divertidas')===fontCategory)&&opt.text.toLocaleLowerCase('pt-BR').includes(query));}
+function fontList(){const query=$('fontSearch').value.trim().toLocaleLowerCase('pt-BR');return [...fontSelector.options].filter(opt=>(fontCategory==='Todas'||(fontCategory==='Minhas fontes'?!!opt.dataset.custom:!opt.dataset.custom&&(fontCategories[opt.value]||'Divertidas')===fontCategory))&&opt.text.toLocaleLowerCase('pt-BR').includes(query));}
 function fontGalleryRender(){
  const box=$('fontGallery');box.replaceChildren();const list=fontList();
  if(!list.length){const msg=document.createElement('p');msg.textContent='Nenhuma fonte encontrada.';box.append(msg);return;}
@@ -1740,7 +1766,7 @@ function fontGalleryRender(){
    const name=option.value;
    const btn=document.createElement('button');btn.type='button';btn.className='font-option'+(selected()?.font===name?' active':'');
    const sample=document.createElement('span');sample.className='font-title';sample.textContent='Tio Urso';sample.style.fontFamily=`"${String(name).replace(/["\\]/g,'')}",sans-serif`;
-   const label=document.createElement('span');label.className='font-caption';label.textContent=state.customFonts[name]?.label||name;
+   const label=document.createElement('span');label.className='font-caption';label.textContent=state.customFonts[name]?.label||fontLibrary[name]?.label||name;
    btn.append(sample,label);btn.addEventListener('click',()=>{
      fontSelector.value=name;fontSelector.dispatchEvent(new Event('change',{bubbles:true}));closeSheet();toast('Fonte: '+label.textContent);
    });box.append(btn);
@@ -1750,7 +1776,7 @@ $('chooseFont').addEventListener('click',()=>{if(!selected()||selected().kind!==
 $('fontSearch').addEventListener('input',fontGalleryRender);
 document.querySelectorAll('.font-category').forEach(btn=>btn.addEventListener('click',()=>{fontCategory=btn.dataset.fontCategory;document.querySelectorAll('.font-category').forEach(b=>b.classList.toggle('active',b===btn));fontGalleryRender();}));
 $('fontImportAction').addEventListener('click',()=>{$('fontPicker').click();});
-$('fontPicker').addEventListener('change',()=>setTimeout(()=>{closeSheet();fontGalleryRender();},250));
+loadFontLibrary();
 
 // Alpha 0.9.8 — seletor de cores próprio, consistente no Android e no desktop.
 // Usa os mesmos inputs ocultos e eventos do projeto 0.9.7: não altera modelos 3D.
