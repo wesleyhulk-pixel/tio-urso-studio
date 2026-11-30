@@ -1780,17 +1780,22 @@ function composeMp4PortraitCanvas(outW,outH){
  const g=out.getContext('2d');
  g.fillStyle=state.bg||'#ffffff';g.fillRect(0,0,outW,outH);
  const scene=mockSceneCanvas;
- if(scene&&scene.width&&scene.height&&!scene.hidden){
-  const scale=Math.max(outW/scene.width,outH/scene.height);
-  const w=scene.width*scale,h=scene.height*scale;
-  g.drawImage(scene,(outW-w)/2,(outH-h)/2,w,h);
- }
+ if(scene&&!scene.hidden)window.paintTioScene(out,state.mockSceneChoice,customSceneImage,state.mockTableStyle);
  const product=!mock3dCanvas.hidden?mock3dCanvas:mock;
  if(product&&product.width&&product.height){
   const fit=Math.min(outW/product.width,outH/product.height);
-  const scale=fit*1.16*(mockZoom/100);
+  const factor=state.product==='camiseta'?1.45:1.85;
+  const scale=fit*factor*Math.min(1.1,mockZoom/100);
   const w=product.width*scale,h=product.height*scale;
-  g.drawImage(product,(outW-w)/2,(outH-h)/2,w,h);
+  const grounded=!scene.hidden&&state.mockSceneChoice!=='limpo'&&state.product!=='camiseta';
+  const dy=(outH-h)/2+(grounded?outH*.12:0);
+  if(grounded){
+   g.save();g.translate(outW/2,outH*.5+outH*.12+h*.17);
+   g.scale(1,.22);const shadow=g.createRadialGradient(0,0,0,0,0,outW*.24);
+   shadow.addColorStop(0,'rgba(0,0,0,.22)');shadow.addColorStop(1,'rgba(0,0,0,0)');
+   g.fillStyle=shadow;g.fillRect(-outW*.24,-outW*.24,outW*.48,outW*.48);g.restore();
+  }
+  g.drawImage(product,(outW-w)/2,dy,w,h);
  }
  return out;
 }
