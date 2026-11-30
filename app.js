@@ -268,6 +268,24 @@ function updateSelectionOverlay(){
  outline.style.width=(w*(it.scale||1)*rect.width/1000)+'px';
  outline.style.height=(h*(it.scale||1)*rect.height/artH())+'px';
  outline.style.transform=`translate(-50%,-50%) rotate(${it.rotation||0}deg)`;
+ // Indicador exclusivamente visual do editor, independente da rotação da alça.
+ let angleLabel=$('selectionAngleLabel');
+ if(!angleLabel){
+   angleLabel=document.createElement('span');angleLabel.id='selectionAngleLabel';
+   angleLabel.style.cssText='position:absolute;z-index:5;pointer-events:none;white-space:nowrap;transform:translateX(-50%);background:#0b2036;color:#63e3eb;border:1px solid #63e3eb;border-radius:8px;padding:4px 8px;font:bold 13px system-ui;line-height:18px;box-shadow:0 2px 6px #0003';
+   overlay.append(angleLabel);
+ }
+ const raw=Number(it.rotation)||0;
+ const angle=((raw%360)+360)%360;
+ const shown=(Math.round(angle*10)/10)%360;
+ angleLabel.textContent=String(shown).replace('.',',')+'°';
+ const radians=raw*Math.PI/180;
+ const halfW=w*(it.scale||1)*rect.width/2000;
+ const halfH=h*(it.scale||1)*rect.height/(2*artH());
+ const extentY=Math.abs(Math.sin(radians))*halfW+Math.abs(Math.cos(radians))*halfH;
+ const cx=it.x*rect.width/1000,cy=it.y*rect.height/artH();
+ angleLabel.style.left=Math.max(30,Math.min(rect.width-30,cx))+'px';
+ angleLabel.style.top=Math.max(0,Math.min(rect.height-28,cy-extentY-34))+'px';
 }
 $('quickDuplicate').addEventListener('click',duplicateLayer);
 $('quickDelete').addEventListener('click',deleteLayer);
