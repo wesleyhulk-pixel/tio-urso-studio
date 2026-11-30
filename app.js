@@ -671,6 +671,15 @@ function releaseArtPointer(ev){
      :null;
    activeGuides=null;drag=null;render();
  }else if(artPointers.size===0){
+   const target=$('mugOtherPreview'),rect=target?.getBoundingClientRect(),it=selected();
+   if(ev.type==='pointerup'&&isMug()&&state.mugHandle&&artGesture?.mode==='drag'&&artGestureChanged&&it&&rect&&rect.width&&rect.height&&ev.clientX>=rect.left&&ev.clientX<=rect.right&&ev.clientY>=rect.top&&ev.clientY<=rect.bottom){
+     const zone=mugZone()==='asa'?'corpo':'asa',oldW=product().w;
+     const moved={...it};state.items=state.items.filter(x=>x.id!==it.id);state.mugDesigns=mugSnapshot();
+     state.mugZone=zone;const d=state.mugDesigns[zone];state.items=d?.items?.map(x=>({...x}))||[];state.bg=d?.bg||'#ffffff';
+     moved.scale=(moved.scale||1)*oldW/product().w;const b=boundsHalfSize(moved);moved.scale*=Math.min(1,450/Math.max(1,b.hx),artH()*.45/Math.max(1,b.hy));
+     moved.x=500;moved.y=artH()/2;state.items.push(moved);state.selected=moved.id;
+     $('backgroundColor').value=state.bg;$('bgColorSample').style.backgroundColor=state.bg;lastLayerSignature='';updateMeasurements();finishArtGesture();toast('Camada transferida para '+zone+'.');return;
+   }
    const deselect=artGesture?.blankTap&&!artGestureChanged;
    if(deselect)state.selected=null;
    finishArtGesture();
@@ -680,7 +689,7 @@ art.addEventListener('pointerup',releaseArtPointer);
 art.addEventListener('pointercancel',releaseArtPointer);
 art.addEventListener('lostpointercapture',releaseArtPointer);
 $('smartGuidesToggle').addEventListener('change',()=>{activeGuides=null;render();});
-function compactAngle(value){if(value.trim()===''||!Number.isFinite(Number(value)))return;changeItem(it=>it.rotation=((Number(value)%360)+360)%360,'rotation');}
+function compactAngle(value){const raw=String(value).trim().replace(',','.');if(!raw||!Number.isFinite(Number(raw)))return;changeItem(it=>it.rotation=((Number(raw)%360)+360)%360,'rotation');toast('Ângulo aplicado.');}
 function changeItem(fn,key='item'){const it=selected();if(!it||it.locked)return;fn(it);render();recordHistory(key+':'+it.id);}
 $('addText').addEventListener('click',createText);$('addImage').addEventListener('click',()=>$('imagePicker').click());
 $('imagePicker').addEventListener('change',async ev=>{await addImage(ev.target.files[0]);ev.target.value='';});
