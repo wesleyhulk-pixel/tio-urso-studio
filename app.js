@@ -83,22 +83,24 @@ function storeActiveShirtArea(){
 }
 function allProjectImageItems(project){
  const images=[...(project.items||[])];
+ for(const entry of Object.values(project.mugDesigns||{}))if(Array.isArray(entry?.items))images.push(...entry.items);
  for(const entry of Object.values(project.shirtDesigns||{}))if(Array.isArray(entry?.items))images.push(...entry.items);
  return images.filter(it=>it.kind==='image'&&it.src);
 }
 function restoreShirtDesignsAfterLoad(data){
+ loadMugFields(data);
  state.shirtDesigns=cloneShirtDesigns(data.shirtDesigns||{});
  if(state.product==='camiseta'){
   // Compatibilidade com arquivos antigos: a arte em items pertence à área selecionada.
   state.shirtDesigns[state.shirtZone]={items:state.items.map(it=>({...it})),bg:state.bg};
  }
 }
-function projectForSave(){return {...state,shirtDesigns:snapshotShirtDesigns(),selected:null};}
+function projectForSave(){return {...state,...mugFields(),shirtDesigns:snapshotShirtDesigns(),selected:null};}
 const MAX_HISTORY=70;
 let history=[],historyCursor=-1,lastHistoryKey=null,lastHistoryAt=0;
 let lastLayerSignature='';
 function snapshotProject(){
- return {items:state.items.map(it=>({...it})),selected:state.selected,product:state.product,
+ return {...mugFields(),items:state.items.map(it=>({...it})),selected:state.selected,product:state.product,
  bg:state.bg,shirtZone:state.shirtZone,shirtDesigns:snapshotShirtDesigns(),shirtColor:state.shirtColor,
  shirtTrimColor:state.shirtTrimColor,shirtCollarColor:state.shirtCollarColor};
 }
@@ -107,7 +109,7 @@ function snapshotSignature(snapshot){
  const compact=snapshot.items.map(({src,...it})=>it);
  const zones=Object.fromEntries(Object.entries(snapshot.shirtDesigns||{}).map(([zone,data])=>[zone,data.items.map(({src,...it})=>it)]));
  return JSON.stringify([snapshot.product,snapshot.bg,snapshot.shirtZone,snapshot.shirtColor,
- snapshot.shirtTrimColor,snapshot.shirtCollarColor,compact,zones]);
+ snapshot.shirtTrimColor,snapshot.shirtCollarColor,compact,zones,snapshot.mugMode,snapshot.mugHandle,snapshot.mugZone,snapshot.mugHandleW,snapshot.mugHandleH,snapshot.mugDesigns]);
 }
 function updateHistoryUI(){
  const previous=historyCursor>0,following=historyCursor>=0&&historyCursor<history.length-1;
@@ -137,7 +139,7 @@ function recordHistory(key=null){
 function restoreHistory(){
  const shot=history[historyCursor]?.shot;if(!shot)return;
  state.items=shot.items.map(it=>({...it}));state.selected=shot.selected;
- state.product=shot.product;state.bg=shot.bg;state.shirtZone=shot.shirtZone;
+ state.product=shot.product;loadMugFields(shot);state.bg=shot.bg;state.shirtZone=shot.shirtZone;
  state.shirtDesigns=cloneShirtDesigns(shot.shirtDesigns||{});
  state.shirtColor=shot.shirtColor;state.shirtTrimColor=shot.shirtTrimColor;
  state.shirtCollarColor=shot.shirtCollarColor;
@@ -171,12 +173,23 @@ const exportPreview=$('exportPreview');
 const money = value => Number(value || 0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const mmtoPx = (mm,dpi=300) => Math.round(mm/25.4*dpi);
 const shirtArea = () => SHIRT_AREAS[state.shirtZone] || SHIRT_AREAS.frente;
-const product = () => state.product==='camiseta' ? shirtArea() : PRODUCTS[state.product];
+const isMug=()=>['caneca','chopp'].includes(state.product);
+const mugZone=()=>state.mugZone||'corpo';
+const mugArea=()=>({w:state.mugHandleW||80,h:state.mugHandleH||15});
+const product = () => state.product==='camiseta' ? shirtArea() : isMug()&&mugZone()==='asa'?mugArea():PRODUCTS[state.product];
+function mugSnapshot(){const d=structuredClone(state.mugDesigns||{});if(isMug())d[mugZone()]={items:state.items.map(it=>({...it})),bg:state.bg};return d;}
+function mugFields(){return {mugMode:state.mugMode||'convencional',mugHandle:!!state.mugHandle,mugZone:mugZone(),mugHandleW:state.mugHandleW||80,mugHandleH:state.mugHandleH||15,mugDesigns:mugSnapshot()};}
+function loadMugFields(d){Object.assign(state,{mugMode:d.mugMode==='360'?'360':'convencional',mugHandle:!!d.mugHandle,mugZone:d.mugZone==='asa'&&d.mugHandle?'asa':'corpo',mugHandleW:Number(d.mugHandleW)||80,mugHandleH:Number(d.mugHandleH)||15,mugDesigns:structuredClone(d.mugDesigns||{})});}
+function switchMugZone(zone){if(!isMug()||zone===mugZone()||(zone==='asa'&&!state.mugHandle))return;state.mugDesigns=mugSnapshot();state.mugZone=zone;const d=state.mugDesigns[zone];state.items=d?.items?.map(it=>({...it}))||[];state.bg=d?.bg||'#ffffff';state.selected=null;drag=null;activeGuides=null;$('backgroundColor').value=state.bg;$('bgColorSample').style.backgroundColor=state.bg;lastLayerSignature='';updateMeasurements();render();recordHistory();}
+function mugPanel(){let p=$('mugSurfacePanel');if(!p){p=document.createElement('div');p.id='mugSurfacePanel';p.style.cssText='display:grid;gap:5px;padding:6px;background:#102b42;color:white;border-radius:8px;flex-shrink:0';p.innerHTML='<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select id="mugMode"><option value="convencional">Convencional</option><option value="360">360°</option></select><label><input type="checkbox" id="mugHandle"> Personalizar asa</label></div><div id="mugHandleControls" style="display:flex;gap:5px;align-items:center;flex-wrap:wrap"><button type="button" id="mugAsa">Asa</button><input aria-label="Largura da asa em mm" id="mugW" type="number" min="5" max="300" style="width:65px"><span>×</span><input aria-label="Altura da asa em mm" id="mugH" type="number" min="5" max="300" style="width:65px"><span>mm</span></div><button type="button" id="mugCorpo">Arte geral</button><canvas id="mugOtherPreview" style="max-height:65px;max-width:100%;object-fit:contain;justify-self:center;background:white"></canvas>';const wrap=$('artCanvasWrap');wrap.parentNode.insertBefore(p,wrap);$('mugMode').onchange=e=>{state.mugMode=e.target.value;render();recordHistory()};$('mugHandle').onchange=e=>{if(!e.target.checked)switchMugZone('corpo');state.mugHandle=e.target.checked;render();recordHistory()};$('mugAsa').onclick=()=>switchMugZone('asa');$('mugCorpo').onclick=()=>switchMugZone('corpo');$('mugOtherPreview').onclick=()=>switchMugZone(mugZone()==='asa'?'corpo':'asa');for(const [id,key] of [['mugW','mugHandleW'],['mugH','mugHandleH']])$(id).onchange=e=>{const v=Number(e.target.value);if(v>=5&&v<=300){state[key]=v;updateMeasurements();render();recordHistory()}else render()};}
+p.style.display=isMug()?'grid':'none';if(!isMug())return;$('mugMode').value=state.mugMode||'convencional';$('mugHandle').checked=!!state.mugHandle;$('mugHandleControls').style.display=state.mugHandle?'flex':'none';$('mugCorpo').textContent=mugZone()==='corpo'?'✓ Arte geral':'Editar arte geral';$('mugAsa').textContent=mugZone()==='asa'?'✓ Asa':'Editar asa';$('mugW').value=mugArea().w;$('mugH').value=mugArea().h;const c=$('mugOtherPreview');c.style.display=state.mugHandle?'block':'none';if(state.mugHandle){const z=mugZone()==='asa'?'corpo':'asa',a=z==='asa'?mugArea():PRODUCTS[state.product],d=state.mugDesigns?.[z];c.width=500;c.height=Math.max(1,Math.round(500*a.h/a.w));const g=c.getContext('2d');g.fillStyle=d?.bg||'#ffffff';g.fillRect(0,0,c.width,c.height);g.scale(.5,.5);for(const it of d?.items||[])if(!it.hidden)drawElement(g,it,false);c.title='Toque para editar '+z;}}
+
 const artH = () => Math.round(1000 * product().h/product().w);
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastHandle);toastHandle=setTimeout(()=>el.classList.remove('show'),3300);}
 function updateMeasurements(){const p=product();$('dims').textContent=`${p.w} × ${p.h} mm`;$('exportSize').textContent=`${p.w} × ${p.h} mm`;$('exportPixels').textContent=`${mmtoPx(p.w)} × ${mmtoPx(p.h)} px`;}
 function updateProductSpecificUI(){
  syncProductSelector();
+ mugPanel();
  const shirtCard=$('shirtOptionsCard');
  const isShirt=state.product==='camiseta';
  if(shirtCard)shirtCard.hidden=!isShirt;
@@ -497,6 +510,7 @@ function openScenePicker(){
 async function addImage(file){if(!file)return;try{const src=await loadFileAsImage(file),img=await decodeImage(src);const w=Math.min(480,img.naturalWidth),h=w*img.naturalHeight/img.naturalWidth;const it={id:'e'+(++seq),kind:'image',src,baseW:w,baseH:h,x:500,y:artH()/2,scale:1,rotation:0};imageCache.set(it.id,img);state.items.push(it);state.selected=it.id;render();recordHistory();toast('Imagem adicionada! Arraste para mover.');}catch(e){toast(e.message);}}
 function setProduct(key){
  if(!PRODUCTS[key]||state.product===key)return;
+ if(isMug()&&mugZone()==='asa')switchMugZone('corpo');
  const wasShirt=state.product==='camiseta';
  if(wasShirt)storeActiveShirtArea();
  const oldH=artH(),prevRatio=state.items.map(it=>it.y/oldH);
@@ -1390,7 +1404,7 @@ async function gallerySaveCurrent(){
  gallerySaving=true;$('saveGalleryProject').disabled=true;
  try{
   const designs=state.product==='camiseta'?snapshotShirtDesigns():{};
-  const anyArtwork=state.items.length>0 || Object.values(designs).some(area=>area?.items?.length);
+  const anyArtwork=Object.values(state.mugDesigns||{}).some(z=>z?.items?.length)||state.items.length>0 || Object.values(designs).some(area=>area?.items?.length);
   if(!anyArtwork&&!await studioConfirm('Arte em branco','Deseja guardar esta arte mesmo sem elementos?','Guardar'))return;
   const category=galleryCategoryForProduct(state.product);
   let thumb;
@@ -1513,7 +1527,7 @@ const PROJECT_CHOICE_STEPS={
 };
 function activeViewKey(){return document.querySelector('.view.active')?.id?.replace('view-','')||'home';}
 function hasCurrentProject(){
- return state.items.length>0 || Object.values(state.shirtDesigns||{}).some(z=>z?.items?.length) || state.product!=='caneca' || state.bg.toLowerCase()!=='#ffffff'
+ return !!state.mugHandle || state.mugMode==='360' || Object.values(state.mugDesigns||{}).some(z=>z?.items?.length) || state.items.length>0 || Object.values(state.shirtDesigns||{}).some(z=>z?.items?.length) || state.product!=='caneca' || state.bg.toLowerCase()!=='#ffffff'
   || state.shirtZone!=='frente' || state.shirtColor.toLowerCase()!=='#ffffff'
   || state.shirtTrimColor.toLowerCase()!=='#d9dee4' || state.shirtCollarColor.toLowerCase()!=='#d9dee4'
   || state.mugFinishColor.toLowerCase()!=='#ffffff' || state.mockSceneChoice!=='madeira'
@@ -1521,6 +1535,7 @@ function hasCurrentProject(){
 }
 function setBlankProject(productKey='caneca'){
  activeGalleryId=null;
+ loadMugFields({});
  state.product=PRODUCTS[productKey]?productKey:'caneca';
  state.items=[];state.selected=null;state.bg='#ffffff';
  state.shirtZone='frente';state.shirtDesigns={};state.shirtColor='#ffffff';state.shirtTrimColor='#d9dee4';state.shirtCollarColor='#d9dee4';
@@ -1570,6 +1585,7 @@ function renderProjectChoiceStep(step='root'){
   btn.addEventListener('click',()=>{
    if(item.key==='caneca')renderProjectChoiceStep('caneca');
    else if(item.key==='azulejo')renderProjectChoiceStep('azulejo');
+   else if(['caneca','chopp'].includes(item.product)){const k=item.product;PROJECT_CHOICE_STEPS.mugFormat={title:'Formato da estampa',description:'Escolha a personalização do corpo.',parent:'caneca',items:[{product:k,format:'convencional',label:'Convencional',detail:'Estampa tradicional'},{product:k,format:'360',label:'360°',detail:'Arte envolvente'}]};if(item.format){startNewProject(k);state.mugMode=item.format;render();resetHistory();}else renderProjectChoiceStep('mugFormat');}
    else if(item.product)startNewProject(item.product);
    else if(item.key)startNewProject(item.key);
   });
