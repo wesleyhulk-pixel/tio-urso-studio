@@ -380,7 +380,7 @@ function endManualHandleGesture(event){
 ['pointerup','pointercancel','lostpointercapture'].forEach(type=>$('selectionOverlay').addEventListener(type,endManualHandleGesture));
 window.addEventListener('resize',()=>{if($('view-editor').classList.contains('active'))updateSelectionOverlay();});
 
-function render(){shirtArtworksCache=null;paintSurface(ctx,false);drawSmartGuides();updateControls();renderLayers();updateProductSpecificUI();queueExportPreview();updateSelectionOverlay();}
+function render(){shirtArtworksCache=null;paintSurface(ctx,false);drawSmartGuides();updateControls();renderLayers();updateProductSpecificUI();queueExportPreview();updateSelectionOverlay();window.dispatchEvent(new Event('tio-editor-render'));}
 function selected(){return state.items.find(it=>it.id===state.selected);}
 function layerName(it){return it.label || (it.kind==='text'?(it.text?.trim()||'Texto sem conteúdo').slice(0,46):'Imagem '+it.id);}
 function renderLayers(){
@@ -477,26 +477,53 @@ function updateControls(){
   $('shadowColor').value=it.shadowColor||'#293f4b';
  }
 }
-function createText(){
+function createText(){openTextComposer(false);}
+function openTextComposer(edit=false){
  if($('newTextDialog'))return;
- if(state.items.length>=150){toast('Limite de 150 camadas atingido.');return;}
+ const original=edit?selected():null;
+ if(edit&&(!original||original.kind!=='text'||original.locked)){toast('Selecione um texto desbloqueado.');return;}
+ if(!edit&&state.items.length>=150){toast('Limite de 150 camadas atingido.');return;}
+ const draft={kind:'text',text:'',color:'#123b62',font:'Arial',fontSize:64,twoTone:false,color2:'#00d3e7',outlineSize:0,outlineColor:'#ffffff',shadowBlur:0,shadowColor:'#293f4b',...original};
  const d=document.createElement('dialog');d.id='newTextDialog';d.setAttribute('aria-labelledby','newTextTitle');
- d.innerHTML='<form id="newTextForm"><h2 id="newTextTitle">Adicionar texto</h2><p>Digite o texto que deseja inserir na arte.</p><label for="newTextDraft">Texto</label><input id="newTextDraft" type="text" maxlength="120" placeholder="Escreva aqui..." autocomplete="off" enterkeyhint="done" required><div class="new-text-actions"><button id="cancelNewText" type="button">Cancelar</button><button id="insertNewText" type="submit" disabled>Inserir na arte</button></div></form>';
+ d.innerHTML='<form id="newTextForm"><div class="draft-head"><h2 id="newTextTitle"></h2><p>Prepare o texto e confira a prévia antes de confirmar.</p></div><div class="draft-scroll"><label for="newTextDraft">Texto</label><input id="newTextDraft" type="text" maxlength="120" placeholder="Escreva aqui..." autocomplete="off" required><canvas id="draftTextPreview" width="720" height="180" aria-label="Prévia do texto"></canvas><label for="draftFont">Fonte</label><select id="draftFont"></select><button id="draftImportFont" type="button">＋ Importar fontes TTF/OTF</button><small id="draftFontStatus" aria-live="polite"></small><div class="draft-grid"><label>Cor do texto<input id="draftColor" type="color"></label><label class="draft-check"><input id="draftGradient" type="checkbox"> Duas cores / degradê</label><label>Segunda cor<input id="draftColor2" type="color"></label><label>Cor do contorno<input id="draftOutlineColor" type="color"></label><label>Espessura do contorno <output id="draftOutlineValue"></output><input id="draftOutline" type="range" min="0" max="20" step="1"></label><label>Cor da sombra<input id="draftShadowColor" type="color"></label><label>Desfoque da sombra <output id="draftShadowValue"></output><input id="draftShadow" type="range" min="0" max="22" step="1"></label></div></div><div class="new-text-actions"><button id="cancelNewText" type="button">Cancelar</button><button id="insertNewText" type="submit">Inserir na arte</button></div></form>';
  document.body.append(d);
- const field=$('newTextDraft'),insert=$('insertNewText'),form=$('newTextForm');
- const close=()=>{if(d.open)d.close();d.remove();};
- field.addEventListener('input',()=>{insert.disabled=!field.value.trim();});
- $('cancelNewText').addEventListener('click',close);
- d.addEventListener('cancel',ev=>{ev.preventDefault();close();});
+ const field=$('newTextDraft'),insert=$('insertNewText'),form=$('newTextForm'),font=$('draftFont'),picker=$('fontPicker');
+ const anchor=document.createComment('fontPicker');picker.before(anchor);d.append(picker);
+ $('newTextTitle').textContent=edit?'Editar texto':'Adicionar texto';insert.textContent=edit?'Aplicar alterações':'Inserir na arte';
+ field.value=draft.text||'';
+ $('draftColor').value=draft.color||'#123b62';$('draftGradient').checked=!!draft.twoTone;$('draftColor2').value=draft.color2||'#00d3e7';
+ $('draftOutlineColor').value=draft.outlineColor||'#ffffff';$('draftOutline').value=draft.outlineSize||0;$('draftShadowColor').value=draft.shadowColor||'#293f4b';$('draftShadow').value=draft.shadowBlur||0;
+ function updateFontChoices(){const value=font.value||draft.font||'Arial';font.replaceChildren(...[...fontSelector.options].map(o=>new Option(o.text,o.value)));font.value=value;if(!font.value)font.value='Arial';}
+ function readDraft(){Object.assign(draft,{text:field.value,font:font.value||'Arial',color:$('draftColor').value,twoTone:$('draftGradient').checked,color2:$('draftColor2').value,outlineColor:$('draftOutlineColor').value,outlineSize:+$('draftOutline').value,shadowColor:$('draftShadowColor').value,shadowBlur:+$('draftShadow').value});}
+ function preview(){
+  if(!d.isConnected)return;
+  readDraft();insert.disabled=!draft.text.trim();$('draftColor2').disabled=!draft.twoTone;$('draftOutlineValue').textContent=draft.outlineSize;$('draftShadowValue').textContent=draft.shadowBlur;
+  const c=$('draftTextPreview'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.fillStyle=state.bg||'#ffffff';g.fillRect(0,0,c.width,c.height);
+  const it={...draft,text:draft.text||'Prévia do texto',x:c.width/2,y:c.height/2,rotation:0,scale:1,opacity:1,hidden:false};
+  const b=boundsHalfSize(it);it.scale=Math.min(1,320/Math.max(1,b.hx+it.outlineSize+it.shadowBlur),70/Math.max(1,b.hy+it.outlineSize+it.shadowBlur));drawElement(g,it,false);
+ }
+ function onFonts(){updateFontChoices();preview();}
+ function close(){window.removeEventListener('tio-font-options',onFonts);anchor.replaceWith(picker);if(d.open)d.close();d.remove();}
+ updateFontChoices();preview();window.addEventListener('tio-font-options',onFonts);
+ $('draftImportFont').addEventListener('click',()=>picker.click());
+ form.addEventListener('input',preview);
+ font.addEventListener('change',()=>{preview();document.fonts?.load(canvasFont(draft)).then(preview).catch(()=>{});});
+ $('cancelNewText').addEventListener('click',close);d.addEventListener('cancel',ev=>{ev.preventDefault();close();});
  form.addEventListener('submit',ev=>{
-  ev.preventDefault();const value=field.value.trim();if(!value)return;
-  if(state.items.length>=150){close();toast('Limite de 150 camadas atingido.');return;}
-  const it={id:'e'+(++seq),kind:'text',text:value,color:'#123b62',font:'Arial',fontSize:64,x:500,y:artH()/2,scale:1,rotation:0};
-  const b=boundsHalfSize(it);it.scale*=Math.min(1,450/Math.max(1,b.hx),artH()*.45/Math.max(1,b.hy));
-  close();state.items.push(it);state.selected=it.id;render();recordHistory();toast('Texto inserido na arte.');
+  ev.preventDefault();readDraft();const value=draft.text.trim();if(!value)return;
+  if(edit&&(!state.items.includes(original)||original.locked)){close();toast('O texto não está mais disponível.');return;}
+  if(!edit&&state.items.length>=150){close();toast('Limite de 150 camadas atingido.');return;}
+  if(fontLibrary[draft.font])state.customFonts[draft.font]={...fontLibrary[draft.font]};
+  if(edit){Object.assign(original,{...draft,text:value});state.selected=original.id;}
+  else{const it={...draft,id:'e'+(++seq),text:value,x:500,y:artH()/2,scale:1,rotation:0};const b=boundsHalfSize(it);it.scale*=Math.min(1,450/Math.max(1,b.hx),artH()*.45/Math.max(1,b.hy));state.items.push(it);state.selected=it.id;}
+  close();render();recordHistory();toast(edit?'Texto atualizado.':'Texto inserido na arte.');
  });
- try{d.showModal();field.focus({preventScroll:true});}catch(e){d.remove();toast('Não foi possível abrir o editor de texto.');}
+ try{d.showModal();}catch(e){close();toast('Não foi possível abrir o editor de texto.');}
 }
+window.tioEditText=()=>openTextComposer(true);
+window.tioSelected=selected;
+window.tioProduct=()=>state.product;
+window.tioRefreshSelection=updateSelectionOverlay;
 async function loadFileAsImage(file){
  if(!file||!file.type.startsWith('image/'))throw new Error('Selecione uma imagem PNG ou JPG.');
  if(file.size>25*1024*1024)throw new Error('Imagem muito grande. Escolha arquivo de até 25 MB.');
@@ -746,6 +773,7 @@ function refreshFontOptions(){
  for(const [family,info] of Object.entries({...fontLibrary,...state.customFonts})){
   const opt=new Option('★ '+info.label,family);opt.dataset.custom='1';fontSelector.add(opt);
  }
+ window.dispatchEvent(new Event('tio-font-options'));
 }
 async function readAsDataUrl(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Não foi possível ler a fonte.'));reader.readAsDataURL(file);});}
 async function loadCustomFont(family,src){
@@ -772,7 +800,7 @@ $('fontPicker').addEventListener('change',async ev=>{
    }catch(err){failed++;errors.push(file.name+': '+err.message);}
   }
   fontCategory='Minhas fontes';$('fontSearch').value='';document.querySelectorAll('.font-category').forEach(el=>el.classList.toggle('active',el.dataset.fontCategory===fontCategory));
-  refreshFontOptions();fontGalleryRender();toast(added+' importada(s) · '+duplicates+' repetida(s) · '+failed+' falha(s)'+(failed?' — '+errors[0]:''));
+  refreshFontOptions();fontGalleryRender();if($('draftFontStatus'))$('draftFontStatus').textContent=added+' importada(s) · '+duplicates+' repetida(s) · '+failed+' falha(s)';toast(added+' importada(s) · '+duplicates+' repetida(s) · '+failed+' falha(s)'+(failed?' — '+errors[0]:''));
  }finally{fontImportBusy=false;action.disabled=false;action.textContent='＋ Importar fontes TTF/OTF';}
 });
 $('fontFamily').addEventListener('change',ev=>{
