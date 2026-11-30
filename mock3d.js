@@ -28,11 +28,15 @@ function createTioMock3D(canvas){
  void main(){
    if(decalOnly>.5 && (vUv.x<0. || vUv.x>1. || vUv.y<0. || vUv.y>1.)) discard;
    vec3 col=base;
-   if(textured>.5 && (repeatU>.5 || (vUv.x>=0. && vUv.x<=1.)) && vUv.y>=0. && vUv.y<=1.) col=texture2D(tex,vUv).rgb;
+   float inkAlpha=1.0;
+   if(textured>.5 && (repeatU>.5 || (vUv.x>=0. && vUv.x<=1.)) && vUv.y>=0. && vUv.y<=1.){
+     vec4 ink=texture2D(tex,vUv);col=ink.rgb;
+     if(decalOnly>.5){inkAlpha=ink.a;if(inkAlpha<.005)discard;}
+   }
    float sideLight=1.0;
    if(textured>.5 && vUv.x>=0. && vUv.x<=1.) sideLight=.992-.06*pow(abs(vUv.x-.5)*2.,2.);
    col*=shade*sideLight;
-   float a=materialOpacity;
+   float a=materialOpacity*inkAlpha;
    if(glassMaterial>.5){
      float shine=clamp(fresnel,0.,1.);
      col=mix(vec3(.83,.87,.89),vec3(.98,.985,.99),.42+shine*.45);
@@ -277,7 +281,7 @@ function createTioMock3D(canvas){
  for(let i=0;i<src.length;i+=24){
   const n=(src[i+3]+src[i+11]+src[i+19])*rx+(src[i+5]+src[i+13]+src[i+21])*rz;
   if(n<.6)continue;
-  for(let j=0;j<3;j++){const k=i+j*8;out.push(src[k]+src[k+3]*.002,src[k+1]+src[k+4]*.002,src[k+2]+src[k+5]*.002,src[k+3],src[k+4],src[k+5],(maxY-src[k+1])/Math.max(.001,maxY-minY),(-rz*src[k]+rx*src[k+2]-minT)/Math.max(.001,maxT-minT));}
+  for(let j=0;j<3;j++){const k=i+j*8;out.push(src[k]+src[k+3]*.002,src[k+1]+src[k+4]*.002,src[k+2]+src[k+5]*.002,src[k+3],src[k+4],src[k+5],((maxY-src[k+1])/Math.max(.001,maxY-minY)-.08)/.84,1-(-rz*src[k]+rx*src[k+2]-minT)/Math.max(.001,maxT-minT));}
  }
  return upload(out);
 }
