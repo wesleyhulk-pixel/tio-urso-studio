@@ -1,5 +1,5 @@
-/* Tio Urso Studio - PWA 1.1.19. Cache seguro e isolado por versao. */
-const CACHE = 'tio-urso-studio-shell-1119c';
+/* Tio Urso Studio - PWA 1.2.1. Cache seguro e isolado por versao. */
+const CACHE = 'tio-urso-studio-shell-1201';
 const PREFIX = 'tio-urso-studio-';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
@@ -11,8 +11,11 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await Promise.allSettled(FILES.map(file => cache.add(new Request(new URL(file, self.registration.scope), {cache:'reload'}))));
-    await self.skipWaiting();
+    // A ativação de uma atualização depende da confirmação do usuário.
   })());
+});
+self.addEventListener('message', event => {
+  if(event.data?.type === 'SKIP_WAITING') event.waitUntil(self.skipWaiting());
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
