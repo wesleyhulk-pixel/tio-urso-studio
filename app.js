@@ -485,7 +485,7 @@ function openTextComposer(edit=false){
  if(!edit&&state.items.length>=150){toast('Limite de 150 camadas atingido.');return;}
  const draft={kind:'text',text:'',color:'#123b62',font:'Arial',fontSize:64,twoTone:false,color2:'#00d3e7',outlineSize:0,outlineColor:'#ffffff',shadowBlur:0,shadowColor:'#293f4b',...original};
  const d=document.createElement('dialog');d.id='newTextDialog';d.setAttribute('aria-labelledby','newTextTitle');
- d.innerHTML='<form id="newTextForm"><div class="draft-head"><h2 id="newTextTitle"></h2><p>Prepare o texto e confira a prévia antes de confirmar.</p></div><div class="draft-scroll"><label for="newTextDraft">Texto</label><input id="newTextDraft" type="text" maxlength="120" placeholder="Escreva aqui..." autocomplete="off" required><canvas id="draftTextPreview" width="720" height="180" aria-label="Prévia do texto"></canvas><label for="draftFont">Fonte</label><select id="draftFont"></select><button id="draftImportFont" type="button">＋ Importar fontes TTF/OTF</button><small id="draftFontStatus" aria-live="polite"></small><div class="draft-grid"><label>Cor do texto<input id="draftColor" type="color"></label><label class="draft-check"><input id="draftGradient" type="checkbox"> Duas cores / degradê</label><label>Segunda cor<input id="draftColor2" type="color"></label><label>Cor do contorno<input id="draftOutlineColor" type="color"></label><label>Espessura do contorno <output id="draftOutlineValue"></output><input id="draftOutline" type="range" min="0" max="20" step="1"></label><label>Cor da sombra<input id="draftShadowColor" type="color"></label><label>Desfoque da sombra <output id="draftShadowValue"></output><input id="draftShadow" type="range" min="0" max="22" step="1"></label></div></div><div class="new-text-actions"><button id="cancelNewText" type="button">Cancelar</button><button id="insertNewText" type="submit">Inserir na arte</button></div></form>';
+ d.innerHTML='<form id="newTextForm"><div class="draft-head"><h2 id="newTextTitle"></h2><p>Prepare o texto e confira a prévia antes de confirmar.</p></div><div class="draft-scroll"><label for="newTextDraft">Texto</label><input id="newTextDraft" type="text" maxlength="120" placeholder="Escreva aqui..." autocomplete="off" required><canvas id="draftTextPreview" width="720" height="180" aria-label="Prévia do texto"></canvas><label for="draftChooseFont">Fonte</label><select id="draftFont" hidden></select><button id="draftChooseFont" type="button" aria-expanded="false"><span id="draftSelectedFont"></span><span>Explorar fontes ›</span></button><section id="draftFontGalleryPanel" hidden aria-label="Galeria de fontes"><div class="draft-font-tabs"><button type="button" data-draft-font-category="Convencionais">Convencionais</button><button type="button" data-draft-font-category="Divertidas">Divertidas</button><button type="button" data-draft-font-category="Formais">Formais</button><button type="button" data-draft-font-category="Minhas fontes">Minhas fontes</button></div><input id="draftFontSearch" type="search" placeholder="Buscar fonte pelo nome..." aria-label="Buscar fontes"><div id="draftFontGallery"></div><button id="draftImportFont" type="button">＋ Importar fontes TTF/OTF</button><small id="draftFontStatus" aria-live="polite"></small></section><div class="draft-grid"><label>Cor do texto<input id="draftColor" type="color"></label><label class="draft-check"><input id="draftGradient" type="checkbox"> Duas cores / degradê</label><label>Segunda cor<input id="draftColor2" type="color"></label><label>Cor do contorno<input id="draftOutlineColor" type="color"></label><label>Espessura do contorno <output id="draftOutlineValue"></output><input id="draftOutline" type="range" min="0" max="20" step="1"></label><label>Cor da sombra<input id="draftShadowColor" type="color"></label><label>Desfoque da sombra <output id="draftShadowValue"></output><input id="draftShadow" type="range" min="0" max="22" step="1"></label></div></div><div class="new-text-actions"><button id="cancelNewText" type="button">Cancelar</button><button id="insertNewText" type="submit">Inserir na arte</button></div></form>';
  document.body.append(d);
  const field=$('newTextDraft'),insert=$('insertNewText'),form=$('newTextForm'),font=$('draftFont'),picker=$('fontPicker');
  const anchor=document.createComment('fontPicker');picker.before(anchor);d.append(picker);
@@ -493,16 +493,36 @@ function openTextComposer(edit=false){
  field.value=draft.text||'';
  $('draftColor').value=draft.color||'#123b62';$('draftGradient').checked=!!draft.twoTone;$('draftColor2').value=draft.color2||'#00d3e7';
  $('draftOutlineColor').value=draft.outlineColor||'#ffffff';$('draftOutline').value=draft.outlineSize||0;$('draftShadowColor').value=draft.shadowColor||'#293f4b';$('draftShadow').value=draft.shadowBlur||0;
+ let draftCategory='Convencionais';
+ const fontPanel=$('draftFontGalleryPanel'),fontButton=$('draftChooseFont'),fontSearch=$('draftFontSearch');
  function updateFontChoices(){const value=font.value||draft.font||'Arial';font.replaceChildren(...[...fontSelector.options].map(o=>new Option(o.text,o.value)));font.value=value;if(!font.value)font.value='Arial';}
+ function paintFontCards(){
+  const chosen=$('draftSelectedFont');chosen.textContent=font.selectedOptions[0]?.text||'Arial';chosen.style.fontFamily=font.value;
+  if(fontPanel.hidden)return;
+  const list=$('draftFontGallery');list.replaceChildren();
+  const query=fontSearch.value.trim().toLocaleLowerCase('pt-BR');
+  for(const tab of fontPanel.querySelectorAll('[data-draft-font-category]'))tab.setAttribute('aria-pressed',String(tab.dataset.draftFontCategory===draftCategory));
+  for(const option of fontSelector.options){
+   if(fontGroup(option)!==draftCategory||!option.text.toLocaleLowerCase('pt-BR').includes(query))continue;
+   const card=document.createElement('button');card.type='button';card.className='draft-font-card';card.setAttribute('aria-pressed',String(option.value===font.value));
+   const sample=document.createElement('span');sample.className='draft-font-sample';sample.textContent=field.value.trim()||'Tio Urso';sample.style.fontFamily=option.value;
+   const label=document.createElement('span');label.className='draft-font-name';label.textContent=option.text;
+   card.append(sample,label);card.onclick=()=>{font.value=option.value;preview();fontPanel.hidden=true;fontButton.setAttribute('aria-expanded','false');document.fonts?.load(canvasFont(draft)).then(preview).catch(()=>{});};list.append(card);
+  }
+  if(!list.children.length){const note=document.createElement('p');note.textContent=draftCategory==='Minhas fontes'?'Nenhuma fonte importada encontrada.':'Nenhuma fonte encontrada.';list.append(note);}
+ }
+ fontButton.onclick=()=>{fontPanel.hidden=!fontPanel.hidden;fontButton.setAttribute('aria-expanded',String(!fontPanel.hidden));if(!fontPanel.hidden){const opt=[...fontSelector.options].find(o=>o.value===font.value);draftCategory=opt?fontGroup(opt):'Convencionais';fontSearch.value='';paintFontCards();}};
+ fontPanel.querySelectorAll('[data-draft-font-category]').forEach(tab=>tab.onclick=()=>{draftCategory=tab.dataset.draftFontCategory;fontSearch.value='';paintFontCards();});
+ fontSearch.addEventListener('input',ev=>{ev.stopPropagation();paintFontCards();});
  function readDraft(){Object.assign(draft,{text:field.value,font:font.value||'Arial',color:$('draftColor').value,twoTone:$('draftGradient').checked,color2:$('draftColor2').value,outlineColor:$('draftOutlineColor').value,outlineSize:+$('draftOutline').value,shadowColor:$('draftShadowColor').value,shadowBlur:+$('draftShadow').value});}
  function preview(){
   if(!d.isConnected)return;
-  readDraft();insert.disabled=!draft.text.trim();$('draftColor2').disabled=!draft.twoTone;$('draftOutlineValue').textContent=draft.outlineSize;$('draftShadowValue').textContent=draft.shadowBlur;
+  readDraft();paintFontCards();insert.disabled=!draft.text.trim();$('draftColor2').disabled=!draft.twoTone;$('draftOutlineValue').textContent=draft.outlineSize;$('draftShadowValue').textContent=draft.shadowBlur;
   const c=$('draftTextPreview'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.fillStyle=state.bg||'#ffffff';g.fillRect(0,0,c.width,c.height);
   const it={...draft,text:draft.text||'Prévia do texto',x:c.width/2,y:c.height/2,rotation:0,scale:1,opacity:1,hidden:false};
   const b=boundsHalfSize(it);it.scale=Math.min(1,320/Math.max(1,b.hx+it.outlineSize+it.shadowBlur),70/Math.max(1,b.hy+it.outlineSize+it.shadowBlur));drawElement(g,it,false);
  }
- function onFonts(){updateFontChoices();preview();}
+ function onFonts(){updateFontChoices();if(!fontPanel.hidden&&fontImportBusy)draftCategory='Minhas fontes';preview();}
  function close(){window.removeEventListener('tio-font-options',onFonts);anchor.replaceWith(picker);if(d.open)d.close();d.remove();}
  updateFontChoices();preview();window.addEventListener('tio-font-options',onFonts);
  $('draftImportFont').addEventListener('click',()=>picker.click());
@@ -1779,14 +1799,15 @@ const fontCategories = {
  'Kalam':'Manuscritas','Abril Fatface':'Elegantes','Russo One':'Fortes','Caveat':'Manuscritas',
  'Indie Flower':'Manuscritas'
 };
-let fontCategory='Todas';
+function fontGroup(option){if(option.dataset.custom)return 'Minhas fontes';if(['Arial','Georgia','Verdana','Impact','Trebuchet MS','Courier New','Times New Roman','Anton','Bebas Neue','Oswald','Montserrat'].includes(option.value))return 'Convencionais';return fontCategories[option.value]==='Elegantes'?'Formais':'Divertidas';}
+let fontCategory='Convencionais';
 const overlays=['fontOverlay','colorOverlay'];
 function closeSheet(){overlays.forEach(id=>$(id).hidden=true);document.body.style.overflow='';}
 function openSheet(id){closeSheet();$(id).hidden=false;document.body.style.overflow='hidden';}
 document.querySelectorAll('[data-close-sheet]').forEach(btn=>btn.addEventListener('click',closeSheet));
 overlays.forEach(id=>$(id).addEventListener('click',event=>{if(event.target===$(id))closeSheet();}));
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeSheet();});
-function fontList(){const query=$('fontSearch').value.trim().toLocaleLowerCase('pt-BR');return [...fontSelector.options].filter(opt=>(fontCategory==='Todas'||(fontCategory==='Minhas fontes'?!!opt.dataset.custom:!opt.dataset.custom&&(fontCategories[opt.value]||'Divertidas')===fontCategory))&&opt.text.toLocaleLowerCase('pt-BR').includes(query));}
+function fontList(){const query=$('fontSearch').value.trim().toLocaleLowerCase('pt-BR');return [...fontSelector.options].filter(opt=>fontGroup(opt)===fontCategory&&opt.text.toLocaleLowerCase('pt-BR').includes(query));}
 function fontGalleryRender(){
  const box=$('fontGallery');box.replaceChildren();const list=fontList();
  if(!list.length){const msg=document.createElement('p');msg.textContent='Nenhuma fonte encontrada.';box.append(msg);return;}
@@ -1800,7 +1821,7 @@ function fontGalleryRender(){
    });box.append(btn);
  }
 }
-$('chooseFont').addEventListener('click',()=>{if(!selected()||selected().kind!=='text'){toast('Selecione um texto primeiro.');return;}fontCategory='Todas';$('fontSearch').value='';document.querySelectorAll('.font-category').forEach(el=>el.classList.toggle('active',el.dataset.fontCategory===fontCategory));fontGalleryRender();openSheet('fontOverlay');});
+$('chooseFont').addEventListener('click',()=>{if(!selected()||selected().kind!=='text'){toast('Selecione um texto primeiro.');return;}fontCategory='Convencionais';$('fontSearch').value='';document.querySelectorAll('.font-category').forEach(el=>el.classList.toggle('active',el.dataset.fontCategory===fontCategory));fontGalleryRender();openSheet('fontOverlay');});
 $('fontSearch').addEventListener('input',fontGalleryRender);
 document.querySelectorAll('.font-category').forEach(btn=>btn.addEventListener('click',()=>{fontCategory=btn.dataset.fontCategory;document.querySelectorAll('.font-category').forEach(b=>b.classList.toggle('active',b===btn));fontGalleryRender();}));
 $('fontImportAction').addEventListener('click',()=>{$('fontPicker').click();});
