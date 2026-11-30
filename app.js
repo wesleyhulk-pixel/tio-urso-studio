@@ -611,7 +611,7 @@ art.addEventListener('pointerdown',ev=>{
  if(artPointers.size===1){
    artGestureChanged=false;
    const hit=itemAt(pt);
-   if(hit)state.selected=hit.id;
+   state.selected=hit?hit.id:null;
    const it=selected();
    artGesture={mode:hit&&!hit.locked?'drag':'pending',id:it?.id||null,
      pointerId:ev.pointerId,startPt:pt,startX:it?.x||0,startY:it?.y||0,
@@ -653,7 +653,9 @@ art.addEventListener('pointermove',ev=>{
  }
  if(artPointers.size===1 && g.mode==='drag' && g.pointerId===ev.pointerId){
    const dx=pt.x-g.startPt.x,dy=pt.y-g.startPt.y;
-   if(Math.hypot(dx,dy)<.3&&!g.moved)return;
+   const rect=art.getBoundingClientRect();
+   if(!g.moved&&Math.hypot(dx*rect.width/1000,dy*rect.height/artH())<8)return;
+   if(!g.moved){g.startPt=pt;g.startX=it.x;g.startY=it.y;g.moved=true;return;}
    it.x=g.startX+dx;it.y=g.startY+dy;
    g.moved=true;artGestureChanged=true;
    drag={id:it.id,pointerId:ev.pointerId};
@@ -675,7 +677,7 @@ function releaseArtPointer(ev){
    const target=$('mugOtherPreview'),rect=target?.getBoundingClientRect(),it=selected();
    if(ev.type==='pointerup'&&artGestureChanged&&artGesture?.mode==='drag'&&it){
      const ar=art.getBoundingClientRect(),over=rect&&rect.width&&rect.height&&ev.clientY>=rect.top-12&&ev.clientY<=rect.bottom+12&&ev.clientX>=rect.left-12&&ev.clientX<=rect.right+12;
-     if(isMug()&&state.mugHandle&&(over||it.y<0&&ev.clientY<ar.top)){moveMugLayer();finishArtGesture();return;}
+     if(isMug()&&state.mugHandle&&over){moveMugLayer();finishArtGesture();return;}
      it.x=Math.max(0,Math.min(1000,it.x));it.y=Math.max(0,Math.min(artH(),it.y));
    }
    const deselect=artGesture?.blankTap&&!artGestureChanged;
