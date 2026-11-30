@@ -666,6 +666,7 @@ art.addEventListener('pointerup',releaseArtPointer);
 art.addEventListener('pointercancel',releaseArtPointer);
 art.addEventListener('lostpointercapture',releaseArtPointer);
 $('smartGuidesToggle').addEventListener('change',()=>{activeGuides=null;render();});
+function compactAngle(value){if(value.trim()===''||!Number.isFinite(Number(value)))return;changeItem(it=>it.rotation=((Number(value)%360)+360)%360,'rotation');}
 function changeItem(fn,key='item'){const it=selected();if(!it||it.locked)return;fn(it);render();recordHistory(key+':'+it.id);}
 $('addText').addEventListener('click',createText);$('addImage').addEventListener('click',()=>$('imagePicker').click());
 $('imagePicker').addEventListener('change',async ev=>{await addImage(ev.target.files[0]);ev.target.value='';});
