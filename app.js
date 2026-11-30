@@ -1236,9 +1236,9 @@ async function exportMockupMp4(){
  }finally{updateMockAngle(startAngle);release();}
 }
 $('exportMockupMp4')?.addEventListener('click',exportMockupMp4);
-$('clearArtwork')?.addEventListener('click',()=>{
+$('clearArtwork')?.addEventListener('click',async()=>{
  if(!state.items.length){toast('Nenhuma arte para excluir.');return;}
- if(!window.confirm('Excluir toda a arte atual? Esta ação remove os elementos do projeto atual.'))return;
+ if(!await studioConfirm('Limpar a arte?','Todos os elementos do projeto atual serão removidos.','Limpar arte',true))return;
  state.items=[];state.selected=null;drag=null;activeGuides=null;lastLayerSignature='';
  render();
  if($('view-mockup').classList.contains('active'))renderMockup();
@@ -1311,6 +1311,19 @@ $('projectPicker').addEventListener('change',async ev=>{const file=ev.target.fil
 const GALLERY_CATEGORIES={caneca:'Caneca de café',chopp:'Caneca de chopp',camiseta:'Camiseta',squeeze:'Squeeze',azulejo:'Azulejo'};
 let currentGalleryFilter='all';
 let galleryDbPromise=null;
+let galleryRefreshToken=0, gallerySaving=false;
+function studioConfirm(title,message,action='Confirmar',danger=false){
+ return new Promise(resolve=>{
+  if(document.getElementById('studioActionConfirm')){resolve(false);return;}
+  const d=document.createElement('dialog');d.id='studioActionConfirm';
+  d.style.cssText='box-sizing:border-box;width:min(90vw,400px);max-height:85dvh;overflow:auto;border:1px solid #28556b;border-radius:24px;padding:24px;background:#0b2036;color:#f4fbff;box-shadow:0 20px 70px #0007;font:15px system-ui;text-align:center';
+  d.innerHTML='<style>#studioActionConfirm::backdrop{background:#061426b8;backdrop-filter:blur(4px)}</style><img src="mascote-header.png" alt="" style="width:64px;height:64px;object-fit:contain"><p style="color:#63e3eb;font-weight:700;letter-spacing:1px">TIO URSO STUDIO</p><h2 id="studioActionTitle" style="font-size:23px"></h2><p id="studioActionMessage" style="color:#c7d7e5;line-height:1.5"></p><div style="display:flex;gap:10px;margin-top:24px"><button type="button" data-cancel style="flex:1;padding:14px;border:1px solid #52677a;border-radius:12px;background:transparent;color:white">Cancelar</button><button type="button" data-confirm style="flex:1;padding:14px;border:0;border-radius:12px;font-weight:700"></button></div>';
+  d.setAttribute('aria-labelledby','studioActionTitle');d.setAttribute('aria-describedby','studioActionMessage');
+  d.querySelector('h2').textContent=title;d.querySelector('#studioActionMessage').textContent=message;
+  const yes=d.querySelector('[data-confirm]'),no=d.querySelector('[data-cancel]');yes.textContent=action;yes.style.background=danger?'#b83248':'#63e3eb';yes.style.color=danger?'white':'#0b2036';
+  const finish=value=>{d.remove();resolve(value);};yes.onclick=()=>finish(true);no.onclick=()=>finish(false);d.addEventListener('cancel',e=>{e.preventDefault();finish(false);});document.body.append(d);try{d.showModal();no.focus();}catch(e){finish(false);}
+ });
+}
 function galleryCategoryForProduct(key){return String(key||'').startsWith('azulejo')?'azulejo':key;}
 function openGalleryDb(){
  if(galleryDbPromise)return galleryDbPromise;
@@ -1351,10 +1364,12 @@ async function galleryGetAll(){
 }
 function galleryCategoryLabel(productKey){return GALLERY_CATEGORIES[galleryCategoryForProduct(productKey)]||'Arte';}
 async function gallerySaveCurrent(){
+ if(gallerySaving)return;
+ gallerySaving=true;$('saveGalleryProject').disabled=true;
  try{
   const designs=state.product==='camiseta'?snapshotShirtDesigns():{};
   const anyArtwork=state.items.length>0 || Object.values(designs).some(area=>area?.items?.length);
-  if(!anyArtwork&&!window.confirm('Sua arte ainda está em branco. Deseja guardá-la na galeria mesmo assim?'))return;
+  if(!anyArtwork&&!await studioConfirm('Arte em branco','Deseja guardar esta arte mesmo sem elementos?','Guardar'))return;
   const category=galleryCategoryForProduct(state.product);
   let thumb;
   if(state.product==='camiseta'){
@@ -1370,10 +1385,10 @@ async function gallerySaveCurrent(){
   await galleryPut({id,product:state.product,category,savedAt:now,thumbnail:thumb,project});
   toast(`${galleryCategoryLabel(state.product)} guardada na galeria!`);
   await refreshGallery();
- }catch(e){toast('Não foi possível guardar: '+e.message);}
+ }catch(e){toast('Não foi possível guardar: '+e.message);}finally{gallerySaving=false;$('saveGalleryProject').disabled=false;}
 }
 async function galleryRestore(entry){
- if(hasCurrentProject()&&!window.confirm('Abrir esta arte da galeria? O projeto que está no Editor será substituído. Salve-o primeiro se desejar mantê-lo.'))return;
+ if(hasCurrentProject()&&!await studioConfirm('Abrir esta arte?','O projeto atual será substituído. Salve-o primeiro se desejar mantê-lo.','Abrir arte'))return;
  try{
   const data=entry.project;
   if(data.version!==1||!PRODUCTS[data.product]||!Array.isArray(data.items))throw new Error('Projeto incompatível.');
@@ -1404,7 +1419,7 @@ function addGalleryCard(entry){
  const open=document.createElement('button');open.type='button';open.textContent='Abrir';open.setAttribute('aria-label','Abrir '+label.textContent);open.addEventListener('click',()=>galleryRestore(entry));
  const remove=document.createElement('button');remove.type='button';remove.textContent='Excluir';remove.className='delete';remove.setAttribute('aria-label','Excluir '+label.textContent);
  remove.addEventListener('click',async()=>{
-  if(!window.confirm('Excluir esta arte da galeria? Esta ação não pode ser desfeita.'))return;
+  if(!await studioConfirm('Excluir esta arte?','Esta arte será removida da galeria. Esta ação não poderá ser desfeita.','Excluir arte',true))return;
   try{await galleryDelete(entry.id);await refreshGallery();toast('Arte excluída da galeria.');}catch(e){toast('Falha ao excluir: '+e.message);}
  });
  actions.append(open,remove);footer.append(label,actions);card.append(preview,footer);
@@ -1413,19 +1428,20 @@ function addGalleryCard(entry){
 async function refreshGallery(){
  const grid=$('gallerySavedGrid');const empty=$('galleryEmpty');
  if(!grid||!empty)return;
- grid.textContent='';empty.hidden=true;
+ const token=++galleryRefreshToken;empty.hidden=true;
  document.querySelectorAll('[data-gallery-filter]').forEach(el=>el.classList.toggle('active',el.dataset.galleryFilter===currentGalleryFilter));
  try{
   const items=await galleryGetAll();
+  if(token!==galleryRefreshToken)return;
+  grid.replaceChildren();
   const filtered=items.filter(item=>currentGalleryFilter==='all'||item.category===currentGalleryFilter);
   filtered.forEach(entry=>grid.appendChild(addGalleryCard(entry)));
   empty.hidden=filtered.length!==0;
- }catch(e){empty.hidden=false;empty.querySelector('p').textContent='O armazenamento do navegador não está disponível. Continue usando o botão Salvar projeto para baixar um arquivo JSON.';}
+ }catch(e){if(token!==galleryRefreshToken)return;grid.replaceChildren();empty.hidden=false;empty.querySelector('p').textContent='O armazenamento do navegador não está disponível. Continue usando o botão Salvar projeto para baixar um arquivo JSON.';}
 }
 function showGallery(category='all'){
  currentGalleryFilter=category;
  switchView('gallery');
- refreshGallery();
 }
 $('saveGalleryProject').addEventListener('click',gallerySaveCurrent);
 $('galleryShowAll').addEventListener('click',()=>showGallery());
