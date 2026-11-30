@@ -1794,7 +1794,7 @@ function composeMp4PortraitCanvas(outW,outH){
  const product=!mock3dCanvas.hidden?mock3dCanvas:mock;
  if(product&&product.width&&product.height){
   const fit=Math.min(outW/product.width,outH/product.height);
-  const factor=state.product==='camiseta'?1.45:1.85;
+  const factor=state.product==='camiseta'?2.55:1.85;
   const scale=fit*factor*Math.min(1.1,mockZoom/100);
   const w=product.width*scale,h=product.height*scale;
   const grounded=!scene.hidden&&state.mockSceneChoice!=='limpo'&&state.product!=='camiseta';
