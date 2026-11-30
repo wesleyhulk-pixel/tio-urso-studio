@@ -1809,14 +1809,27 @@ function composeMp4PortraitCanvas(outW,outH){
  }
  return out;
 }
-function composePortraitMockupCanvas(outW=1080,outH=1512){
- const out=document.createElement('canvas');
- out.width=outW;
- out.height=outH;
+function composePortraitMockupCanvas(outW=1080,outH=1920){
+ if(!mock3dCanvas.hidden)return composeMp4PortraitCanvas(outW,outH);
+ const out=document.createElement('canvas');out.width=outW;out.height=outH;
  const g=out.getContext('2d');
- drawStageCover(g, mockSceneCanvas, out.width, out.height);
- if(!mock3dCanvas.hidden) drawStageCover(g, mock3dCanvas, out.width, out.height);
- else drawStageCover(g, mock, out.width, out.height);
+ g.fillStyle=state.bg||'#ffffff';g.fillRect(0,0,outW,outH);
+ window.paintTioScene?.(out,state.mockSceneChoice,customSceneImage,state.mockTableStyle);
+ if(state.product.startsWith('azulejo')){
+  const w=outW*Math.min(.88,.80*mockZoom/100),x=(outW-w)/2;
+  const y=outH*.68-w/2, inset=w*.019;
+  g.save();g.shadowColor='rgba(25,52,69,.25)';g.shadowBlur=w*.045;g.shadowOffsetY=w*.025;
+  g.fillStyle='#d7e2e9';roundPath(g,x,y,w,w,w*.026);g.fill();g.restore();
+  g.save();roundPath(g,x+inset,y+inset,w-2*inset,w-2*inset,w*.013);g.clip();
+  g.fillStyle='#fff';g.fillRect(x,y,w,w);
+  g.drawImage(artworkCanvas(1000,artH(),false),x+inset,y+inset,w-2*inset,w-2*inset);g.restore();
+  g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=w*.018;roundPath(g,x+inset,y+inset,w-2*inset,w-2*inset,w*.013);g.stroke();
+ }else{
+  // Fallback 2D: recorta apenas as laterais do palco, sem deformar.
+  const scale=Math.min(outW*1.65/mock.width,outH/mock.height);
+  const w=mock.width*scale,h=mock.height*scale;
+  g.drawImage(mock,(outW-w)/2,(outH-h)/2,w,h);
+ }
  return out;
 }
 mockAngleInput.addEventListener('input',e=>updateMockAngle(e.target.value));
