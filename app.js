@@ -261,8 +261,8 @@ function drawSmartGuides(){
 function updateSelectionOverlay(){
  const it=selected();
  const toolbar=$('quickLayerTools'),overlay=$('selectionOverlay'),outline=$('selectionOutline');
- toolbar.hidden=!it;
- overlay.hidden=!it||!!it.hidden||!!it.locked;
+ if(toolbar.hidden!==!it)toolbar.hidden=!it;
+ const hideOverlay=!it||!!it.hidden||!!it.locked;if(overlay.hidden!==hideOverlay)overlay.hidden=hideOverlay;
  if(!it){$('quickOpacityPanel').hidden=true;$('quickOpacity').setAttribute('aria-expanded','false');return;}
  $('quickLock').setAttribute('aria-pressed',String(!!it.locked));
  $('quickLock').setAttribute('aria-label',it.locked?'Desbloquear camada':'Bloquear camada');
@@ -538,7 +538,7 @@ function setShirtZone(zone){
  if(document.getElementById('view-mockup')?.classList.contains('active'))renderMockup();
 }
 function pointerCoord(ev){const r=art.getBoundingClientRect();return {x:(ev.clientX-r.left)/r.width*1000,y:(ev.clientY-r.top)/r.height*artH()};}
-function itemAt(pt){for(let i=state.items.length-1;i>=0;i--){const it=state.items[i];if(it.hidden||it.locked)continue;const {w,h}=itemDimensions(it),r=-(it.rotation||0)*Math.PI/180,dx=pt.x-it.x,dy=pt.y-it.y,s=it.scale||1;const lx=(dx*Math.cos(r)-dy*Math.sin(r))/s,ly=(dx*Math.sin(r)+dy*Math.cos(r))/s;if(Math.abs(lx)<=w/2+13&&Math.abs(ly)<=h/2+13)return it;}return null;}
+function itemAt(pt){for(let i=state.items.length-1;i>=0;i--){const it=state.items[i];if(it.hidden||it.locked)continue;const {w,h}=itemDimensions(it),r=-(it.rotation||0)*Math.PI/180,dx=pt.x-it.x,dy=pt.y-it.y,s=it.scale||1;const lx=(dx*Math.cos(r)-dy*Math.sin(r))/s,ly=(dx*Math.sin(r)+dy*Math.cos(r))/s;const rect=art.getBoundingClientRect(),pad=(it.kind==='text'?10:6)*1000/Math.max(1,rect.width)/s;if(Math.abs(lx)<=w/2+pad&&Math.abs(ly)<=h/2+pad)return it;}return null;}
 // Referências do Canva: centro da página e as quatro bordas da arte.
 // O cálculo usa o retângulo delimitador visível, inclusive quando a imagem está rotacionada.
 function boundsHalfSize(it){
