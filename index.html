@@ -23,7 +23,7 @@
  <script src="intro-pwa.js?v=1119" defer></script>
  <script src="mock3d.js?v=1116" defer></script>
  <script src="tio-mp4.js?v=1180" defer></script>
- <script src="app.js?v=1200" defer></script>
+ <script src="app.js?v=1200b" defer></script>
 
 <style id="pwa-intro-style">
  #pwaIntro{position:fixed;inset:0;z-index:2147483000;background:#030b18;color:white;overflow:hidden;isolation:isolate;touch-action:pan-y;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -47,7 +47,7 @@
 .studio-technical p{margin:10px 0 0}
 @media(prefers-reduced-motion:reduce){.studio-nav .tab,.mockup-actions-grid .btn{transition:none}}
 </style>
-</head>
+<style>#studioBack{flex:none;width:40px;height:40px;display:grid;place-items:center;background:#ffffff12;color:#fff;border:1px solid #ffffff35;border-radius:12px;padding:0}#studioBack[hidden]{display:none!important}</style></head>
 <body>
  <div id="pwaIntro" role="dialog" aria-modal="true" aria-label="Abertura do Tio Urso Studio">
    <canvas id="pwaIntroCanvas" width="540" height="960" role="img" aria-label="Um tapão diagonal de urso rasga a tela e revela Tio Urso Oficial Studio"></canvas>
@@ -56,7 +56,7 @@
  <script>setTimeout(function(){var x=document.getElementById('pwaIntro');if(x)x.remove()},8000)</script>
 
  <header class="topbar">
-   <div class="header-inner"><div class="brand-symbol" aria-hidden="true"><img src="mascote-header.png?v=1180" alt=""></div><div class="brand-name"><strong>Tio Urso <span>Studio</span></strong><small>SEU ESTÚDIO CRIATIVO NO BOLSO</small></div><span class="alpha-pill">ALPHA 1.2.0</span></div>
+   <div class="header-inner"><button id="studioBack" type="button" aria-label="Voltar à tela anterior" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="brand-symbol" aria-hidden="true"><img src="mascote-header.png?v=1180" alt=""></div><div class="brand-name"><strong>Tio Urso <span>Studio</span></strong><small>SEU ESTÚDIO CRIATIVO NO BOLSO</small></div><span class="alpha-pill">ALPHA 1.2.0</span></div>
  </header>
  <div class="app-layout">
   <main class="shell">
