@@ -230,7 +230,7 @@ function paintSurface(target,selection=false){
 function drawGuideLine(type,coord,vertical){
  const H=artH(),color=type==='center'?'#00a8d6':'#e13e52';
  ctx.save();ctx.strokeStyle='#ffffff';ctx.lineWidth=6;ctx.setLineDash([]);
- ctx.beginPath();if(vertical){ctx.moveTo(coord,0);ctx.lineTo(coord,H);}else{ctx.moveTo(0,coord);ctx.lineTo(1000,coord);}ctx.stroke();
+ ctx.beginPath();if(vertical){ctx.moveTo(Math.max(3,Math.min(997,coord)),0);ctx.lineTo(Math.max(3,Math.min(997,coord)),H);}else{ctx.moveTo(0,Math.max(3,Math.min(H-3,coord)));ctx.lineTo(1000,Math.max(3,Math.min(H-3,coord)));}ctx.stroke();
  ctx.strokeStyle=color;ctx.lineWidth=3;ctx.setLineDash(type==='center'?[14,8]:[9,5]);ctx.stroke();ctx.setLineDash([]);
  const label=type==='center'?'CENTRO':'LIMITE';ctx.font='bold 19px Arial';ctx.textBaseline='middle';ctx.textAlign='left';
  const tx=vertical?Math.min(Math.max(coord+7,6),1000-106):11;
@@ -239,9 +239,9 @@ function drawGuideLine(type,coord,vertical){
  ctx.restore();
 }
 function drawSmartGuides(){
- if(!drag||!activeGuides||!$('smartGuidesToggle').checked)return;
- if(activeGuides.x)drawGuideLine(activeGuides.x.type,activeGuides.x.line,true);
- if(activeGuides.y)drawGuideLine(activeGuides.y.type,activeGuides.y.line,false);
+ if(!activeGuides||!$('smartGuidesToggle').checked)return;
+ for(const guide of activeGuides.x||[])drawGuideLine(guide.type,guide.line,true);
+ for(const guide of activeGuides.y||[])drawGuideLine(guide.type,guide.line,false);
 }
 // Alpha 1.1.3: toolbar contextual e alças posicionadas sobre o canvas.
 function updateSelectionOverlay(){
@@ -333,12 +333,12 @@ $('selectionOverlay').addEventListener('pointermove',event=>{
    it.x=g.anchorX+(c*g.sx*g.w/2-s*g.sy*g.h/2)*scale;
    it.y=g.anchorY+(s*g.sx*g.w/2+c*g.sy*g.h/2)*scale;
  }
- g.changed=true;activeGuides=null;render();
+ g.changed=true;updateLimitGuides(it);render();
 });
 function endManualHandleGesture(event){
  const g=manualHandleGesture;if(!g||g.pointerId!==event.pointerId)return;
  event.preventDefault();event.stopPropagation();
- manualHandleGesture=null;
+ manualHandleGesture=null;activeGuides=null;
  if(g.changed)recordHistory();
  render();
 }
@@ -531,10 +531,20 @@ function snapDraggedItem(it){
  const x=pickGuide(it.x,hx,1000,tx),y=pickGuide(it.y,hy,artH(),ty);
  if(x)it.x+=x.delta;
  if(y)it.y+=y.delta;
- activeGuides={x,y};
- // Fora da estampa: aviso vermelho sem bloquear o usuário (útil para sangria).
- if(!x && (it.x-hx<0||it.x+hx>1000))activeGuides.x={type:'edge',line:it.x<500?0:1000};
- if(!y && (it.y-hy<0||it.y+hy>artH()))activeGuides.y={type:'edge',line:it.y<artH()/2?0:artH()};
+ updateLimitGuides(it,x,y);
+}
+function updateLimitGuides(it,x=null,y=null){
+ activeGuides=null;if(!$('smartGuidesToggle').checked)return;
+ const {hx,hy}=boundsHalfSize(it),H=artH();
+ const rect=art.getBoundingClientRect(),tx=2*1000/Math.max(rect.width,1),ty=2*H/Math.max(rect.height,1);
+ const xs=[],ys=[];
+ if(it.x-hx<=tx)xs.push({type:'edge',line:0});
+ if(it.x+hx>=1000-tx)xs.push({type:'edge',line:1000});
+ if(it.y-hy<=ty)ys.push({type:'edge',line:0});
+ if(it.y+hy>=H-ty)ys.push({type:'edge',line:H});
+ if(!xs.length&&x)xs.push(x);
+ if(!ys.length&&y)ys.push(y);
+ activeGuides={x:xs,y:ys};
 }
 // Alpha 1.0.1: gestos restritos ao canvas de edição. O mockup tem controles próprios.
 // Mantém o histórico em UM passo ao final de cada movimento, inclusive pinças longas.
@@ -606,7 +616,7 @@ art.addEventListener('pointermove',ev=>{
    it.x=mid.x+factor*(c*dx-s*dy);
    it.y=mid.y+factor*(s*dx+c*dy);
    artGestureChanged=true;
-   activeGuides=null;drag=null;render();return;
+   updateLimitGuides(it);drag=null;render();return;
  }
  if(artPointers.size===1 && g.mode==='drag' && g.pointerId===ev.pointerId){
    const dx=pt.x-g.startPt.x,dy=pt.y-g.startPt.y;
