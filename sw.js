@@ -1,5 +1,5 @@
 /* Tio Urso Studio - PWA 1.1.19. Cache seguro e isolado por versao. */
-const CACHE = 'tio-urso-studio-shell-1119a';
+const CACHE = 'tio-urso-studio-shell-1119c';
 const PREFIX = 'tio-urso-studio-';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
@@ -34,7 +34,7 @@ self.addEventListener('fetch', event => {
     const cache = await caches.open(CACHE);
     if(isAppShell) {
       try {
-        const fresh = await fetch(req);
+        const fresh = await fetch(req, {cache:'no-store'});
         if(fresh.ok) event.waitUntil(cache.put(req, fresh.clone()));
         return fresh;
       } catch(_) {
