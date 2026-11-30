@@ -1306,12 +1306,15 @@ $('projectPicker').addEventListener('change',async ev=>{const file=ev.target.fil
   if(!/^TUS_[a-z0-9]+$/i.test(family)||typeof info?.src!=='string'||info.src.length>4000000)continue;
   try{await loadCustomFont(family,info.src);state.customFonts[family]={label:String(info.label||'Fonte personalizada').slice(0,90),src:info.src};}catch(_){}
  }
+ activeGalleryId=null;
  refreshFontOptions();imageCache.clear();lastLayerSignature='';for(const [id,img] of pairs)imageCache.set(id,img);seq=Date.now();$('product').value=state.product;$('backgroundColor').value=state.bg;$('bgColorSample').style.backgroundColor=state.bg;updateMeasurements();render();resetHistory();toast('Projeto carregado.');}catch(e){toast('Erro ao abrir projeto: '+e.message);}finally{ev.target.value='';}});
 // ALPHA 1.0.6 — Galeria real, local, por categoria. Não há projetos fictícios.
 const GALLERY_CATEGORIES={caneca:'Caneca de café',chopp:'Caneca de chopp',camiseta:'Camiseta',squeeze:'Squeeze',azulejo:'Azulejo'};
 let currentGalleryFilter='all';
 let galleryDbPromise=null;
-let galleryRefreshToken=0, gallerySaving=false;
+let galleryRefreshToken=0, gallerySaving=false, activeGalleryId=null;
+function galleryName(e){return e.name||galleryCategoryLabel(e.product);}
+function galleryNameDialog(title,value,existing=false){return new Promise(resolve=>{const d=document.createElement('dialog');d.id='studioActionConfirm';d.style.cssText='width:min(85vw,380px);box-sizing:border-box;border:1px solid #28556b;border-radius:24px;padding:24px;background:#0b2036;color:white;font:15px system-ui;text-align:center';d.innerHTML='<style>#studioActionConfirm::backdrop{background:#061426b8;backdrop-filter:blur(4px)}</style><img src="mascote-header.png" alt="" width="64"><p style="color:#63e3eb">TIO URSO STUDIO</p><h2></h2><form><label for="galleryNameInput">Nome da arte</label><input id="galleryNameInput" maxlength="100" required style="box-sizing:border-box;width:100%;padding:12px;margin:12px 0;border-radius:10px;color:#10283b;background:white"><div style="display:grid;gap:8px"><button type="submit" style="padding:12px;background:#63e3eb;color:#0b2036;border:0;border-radius:10px;font-weight:bold"></button><button type="button" data-copy style="padding:12px;border-radius:10px">Salvar como cópia</button><button type="button" data-cancel style="padding:12px;border-radius:10px">Cancelar</button></div></form>';d.querySelector('h2').textContent=title;const input=d.querySelector('input');input.value=value;const submit=d.querySelector('[type=submit]');submit.textContent=existing?'Atualizar arte':'Salvar';const copy=d.querySelector('[data-copy]');copy.hidden=!existing;const finish=v=>{d.remove();resolve(v)};const choose=mode=>{const name=input.value.trim();if(!name){input.focus();return;}finish({name,mode})};d.querySelector('form').onsubmit=e=>{e.preventDefault();choose('save')};copy.onclick=()=>choose('copy');d.querySelector('[data-cancel]').onclick=()=>finish(null);d.oncancel=e=>{e.preventDefault();finish(null)};document.body.append(d);try{d.showModal()}catch(e){finish(null)}});}
 function studioConfirm(title,message,action='Confirmar',danger=false){
  return new Promise(resolve=>{
   if(document.getElementById('studioActionConfirm')){resolve(false);return;}
@@ -1379,10 +1382,14 @@ async function gallerySaveCurrent(){
     const g=t.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,t.width,t.height);g.drawImage(src,0,0,t.width,t.height);
     thumb=t.toDataURL('image/webp',.78);
   }else thumb=artworkCanvas(380,Math.max(1,Math.round(380*product().h/product().w)),false,false).toDataURL('image/webp',.78);
+  const previous=(await galleryGetAll()).find(e=>e.id===activeGalleryId);
+  const choice=await galleryNameDialog(previous?'Salvar alterações':'Guardar na galeria',previous?galleryName(previous):galleryCategoryLabel(state.product),!!previous);
+  if(!choice)return;
   const now=Date.now();
-  const id=window.crypto?.randomUUID?.()||`gallery-${now}-${Math.floor(Math.random()*99999)}`;
+  const id=(previous&&choice.mode==='save')?previous.id:window.crypto?.randomUUID?.()||`gallery-${now}-${Math.floor(Math.random()*99999)}`;
   const project={version:1,...projectForSave(),customFonts:{...state.customFonts}};
-  await galleryPut({id,product:state.product,category,savedAt:now,thumbnail:thumb,project});
+  await galleryPut({id,name:choice.name,product:state.product,category,savedAt:now,thumbnail:thumb,project});
+  activeGalleryId=id;
   toast(`${galleryCategoryLabel(state.product)} guardada na galeria!`);
   await refreshGallery();
  }catch(e){toast('Não foi possível guardar: '+e.message);}finally{gallerySaving=false;$('saveGalleryProject').disabled=false;}
@@ -1405,7 +1412,7 @@ async function galleryRestore(entry){
   refreshFontOptions();imageCache.clear();lastLayerSignature='';
   for(const [id,img] of pairs)imageCache.set(id,img);
   seq=Date.now();$('product').value=state.product;$('backgroundColor').value=state.bg;$('bgColorSample').style.backgroundColor=state.bg;
-  updateMeasurements();render();resetHistory();switchView('editor');toast('Arte aberta da galeria.');
+  updateMeasurements();render();resetHistory();activeGalleryId=entry.id;switchView('editor');toast('Arte aberta da galeria.');
  }catch(e){toast('Falha ao abrir arte: '+e.message);}
 }
 function addGalleryCard(entry){
@@ -1414,15 +1421,15 @@ function addGalleryCard(entry){
  const img=document.createElement('img');img.alt='Miniatura de '+galleryCategoryLabel(entry.product);img.loading='lazy';img.src=entry.thumbnail||'';preview.appendChild(img);
  preview.addEventListener('click',()=>galleryRestore(entry));
  const footer=document.createElement('div');footer.className='gallery-card-footer';
- const label=document.createElement('strong');label.textContent=galleryCategoryLabel(entry.product);
+ const label=document.createElement('strong');label.textContent=galleryName(entry);label.style.overflowWrap='anywhere';
  const actions=document.createElement('div');actions.className='gallery-card-actions';
  const open=document.createElement('button');open.type='button';open.textContent='Abrir';open.setAttribute('aria-label','Abrir '+label.textContent);open.addEventListener('click',()=>galleryRestore(entry));
  const remove=document.createElement('button');remove.type='button';remove.textContent='Excluir';remove.className='delete';remove.setAttribute('aria-label','Excluir '+label.textContent);
  remove.addEventListener('click',async()=>{
   if(!await studioConfirm('Excluir esta arte?','Esta arte será removida da galeria. Esta ação não poderá ser desfeita.','Excluir arte',true))return;
-  try{await galleryDelete(entry.id);await refreshGallery();toast('Arte excluída da galeria.');}catch(e){toast('Falha ao excluir: '+e.message);}
+  try{await galleryDelete(entry.id);if(activeGalleryId===entry.id)activeGalleryId=null;await refreshGallery();toast('Arte excluída da galeria.');}catch(e){toast('Falha ao excluir: '+e.message);}
  });
- actions.append(open,remove);footer.append(label,actions);card.append(preview,footer);
+ const rename=document.createElement('button');rename.type='button';rename.textContent='Renomear';rename.style.cssText='width:100%;margin-top:8px;padding:10px;border:1px solid #c7dce3;border-radius:12px;background:#eef7fa;color:#15546a;font-weight:700';rename.onclick=async()=>{const choice=await galleryNameDialog('Renomear arte',galleryName(entry));if(!choice)return;try{const latest=(await galleryGetAll()).find(e=>e.id===entry.id);if(!latest)return;await galleryPut({...latest,name:choice.name});await refreshGallery();toast('Arte renomeada.');}catch(e){toast('Falha ao renomear: '+e.message)}};actions.append(open,remove);footer.append(label,actions,rename);card.append(preview,footer);
  return card;
 }
 async function refreshGallery(){
@@ -1494,6 +1501,7 @@ function hasCurrentProject(){
   || Boolean(state.mockSceneImage) || Object.keys(state.customFonts||{}).length>0;
 }
 function setBlankProject(productKey='caneca'){
+ activeGalleryId=null;
  state.product=PRODUCTS[productKey]?productKey:'caneca';
  state.items=[];state.selected=null;state.bg='#ffffff';
  state.shirtZone='frente';state.shirtDesigns={};state.shirtColor='#ffffff';state.shirtTrimColor='#d9dee4';state.shirtCollarColor='#d9dee4';
