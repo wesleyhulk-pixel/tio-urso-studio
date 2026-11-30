@@ -268,7 +268,20 @@ function createTioMock3D(canvas){
  const squeezeMaterial=gl.createTexture();
  // Centraliza pelo eixo do CORPO cerâmico (e não pelo bounding box com a alça).
  // Assim o modelo gira como uma caneca sobre seu eixo vertical, sem orbitar.
- function normalizeMeshyGeometry(parts){
+ function handlePrintMesh(src){
+ let minY=Infinity,maxY=-Infinity,minT=Infinity,maxT=-Infinity,sx=0,sz=0;
+ for(let i=0;i<src.length;i+=8){sx+=src[i];sz+=src[i+2];minY=Math.min(minY,src[i+1]);maxY=Math.max(maxY,src[i+1]);}
+ const len=Math.hypot(sx,sz)||1,rx=sx/len,rz=sz/len;
+ for(let i=0;i<src.length;i+=8){const t=-rz*src[i]+rx*src[i+2];minT=Math.min(minT,t);maxT=Math.max(maxT,t);}
+ const out=[];
+ for(let i=0;i<src.length;i+=24){
+  const n=(src[i+3]+src[i+11]+src[i+19])*rx+(src[i+5]+src[i+13]+src[i+21])*rz;
+  if(n<.6)continue;
+  for(let j=0;j<3;j++){const k=i+j*8;out.push(src[k]+src[k+3]*.002,src[k+1]+src[k+4]*.002,src[k+2]+src[k+5]*.002,src[k+3],src[k+4],src[k+5],(maxY-src[k+1])/Math.max(.001,maxY-minY),(-rz*src[k]+rx*src[k+2]-minT)/Math.max(.001,maxT-minT));}
+ }
+ return upload(out);
+}
+function normalizeMeshyGeometry(parts){
    const body=parts[0];
    const bmin=[Infinity,Infinity,Infinity], bmax=[-Infinity,-Infinity,-Infinity];
    for(let i=0;i<body.length;i+=8){
@@ -440,7 +453,7 @@ function createTioMock3D(canvas){
      // Usamos somente os triângulos originais de acabamento inferiores,
      // com UV preso à última linha da estampa, sem adicionar geometria.
      meshyMug={
-       body:upload(normalized[0]),inside:upload(normalized[1]),handle:upload(normalized[2]),
+       body:upload(normalized[0]),inside:upload(normalized[1]),handle:upload(normalized[2]),handlePrint:handlePrintMesh(normalized[2]),
        trim:upload(new Float32Array(upperTrim)),
        upperRimGlaze:upload(new Float32Array(upperRimGlaze)),
        outerRimPrinted:upload(new Float32Array(outerRimPrinted)),
@@ -862,6 +875,7 @@ function createTioMock3D(canvas){
    // pixel da estampa para impedir a faixa branca irregular sobre a arte.
    if(isCoffee && config.basePrinted)draw(config.basePrinted,[1,1,1],true);
    draw(config.handle,isCoffee?finish:(kind==='chopp'?[.97,.98,1]:[.975,.985,1]),false);
+   if(isCoffee&&config.handlePrint&&shirtOptions?.handleArt){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,shirtOptions.handleArt);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);draw(config.handlePrint,[1,1,1],true,1,false,true);gl.disable(gl.BLEND);}
    gl.flush();
    // Confirma que o renderizador desenhou algo; evita mockup vazio em falhas de WebGL.
    const glError = gl.getError();
