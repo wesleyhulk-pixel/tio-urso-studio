@@ -24,17 +24,20 @@ function createTioMock3D(canvas){
    vUv=uv;
  }`;
  const fs=`precision mediump float;varying vec2 vUv;varying float shade;varying float fresnel;
- uniform sampler2D tex;uniform vec3 base;uniform float textured;uniform float repeatU;uniform float materialOpacity;uniform float glassMaterial;uniform float decalOnly;
+ uniform sampler2D tex;uniform vec3 base;uniform float textured;uniform float repeatU;uniform float materialOpacity;uniform float glassMaterial;uniform float decalOnly;uniform float fullMugWrap;
  void main(){
+   vec2 artUv=vUv;
+   // UV original da caneca cobre 80% da circunferência; remapeia para 360° sem alterar a malha.
+   if(fullMugWrap>.5)artUv.x=fract((vUv.x-.5)*.8+.5);
    if(decalOnly>.5 && (vUv.x<0. || vUv.x>1. || vUv.y<0. || vUv.y>1.)) discard;
    vec3 col=base;
    float inkAlpha=1.0;
-   if(textured>.5 && (repeatU>.5 || (vUv.x>=0. && vUv.x<=1.)) && vUv.y>=0. && vUv.y<=1.){
-     vec4 ink=texture2D(tex,vUv);col=ink.rgb;
+   if(textured>.5 && (repeatU>.5 || (artUv.x>=0. && artUv.x<=1.)) && artUv.y>=0. && artUv.y<=1.){
+     vec4 ink=texture2D(tex,artUv);col=ink.rgb;
      if(decalOnly>.5){inkAlpha=ink.a;if(inkAlpha<.005)discard;}
    }
    float sideLight=1.0;
-   if(textured>.5 && vUv.x>=0. && vUv.x<=1.) sideLight=.992-.06*pow(abs(vUv.x-.5)*2.,2.);
+   if(textured>.5 && fullMugWrap<.5 && vUv.x>=0. && vUv.x<=1.) sideLight=.992-.06*pow(abs(vUv.x-.5)*2.,2.);
    col*=shade*sideLight;
    float a=materialOpacity*inkAlpha;
    if(glassMaterial>.5){
@@ -73,6 +76,7 @@ function createTioMock3D(canvas){
  const materialOpacity=gl.getUniformLocation(program,'materialOpacity');
  const glassMaterial=gl.getUniformLocation(program,'glassMaterial');
  const decalOnly=gl.getUniformLocation(program,'decalOnly');
+ const fullMugWrap=gl.getUniformLocation(program,'fullMugWrap');
 
  const texture=gl.createTexture();
  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -815,6 +819,7 @@ function normalizeMeshyGeometry(parts){
    gl.uniform1f(yy, ((kind==='caneca'||kind==='chopp')?-angle:angle)*Math.PI/180);
    gl.uniform1f(aspect, canvas.width/canvas.height);
    gl.uniform1f(repeatU,kind==='squeeze'?1:0);
+   gl.uniform1f(fullMugWrap,kind==='caneca'&&shirtOptions?.fullWrap?1:0);
    gl.disable(gl.BLEND);gl.depthMask(true);
    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,texture);
    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
@@ -878,6 +883,7 @@ function normalizeMeshyGeometry(parts){
    // Caneca tradicional apenas: colore a borda inferior Meshy com o último
    // pixel da estampa para impedir a faixa branca irregular sobre a arte.
    if(isCoffee && config.basePrinted)draw(config.basePrinted,[1,1,1],true);
+   gl.uniform1f(fullMugWrap,0);
    draw(config.handle,isCoffee?finish:(kind==='chopp'?[.97,.98,1]:[.975,.985,1]),false);
    if(isCoffee&&config.handlePrint&&shirtOptions?.handleArt){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,shirtOptions.handleArt);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);draw(config.handlePrint,[1,1,1],true,1,false,true);gl.disable(gl.BLEND);}
    gl.flush();
