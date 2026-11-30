@@ -1,5 +1,5 @@
-/* Tio Urso Studio - PWA 1.3.3a. Cache seguro e isolado por versao. */
-const CACHE = 'tio-urso-studio-shell-1303a';
+/* Tio Urso Studio - PWA 1.3.3b. Cache seguro e isolado por versao. */
+const CACHE = 'tio-urso-studio-shell-1303b';
 const PREFIX = 'tio-urso-studio-';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
