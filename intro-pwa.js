@@ -1,9 +1,43 @@
-/* Tio Urso Studio Alpha 1.1.19 - animacao de abertura independente do editor/WebGL. */
+/* Tio Urso Studio Alpha 1.2.1 - animacao de abertura independente do editor/WebGL. */
 (() => {
   'use strict';
   if('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(err => console.warn('PWA:',err));
+    window.addEventListener('load', async () => {
+      let accepted=false, reloading=false, dismissed=null, registration;
+      const showUpdate=()=>{
+        const worker=registration?.waiting;
+        if(!worker || !navigator.serviceWorker.controller || worker===dismissed || document.getElementById('studioUpdateNotice')) return;
+        const panel=document.createElement('section');
+        panel.id='studioUpdateNotice';
+        panel.setAttribute('role','region');
+        panel.setAttribute('aria-label','Atualização disponível');
+        panel.style.cssText='position:fixed;z-index:10000;bottom:calc(88px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92vw,420px);box-sizing:border-box;padding:18px;border-radius:18px;background:#0b2036;color:white;box-shadow:0 8px 32px #0005;font:14px system-ui';
+        panel.innerHTML='<strong style="font-size:17px">🐻 Nova versão disponível!</strong><p>Salve seu projeto antes de atualizar. Você pode continuar criando e atualizar mais tarde.</p><div style="display:flex;gap:8px"><button type="button" style="flex:1;padding:12px;border:0;border-radius:10px;background:#63e3eb;color:#0b2036;font-weight:700">Atualizar agora</button><button type="button" style="flex:1;padding:12px;border:1px solid #ffffff55;border-radius:10px;background:transparent;color:white">Mais tarde</button></div>';
+        const [apply,later]=panel.querySelectorAll('button');
+        later.onclick=()=>{dismissed=worker;panel.remove();};
+        apply.onclick=()=>{
+          if(!window.confirm('Seu projeto está salvo? A atualização recarregará o Studio.')) return;
+          if(registration.waiting!==worker){panel.remove();showUpdate();return;}
+          accepted=true;apply.disabled=true;later.disabled=true;apply.textContent='Atualizando…';
+          worker.postMessage({type:'SKIP_WAITING'});
+          setTimeout(()=>{if(!reloading){accepted=false;panel.remove();showUpdate();}},15000);
+        };
+        document.body.appendChild(panel);
+      };
+      navigator.serviceWorker.addEventListener('controllerchange',()=>{
+        if(accepted&&!reloading){reloading=true;location.reload();}
+      });
+      try{
+        registration=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+        const watch=worker=>{if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='installed')showUpdate();});};
+        registration.addEventListener('updatefound',()=>watch(registration.installing));
+        watch(registration.installing);showUpdate();
+        const check=()=>{if(navigator.onLine)registration.update().then(showUpdate).catch(err=>console.warn('PWA update:',err));};
+        check();
+        setInterval(()=>{if(!document.hidden)check();},300000);
+        document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+        window.addEventListener('online',check);
+      }catch(err){console.warn('PWA:',err);}
     }, {once:true});
   }
 
