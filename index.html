@@ -14,8 +14,8 @@
  <link rel="icon" href="./icon-512.png?v=1201c" type="image/png" sizes="512x512">
  <link rel="shortcut icon" href="./icon-192.png?v=1201c" type="image/png">
 
- <meta name="description" content="Tio Urso Studio Alpha 1.2.4 — editor de estampas, mockups e orçamentos para personalizados.">
- <title>Tio Urso Studio · Alpha 1.2.4</title>
+ <meta name="description" content="Tio Urso Studio Alpha 1.3.0 — editor de estampas, mockups e orçamentos para personalizados.">
+ <title>Tio Urso Studio · Alpha 1.3.0</title>
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Oswald:wght@700&family=Montserrat:wght@700&family=Poppins:wght@700&family=Righteous&family=Bangers&family=Lobster&family=Pacifico&family=Dancing+Script:wght@700&family=Great+Vibes&family=Permanent+Marker&family=Cinzel:wght@700&family=Playfair+Display:wght@700&family=Fredoka:wght@700&family=Satisfy&family=Kalam:wght@700&family=Abril+Fatface&family=Russo+One&family=Caveat:wght@700&family=Indie+Flower&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
  <script src="intro-pwa.js?v=1201b" defer></script>
  <script src="mock3d.js?v=1116" defer></script>
  <script src="tio-mp4.js?v=1180" defer></script>
- <script src="app.js?v=1204" defer></script>
+ <script src="app.js?v=1300" defer></script>
 
 <style id="pwa-intro-style">
  #pwaIntro{position:fixed;inset:0;z-index:2147483000;background:#030b18;color:white;overflow:hidden;isolation:isolate;touch-action:pan-y;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -56,7 +56,7 @@
  <script>setTimeout(function(){var x=document.getElementById('pwaIntro');if(x)x.remove()},8000)</script>
 
  <header class="topbar">
-   <div class="header-inner"><button id="studioBack" type="button" aria-label="Voltar à tela anterior" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="brand-symbol" aria-hidden="true"><img src="mascote-header.png?v=1180" alt=""></div><div class="brand-name"><strong>Tio Urso <span>Studio</span></strong><small>SEU ESTÚDIO CRIATIVO NO BOLSO</small></div><span class="alpha-pill">ALPHA 1.2.4</span></div>
+   <div class="header-inner"><button id="studioBack" type="button" aria-label="Voltar à tela anterior" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="brand-symbol" aria-hidden="true"><img src="mascote-header.png?v=1180" alt=""></div><div class="brand-name"><strong>Tio Urso <span>Studio</span></strong><small>SEU ESTÚDIO CRIATIVO NO BOLSO</small></div><span class="alpha-pill">ALPHA 1.3.0</span></div>
  </header>
  <div class="app-layout">
   <main class="shell">
@@ -240,13 +240,13 @@
        <div class="action-row"><button id="downloadPng" class="btn primary" type="button">⇩ Exportar PNG</button><button id="downloadPdf" class="btn" type="button">⇩ Exportar PDF</button></div><div class="notice"><strong>Para sublimação:</strong> espelhe apenas quando necessário e desative o espelhamento adicional no software de impressão. Esta Alpha não aplica perfil ICC e não garante as cores finais. Para imprimir no tamanho certo, desative “ajustar à página” no diálogo de impressão.</div>
      </section><button type="button" class="btn ghost full-cta" data-goto="editor">← Voltar ao editor</button>
    </section>
-   <footer>🐻 Tio Urso Studio • Alpha 1.2.4 experimental • Teste de impressão obrigatório</footer>
+   <footer>🐻 Tio Urso Studio • Alpha 1.3.0 experimental • Teste de impressão obrigatório</footer>
   </main>
  </div>
  <div class="sheet-overlay" id="fontOverlay" hidden><section class="sheet" role="dialog" aria-modal="true" aria-label="Galeria de fontes"><div class="sheet-head"><div><small>PERSONALIZE SEU TEXTO</small><h2>Escolher fonte</h2></div><button class="close-sheet" data-close-sheet type="button" aria-label="Fechar fontes">✕</button></div><input id="fontSearch" class="search-input" type="search" placeholder="Buscar fonte pelo nome…"><div class="font-categories"><button type="button" class="font-category active" data-font-category="Todas">Todas</button><button type="button" class="font-category" data-font-category="Divertidas">Divertidas</button><button type="button" class="font-category" data-font-category="Elegantes">Elegantes</button><button type="button" class="font-category" data-font-category="Manuscritas">Manuscritas</button><button type="button" class="font-category" data-font-category="Fortes">Fortes</button></div><div id="fontGallery" class="font-gallery"></div><button type="button" class="btn full-cta" id="fontImportAction">＋ Importar fonte TTF/OTF</button><p class="sheet-note">Fontes online precisam de internet ao carregar. Para uso comercial, confira a licença das fontes importadas.</p></section></div>
  <div class="sheet-overlay" id="colorOverlay" hidden>
   <section class="sheet color-sheet" role="dialog" aria-modal="true" aria-labelledby="colorModalTitle">
-    <div class="sheet-head"><div><small>ESTÚDIO DE CORES · ALPHA 1.2.4</small><h2 id="colorModalTitle">Escolher cor</h2><p class="color-subtitle" id="colorTargetLabel">Personalize qualquer tonalidade</p></div><button class="close-sheet" data-close-sheet type="button" aria-label="Fechar sem aplicar">✕</button></div>
+    <div class="sheet-head"><div><small>ESTÚDIO DE CORES · ALPHA 1.3.0</small><h2 id="colorModalTitle">Escolher cor</h2><p class="color-subtitle" id="colorTargetLabel">Personalize qualquer tonalidade</p></div><button class="close-sheet" data-close-sheet type="button" aria-label="Fechar sem aplicar">✕</button></div>
     <div class="color-studio-main">
       <div class="color-sv" id="colorSvPlane" role="group" tabindex="0" aria-label="Área de cor: deslize para os lados para mudar a saturação e para cima ou baixo para ajustar a luminosidade" aria-describedby="colorSvHint"><span id="colorSvCursor" class="color-sv-cursor" aria-hidden="true"></span></div>
       <p class="color-sv-hint" id="colorSvHint">Arraste o dedo no quadrado para ajustar o tom claro, vivo ou escuro.</p>
@@ -293,5 +293,66 @@
  </div>
  <nav class="studio-nav" aria-label="Navegação principal"><button type="button" class="tab selected" data-view="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><span>Início</span></button><button type="button" class="tab" data-view="editor" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16 12-12 4 4L8 20H4zM13 7l4 4"/></svg><span>Editor</span></button><button type="button" class="tab" data-view="mockup" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v9l-9 5-9-5V8zM3 8l9 5 9-5M12 13v9"/></svg><span>Mockup</span></button><button type="button" class="tab" data-view="preco" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg><span>Orçamento</span></button><button type="button" class="tab" data-view="gallery" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5h7l2 2h9v13H3z"/><path d="m6 16 4-4 3 3 2-2 3 3"/></svg><span>Projetos</span></button></nav>
  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<style>
+body.compact-edit .studio-nav,body.compact-edit footer{display:none!important}
+body.compact-edit .app-layout{padding-bottom:0!important}
+body.compact-edit .shell{padding:0!important;max-width:none}
+body.compact-edit .topbar .header-inner{min-height:48px;padding:5px 12px}
+body.compact-edit .brand-symbol{width:32px;height:32px}
+body.compact-edit .brand-name small{display:none}
+#view-editor.compact-ready.active{display:flex;flex-direction:column;height:calc(100dvh - var(--compact-header,55px));overflow:hidden;gap:0}
+#view-editor.compact-ready>.page-heading,#view-editor.compact-ready>.full-cta{display:none}
+#compactTop,#compactBottom{display:flex;gap:5px;align-items:center;padding:6px 8px;background:#0b2036;color:white;flex:none}
+#compactTop button,#compactBottom button{border:0;background:transparent;color:#d4edf4;border-radius:8px;min-height:44px;padding:5px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+#compactBottom{overflow-x:auto;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+#compactBottom button{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
+#compactBottom button b{font-size:21px;color:#63e3eb}
+#compactBottom button[aria-expanded=true]{background:#164459}
+#compactStage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:20px 12px;overflow:hidden;background:#eaf0f5}
+#compactStage .canvas-surround{width:100%;padding:0;background:transparent;border:0;box-shadow:none;margin:0}
+#compactStage .art-canvas-wrap{max-width:var(--compact-art-width,1000px)}
+#compactPanel{flex:none;max-height:35dvh;overflow:auto;background:white;padding:8px 12px;border-top:1px solid #c9dce4}
+#compactContext #compactAngle[hidden],#compactPanel[hidden],#compactPanel>[hidden],#compactContext[hidden]{display:none!important}
+#compactPanel .card{margin:0;box-shadow:none}
+#compactContext{flex:none;background:#fff;padding:4px 8px}
+#compactContext .quick-layer-tools{margin:0}
+#compactTop .editor-history-bar{display:flex;gap:3px;margin:0;padding:0;border:0;background:none}
+#compactTop .history-button{min-width:32px;width:auto;padding:5px;font-size:20px}
+#compactTop .history-button span,#compactTop #historyStatus{display:none}
+#compactAngle{width:78px;min-height:38px}
+#compactPanel .tool-row{margin:0}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const e=document.getElementById('view-editor'),q=s=>e.querySelector(s),id=s=>document.getElementById(s);
+ const design=q('.design-card'), product=q('.compact-card'), shirt=id('shirtOptionsCard'), project=id('saveGalleryProject').closest('section');
+ const canvas=q('.canvas-surround'), history=q('.editor-history-bar'), quick=id('quickLayerTools'), layers=q('.layers-panel'), tools=q('.tool-row'), text=id('selectionControls'), bg=q('.bg-picker'), guides=q('.guide-toolbar');
+ if(![design,product,shirt,project,canvas,history,quick,layers,tools,text,bg,guides].every(Boolean))return;
+ const make=(tag,name)=>{const n=document.createElement(tag);n.id=name;return n};
+ const top=make('div','compactTop'),stage=make('div','compactStage'),context=make('div','compactContext'),panel=make('div','compactPanel'),bottom=make('div','compactBottom');
+ const btn=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);return b};
+ const click=name=>id(name).click();
+ top.append(btn('⌂',()=>document.querySelector('.studio-nav [data-view=home]').click()),history,btn('Salvar',()=>click('saveGalleryProject')),btn('Exportar',()=>document.querySelector('.studio-nav [data-view=editor]')&&q('[data-goto=export]').click()));
+ stage.append(canvas);context.append(quick);
+ const groups={texto:[tools,text],camadas:[layers],fundo:[bg],ajustes:[product,shirt,guides],projeto:[project]};
+ let current='';
+ const close=()=>{current='';panel.hidden=true;bottom.querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded','false'));fit()};
+ const open=key=>{if(current===key){close();return}current=key;panel.hidden=false;for(const n of panel.children)n.style.display=n.dataset.group===key?'':'none';bottom.querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.panel===key)));fit()};
+ for(const [key,nodes] of Object.entries(groups)){const wrap=document.createElement('div');wrap.dataset.group=key;wrap.append(...nodes);panel.append(wrap)}
+ const angle=document.createElement('div');angle.style.cssText='display:flex;align-items:center;gap:8px;padding:8px';angle.innerHTML='<label for="compactAngle">Ângulo (°)</label><input id="compactAngle" type="number" step="0.1" inputmode="decimal"><button type="button" id="compactApplyAngle">Aplicar</button>';context.append(angle);
+ id('compactApplyAngle').onclick=()=>compactAngle(id('compactAngle').value);
+ const entries=[['▧','Imagem',()=>click('addImage')],['T','Texto',()=>{open('texto');if(!selected()||selected().kind!=='text')click('addText')}],['▤','Camadas',()=>open('camadas')],['◉','Fundo',()=>open('fundo')],['⚙','Ajustes',()=>open('ajustes')],['⋯','Projeto',()=>open('projeto')],['◇','Mockup',()=>document.querySelector('.studio-nav [data-view=mockup]').click()],['＄','Orçamento',()=>document.querySelector('.studio-nav [data-view=preco]').click()],['▣','Galeria',()=>document.querySelector('.studio-nav [data-view=gallery]').click()]];
+ for(const [symbol,label,fn] of entries){const b=btn('',fn);const icon=document.createElement('b');icon.textContent=symbol;b.append(icon,document.createTextNode(label));b.dataset.panel=({Texto:'texto',Camadas:'camadas',Fundo:'fundo',Ajustes:'ajustes',Projeto:'projeto'})[label]||'';bottom.append(b)}
+ design.style.display='none';e.append(top,stage,context,panel,bottom);e.classList.add('compact-ready');
+ function fit(){const c=id('artCanvas');if(stage.clientHeight>0&&c.height>0){stage.style.setProperty('--compact-art-width',Math.max(40,(stage.clientHeight-40)*c.width/c.height)+'px');requestAnimationFrame(()=>updateSelectionOverlay())}}
+ function sync(){const active=e.classList.contains('active');document.body.classList.toggle('compact-edit',active);if(!active){close();return}document.body.style.setProperty('--compact-header',document.querySelector('.topbar').offsetHeight+'px');context.hidden=quick.hidden;const it=selected();angle.hidden=!it||!!it.locked;if(it&&document.activeElement!==id('compactAngle'))id('compactAngle').value=Math.round((((it.rotation||0)%360+360)%360)*10)/10;fit()}
+ new MutationObserver(sync).observe(e,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(sync).observe(quick,{attributes:true,attributeFilter:['hidden']});
+ id('artCanvas').addEventListener('pointerup',sync);document.addEventListener('click',()=>{if(e.classList.contains('active')){const it=selected();if(it&&document.activeElement!==id('compactAngle'))id('compactAngle').value=Math.round((((it.rotation||0)%360+360)%360)*10)/10;}});
+ new ResizeObserver(fit).observe(stage);
+ close();sync();
+});
+</script>
 </body>
 </html>
