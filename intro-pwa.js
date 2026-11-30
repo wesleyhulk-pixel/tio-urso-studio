@@ -15,8 +15,22 @@
         panel.innerHTML='<strong style="font-size:17px">🐻 Nova versão disponível!</strong><p>Salve seu projeto antes de atualizar. Você pode continuar criando e atualizar mais tarde.</p><div style="display:flex;gap:8px"><button type="button" style="flex:1;padding:12px;border:0;border-radius:10px;background:#63e3eb;color:#0b2036;font-weight:700">Atualizar agora</button><button type="button" style="flex:1;padding:12px;border:1px solid #ffffff55;border-radius:10px;background:transparent;color:white">Mais tarde</button></div>';
         const [apply,later]=panel.querySelectorAll('button');
         later.onclick=()=>{dismissed=worker;panel.remove();};
-        apply.onclick=()=>{
-          if(!window.confirm('Seu projeto está salvo? A atualização recarregará o Studio.')) return;
+        apply.onclick=async()=>{
+          const confirmed=await new Promise(resolve=>{
+            if(document.getElementById('studioUpdateConfirm')){resolve(false);return;}
+            const dialog=document.createElement('dialog');
+            dialog.id='studioUpdateConfirm';
+            dialog.style.cssText='box-sizing:border-box;width:min(90vw,400px);max-height:85dvh;overflow:auto;border:1px solid #28556b;border-radius:24px;padding:24px;background:#0b2036;color:#f4fbff;box-shadow:0 20px 70px #0007;font:15px system-ui;text-align:center';
+            dialog.setAttribute('aria-labelledby','studioUpdateTitle');
+            dialog.innerHTML='<style>#studioUpdateConfirm::backdrop{background:#061426b8;backdrop-filter:blur(4px)}</style><div style="margin:0 auto 16px;width:64px;height:64px;border-radius:20px;background:#164459;display:grid;place-items:center;color:#63e3eb"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 8a7 7 0 0 1 12-2l2 6M4 12l2 6a7 7 0 0 0 12-2"/></svg></div><small style="color:#63e3eb;font-weight:700;letter-spacing:1px">TIO URSO STUDIO</small><h2 id="studioUpdateTitle" style="font-size:23px;margin:8px 0 12px">Pronto para atualizar?</h2><p style="color:#c0d0df;line-height:1.5">O Studio será reiniciado para aplicar a nova versão.</p><p style="background:#164459;border-radius:12px;padding:12px;color:#e1f7fa;line-height:1.5">Antes de continuar, confirme que seu projeto está salvo.</p><button type="button" data-confirm style="width:100%;min-height:48px;border:0;border-radius:12px;background:#63e3eb;color:#0b2036;font-weight:700;margin-top:8px">Sim, atualizar agora</button><button type="button" data-cancel autofocus style="width:100%;min-height:48px;border:1px solid #ffffff45;border-radius:12px;background:transparent;color:white;margin-top:10px">Voltar ao Studio</button>';
+            const finish=value=>{dialog.close();dialog.remove();resolve(value);};
+            dialog.querySelector('[data-confirm]').onclick=()=>finish(true);
+            dialog.querySelector('[data-cancel]').onclick=()=>finish(false);
+            dialog.addEventListener('cancel',e=>{e.preventDefault();finish(false);});
+            document.body.appendChild(dialog);
+            try{dialog.showModal();}catch(e){dialog.remove();resolve(false);}
+          });
+          if(!confirmed)return;
           if(registration.waiting!==worker){panel.remove();showUpdate();return;}
           accepted=true;apply.disabled=true;later.disabled=true;apply.textContent='Atualizando…';
           worker.postMessage({type:'SKIP_WAITING'});
