@@ -181,6 +181,7 @@ function mugSnapshot(){const d=structuredClone(state.mugDesigns||{});if(isMug())
 function mugFields(){return {mugMode:state.mugMode||'convencional',mugHandle:!!state.mugHandle,mugZone:mugZone(),mugHandleW:state.mugHandleW||80,mugHandleH:state.mugHandleH||15,mugDesigns:mugSnapshot()};}
 function loadMugFields(d){Object.assign(state,{mugMode:d.mugMode==='360'?'360':'convencional',mugHandle:!!d.mugHandle,mugZone:d.mugZone==='asa'&&d.mugHandle?'asa':'corpo',mugHandleW:Number(d.mugHandleW)||80,mugHandleH:Number(d.mugHandleH)||15,mugDesigns:structuredClone(d.mugDesigns||{})});}
 function switchMugZone(zone){if(!isMug()||zone===mugZone()||(zone==='asa'&&!state.mugHandle))return;state.mugDesigns=mugSnapshot();state.mugZone=zone;const d=state.mugDesigns[zone];state.items=d?.items?.map(it=>({...it}))||[];state.bg=d?.bg||'#ffffff';state.selected=null;drag=null;activeGuides=null;$('backgroundColor').value=state.bg;$('bgColorSample').style.backgroundColor=state.bg;lastLayerSignature='';updateMeasurements();render();recordHistory();}
+function moveMugLayer(){const it=selected();if(!isMug()||!state.mugHandle||!it||it.locked)return;const zone=mugZone()==='asa'?'corpo':'asa',oldW=product().w,moved={...it};state.items=state.items.filter(x=>x.id!==it.id);state.mugDesigns=mugSnapshot();state.mugZone=zone;const d=state.mugDesigns[zone];state.items=d?.items?.map(x=>({...x}))||[];state.bg=d?.bg||'#ffffff';moved.scale=(moved.scale||1)*oldW/product().w;const b=boundsHalfSize(moved);moved.scale*=Math.min(1,450/Math.max(1,b.hx),artH()*.45/Math.max(1,b.hy));moved.x=500;moved.y=artH()/2;state.items.push(moved);state.selected=moved.id;$('backgroundColor').value=state.bg;$('bgColorSample').style.backgroundColor=state.bg;lastLayerSignature='';updateMeasurements();render();recordHistory();toast('Camada transferida para '+zone+'.');}
 function mugPanel(){let p=$('mugSurfacePanel');if(!p){p=document.createElement('div');p.id='mugSurfacePanel';p.style.cssText='display:grid;gap:5px;padding:6px;background:#102b42;color:white;border-radius:8px;flex-shrink:0';p.innerHTML='<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select id="mugMode"><option value="convencional">Convencional</option><option value="360">360°</option></select><label><input type="checkbox" id="mugHandle"> Personalizar asa</label></div><div id="mugHandleControls" style="display:flex;gap:5px;align-items:center;flex-wrap:wrap"><button type="button" id="mugAsa">Asa</button><input aria-label="Largura da asa em mm" id="mugW" type="number" min="5" max="300" style="width:65px"><span>×</span><input aria-label="Altura da asa em mm" id="mugH" type="number" min="5" max="300" style="width:65px"><span>mm</span></div><button type="button" id="mugCorpo">Arte geral</button><canvas id="mugOtherPreview" style="max-height:65px;max-width:100%;object-fit:contain;justify-self:center;background:white"></canvas>';const wrap=$('artCanvasWrap');wrap.parentNode.insertBefore(p,wrap);$('mugMode').onchange=e=>{state.mugMode=e.target.value;render();recordHistory()};$('mugHandle').onchange=e=>{if(!e.target.checked)switchMugZone('corpo');state.mugHandle=e.target.checked;render();recordHistory()};$('mugAsa').onclick=()=>switchMugZone('asa');$('mugCorpo').onclick=()=>switchMugZone('corpo');$('mugOtherPreview').onclick=()=>switchMugZone(mugZone()==='asa'?'corpo':'asa');for(const [id,key] of [['mugW','mugHandleW'],['mugH','mugHandleH']])$(id).onchange=e=>{const v=Number(e.target.value);if(v>=5&&v<=300){state[key]=v;updateMeasurements();render();recordHistory()}else render()};}
 p.style.display=isMug()?'grid':'none';if(!isMug())return;$('mugMode').value=state.mugMode||'convencional';$('mugHandle').checked=!!state.mugHandle;$('mugHandleControls').style.display=state.mugHandle?'flex':'none';$('mugCorpo').textContent=mugZone()==='corpo'?'✓ Arte geral':'Editar arte geral';$('mugAsa').textContent=mugZone()==='asa'?'✓ Asa':'Editar asa';$('mugW').value=mugArea().w;$('mugH').value=mugArea().h;const c=$('mugOtherPreview');c.style.display=state.mugHandle?'block':'none';if(state.mugHandle){const z=mugZone()==='asa'?'corpo':'asa',a=z==='asa'?mugArea():PRODUCTS[state.product],d=state.mugDesigns?.[z];c.width=500;c.height=Math.max(1,Math.round(500*a.h/a.w));const g=c.getContext('2d');g.fillStyle=d?.bg||'#ffffff';g.fillRect(0,0,c.width,c.height);g.scale(.5,.5);for(const it of d?.items||[])if(!it.hidden)drawElement(g,it,false);c.title='Toque para editar '+z;}}
 
@@ -672,13 +673,10 @@ function releaseArtPointer(ev){
    activeGuides=null;drag=null;render();
  }else if(artPointers.size===0){
    const target=$('mugOtherPreview'),rect=target?.getBoundingClientRect(),it=selected();
-   if(ev.type==='pointerup'&&isMug()&&state.mugHandle&&artGesture?.mode==='drag'&&artGestureChanged&&it&&rect&&rect.width&&rect.height&&ev.clientX>=rect.left&&ev.clientX<=rect.right&&ev.clientY>=rect.top&&ev.clientY<=rect.bottom){
-     const zone=mugZone()==='asa'?'corpo':'asa',oldW=product().w;
-     const moved={...it};state.items=state.items.filter(x=>x.id!==it.id);state.mugDesigns=mugSnapshot();
-     state.mugZone=zone;const d=state.mugDesigns[zone];state.items=d?.items?.map(x=>({...x}))||[];state.bg=d?.bg||'#ffffff';
-     moved.scale=(moved.scale||1)*oldW/product().w;const b=boundsHalfSize(moved);moved.scale*=Math.min(1,450/Math.max(1,b.hx),artH()*.45/Math.max(1,b.hy));
-     moved.x=500;moved.y=artH()/2;state.items.push(moved);state.selected=moved.id;
-     $('backgroundColor').value=state.bg;$('bgColorSample').style.backgroundColor=state.bg;lastLayerSignature='';updateMeasurements();finishArtGesture();toast('Camada transferida para '+zone+'.');return;
+   if(ev.type==='pointerup'&&artGestureChanged&&artGesture?.mode==='drag'&&it){
+     const ar=art.getBoundingClientRect(),over=rect&&rect.width&&rect.height&&ev.clientY>=rect.top-12&&ev.clientY<=rect.bottom+12&&ev.clientX>=rect.left-12&&ev.clientX<=rect.right+12;
+     if(isMug()&&state.mugHandle&&(over||it.y<0&&ev.clientY<ar.top)){moveMugLayer();finishArtGesture();return;}
+     it.x=Math.max(0,Math.min(1000,it.x));it.y=Math.max(0,Math.min(artH(),it.y));
    }
    const deselect=artGesture?.blankTap&&!artGestureChanged;
    if(deselect)state.selected=null;
@@ -690,6 +688,9 @@ art.addEventListener('pointercancel',releaseArtPointer);
 art.addEventListener('lostpointercapture',releaseArtPointer);
 $('smartGuidesToggle').addEventListener('change',()=>{activeGuides=null;render();});
 function compactAngle(value){const raw=String(value).trim().replace(',','.');if(!raw||!Number.isFinite(Number(raw)))return;changeItem(it=>it.rotation=((Number(raw)%360)+360)%360,'rotation');toast('Ângulo aplicado.');}
+window.tioApplyAngle=compactAngle;
+window.tioMoveMugLayer=moveMugLayer;
+window.tioDeselect=()=>{state.selected=null;activeGuides=null;render();};
 function changeItem(fn,key='item'){const it=selected();if(!it||it.locked)return;fn(it);render();recordHistory(key+':'+it.id);}
 $('addText').addEventListener('click',createText);$('addImage').addEventListener('click',()=>$('imagePicker').click());
 $('imagePicker').addEventListener('change',async ev=>{await addImage(ev.target.files[0]);ev.target.value='';});
