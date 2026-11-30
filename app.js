@@ -985,6 +985,14 @@ function drawShirtArtwork(g,source,zone){
  g.restore();
 }
 
+function mugArtworkCanvas(zone){
+ const a=zone==='asa'?mugArea():state.product==='caneca'&&state.mugMode==='360'?{w:230,h:97}:PRODUCTS[state.product];
+ const c=document.createElement('canvas');c.width=1000;c.height=Math.max(1,Math.round(1000*a.h/a.w));const g=c.getContext('2d');
+ const d=zone===mugZone()?{items:state.items,bg:state.bg}:state.mugDesigns?.[zone];
+ if(zone==='corpo'){g.fillStyle=d?.bg||'#fff';g.fillRect(0,0,c.width,c.height);}
+ for(const it of d?.items||[])if(!it.hidden)drawElement(g,it,false);
+ return c;
+}
 function renderMockup(){
  const label=$('mockRotateLabel');if(label)label.textContent=state.product==='camiseta'?'Arraste a camiseta com o dedo ou use o controle para girar':'Arraste o produto com o dedo ou use o controle para girar';
  const finishControls=$('mugFinishControl');
@@ -995,7 +1003,7 @@ function renderMockup(){
  if(three){
    let drawn=false;
    try{
-     drawn=mock3d.render(state.product,artworkCanvas(1000,artH(),false,state.product==='camiseta'),mockAngle,state.mugFinishColor,state.product==='camiseta'?{zone:state.shirtZone,bodyColor:state.shirtColor,trimColor:state.shirtTrimColor,collarColor:state.shirtCollarColor,artworks:allShirtArtworks()}:null)!==false;
+     drawn=mock3d.render(state.product,isMug()?mugArtworkCanvas('corpo'):artworkCanvas(1000,artH(),false,state.product==='camiseta'),mockAngle,state.mugFinishColor,state.product==='camiseta'?{zone:state.shirtZone,bodyColor:state.shirtColor,trimColor:state.shirtTrimColor,collarColor:state.shirtCollarColor,artworks:allShirtArtworks()}:isMug()?{handleArt:state.mugHandle?mugArtworkCanvas('asa'):null}:null)!==false;
    }catch(err){
      console.error('Falha no mockup 3D, usando prévia de segurança:',err);
    }
@@ -1011,7 +1019,7 @@ function renderMockup(){
  // A escolha de foto não elimina a mesa em aparelhos sem WebGL.
  if(window.paintTioScene)window.paintTioScene(mock,state.mockSceneChoice,customSceneImage,state.mockTableStyle);
  else stageGradient(g);
- const source=artworkCanvas(1000,artH(),false,state.product==='camiseta');
+ const source=isMug()?mugArtworkCanvas('corpo'):artworkCanvas(1000,artH(),false,state.product==='camiseta');
  if(state.product==='camiseta'){
    drawShirtArtwork(g,source,state.shirtZone);
    return;
