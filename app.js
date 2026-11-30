@@ -61,6 +61,7 @@ function syncProductSelector(){
   shirtPickerMode=false;
  }
  picker.value=isShirt?'shirt:'+state.shirtZone:state.product;
+ const mugOption=picker.querySelector('option[value="caneca"]');if(mugOption)mugOption.textContent=state.product==='caneca'&&state.mugMode==='360'?'Caneca tradicional 360° · 27 × 9,7 cm':'Caneca tradicional · 21 × 9,7 cm';
 }
 
 function cloneShirtDesigns(data=state.shirtDesigns){
@@ -89,6 +90,8 @@ function allProjectImageItems(project){
 }
 function restoreShirtDesignsAfterLoad(data){
  loadMugFields(data);
+ // Projetos 360 antigos usavam 230 mm; preserva dimensões e centralização dos elementos.
+ if(state.product==='caneca'&&state.mugMode==='360'&&Number(data.mugWrapWidth)!==270){const f=230/270;const migrate=items=>{for(const it of items||[]){it.x=500+(it.x-500)*f;it.y*=f;it.scale=(it.scale||1)*f;}};if(mugZone()==='corpo')migrate(state.items);migrate(state.mugDesigns?.corpo?.items);}
  state.shirtDesigns=cloneShirtDesigns(data.shirtDesigns||{});
  if(state.product==='camiseta'){
   // Compatibilidade com arquivos antigos: a arte em items pertence à área selecionada.
@@ -176,14 +179,14 @@ const shirtArea = () => SHIRT_AREAS[state.shirtZone] || SHIRT_AREAS.frente;
 const isMug=()=>['caneca','chopp'].includes(state.product);
 const mugZone=()=>state.mugZone||'corpo';
 const mugArea=()=>({w:state.mugHandleW||80,h:state.mugHandleH||15});
-const product = () => state.product==='camiseta' ? shirtArea() : isMug()&&mugZone()==='asa'?mugArea():state.product==='caneca'&&state.mugMode==='360'?{...PRODUCTS.caneca,w:230}:PRODUCTS[state.product];
+const product = () => state.product==='camiseta' ? shirtArea() : isMug()&&mugZone()==='asa'?mugArea():state.product==='caneca'&&state.mugMode==='360'?{...PRODUCTS.caneca,w:270}:PRODUCTS[state.product];
 function mugSnapshot(){const d=structuredClone(state.mugDesigns||{});if(isMug())d[mugZone()]={items:state.items.map(it=>({...it})),bg:state.bg};return d;}
-function mugFields(){return {mugMode:state.mugMode||'convencional',mugHandle:!!state.mugHandle,mugZone:mugZone(),mugHandleW:state.mugHandleW||80,mugHandleH:state.mugHandleH||15,mugDesigns:mugSnapshot()};}
+function mugFields(){return {mugMode:state.mugMode||'convencional',mugWrapWidth:270,mugHandle:!!state.mugHandle,mugZone:mugZone(),mugHandleW:state.mugHandleW||80,mugHandleH:state.mugHandleH||15,mugDesigns:mugSnapshot()};}
 function loadMugFields(d){Object.assign(state,{mugMode:d.mugMode==='360'?'360':'convencional',mugHandle:!!d.mugHandle,mugZone:d.mugZone==='asa'&&d.mugHandle?'asa':'corpo',mugHandleW:Number(d.mugHandleW)||80,mugHandleH:Number(d.mugHandleH)||15,mugDesigns:structuredClone(d.mugDesigns||{})});}
 function switchMugZone(zone){if(!isMug()||zone===mugZone()||(zone==='asa'&&!state.mugHandle))return;state.mugDesigns=mugSnapshot();state.mugZone=zone;const d=state.mugDesigns[zone];state.items=d?.items?.map(it=>({...it}))||[];state.bg=d?.bg||'#ffffff';state.selected=null;drag=null;activeGuides=null;$('backgroundColor').value=state.bg;$('bgColorSample').style.backgroundColor=state.bg;lastLayerSignature='';updateMeasurements();render();recordHistory();}
 function moveMugLayer(){const it=selected();if(!isMug()||!state.mugHandle||!it||it.locked)return;const zone=mugZone()==='asa'?'corpo':'asa',oldW=product().w,moved={...it};state.items=state.items.filter(x=>x.id!==it.id);state.mugDesigns=mugSnapshot();state.mugZone=zone;const d=state.mugDesigns[zone];state.items=d?.items?.map(x=>({...x}))||[];state.bg=d?.bg||'#ffffff';moved.scale=(moved.scale||1)*oldW/product().w;const b=boundsHalfSize(moved);moved.scale*=Math.min(1,450/Math.max(1,b.hx),artH()*.45/Math.max(1,b.hy));moved.x=500;moved.y=artH()/2;state.items.push(moved);state.selected=moved.id;$('backgroundColor').value=state.bg;$('bgColorSample').style.backgroundColor=state.bg;lastLayerSignature='';updateMeasurements();render();recordHistory();toast('Camada transferida para '+zone+'.');}
 function mugPanel(){let p=$('mugSurfacePanel');if(!p){p=document.createElement('div');p.id='mugSurfacePanel';p.style.cssText='display:grid;gap:5px;padding:6px;background:#102b42;color:white;border-radius:8px;flex-shrink:0';p.innerHTML='<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span id="mugModeLabel"></span><label><input type="checkbox" id="mugHandle"> Personalizar asa</label></div><div id="mugHandleControls" style="display:flex;gap:5px;align-items:center;flex-wrap:wrap"><button type="button" id="mugAsa">Asa</button><input aria-label="Largura da asa em mm" id="mugW" type="number" min="5" max="300" style="width:65px"><span>×</span><input aria-label="Altura da asa em mm" id="mugH" type="number" min="5" max="300" style="width:65px"><span>mm</span></div><button type="button" id="mugCorpo">Arte geral</button><canvas id="mugOtherPreview" style="max-height:65px;max-width:100%;object-fit:contain;justify-self:center;background:white"></canvas>';const wrap=$('artCanvasWrap');wrap.parentNode.insertBefore(p,wrap);$('mugHandle').onchange=e=>{if(!e.target.checked)switchMugZone('corpo');state.mugHandle=e.target.checked;render();recordHistory()};$('mugAsa').onclick=()=>switchMugZone('asa');$('mugCorpo').onclick=()=>switchMugZone('corpo');$('mugOtherPreview').onclick=()=>switchMugZone(mugZone()==='asa'?'corpo':'asa');for(const [id,key] of [['mugW','mugHandleW'],['mugH','mugHandleH']])$(id).onchange=e=>{const v=Number(e.target.value);if(v>=5&&v<=300){state[key]=v;updateMeasurements();render();recordHistory()}else render()};}
-p.style.display=isMug()?'grid':'none';if(!isMug())return;$('mugModeLabel').textContent=state.mugMode==='360'?'Caneca 360°':'Convencional';$('mugHandle').checked=!!state.mugHandle;$('mugHandleControls').style.display=state.mugHandle?'flex':'none';$('mugCorpo').textContent=mugZone()==='corpo'?'✓ Arte geral':'Editar arte geral';$('mugAsa').textContent=mugZone()==='asa'?'✓ Asa':'Editar asa';$('mugW').value=mugArea().w;$('mugH').value=mugArea().h;const c=$('mugOtherPreview');c.style.display=state.mugHandle?'block':'none';if(state.mugHandle){const z=mugZone()==='asa'?'corpo':'asa',a=z==='asa'?mugArea():state.product==='caneca'&&state.mugMode==='360'?{w:230,h:97}:PRODUCTS[state.product],d=state.mugDesigns?.[z];c.width=500;c.height=Math.max(1,Math.round(500*a.h/a.w));const g=c.getContext('2d');g.fillStyle=d?.bg||'#ffffff';g.fillRect(0,0,c.width,c.height);g.scale(.5,.5);for(const it of d?.items||[])if(!it.hidden)drawElement(g,it,false);c.title='Toque para editar '+z;}}
+p.style.display=isMug()?'grid':'none';if(!isMug())return;$('mugModeLabel').textContent=state.mugMode==='360'?'Caneca 360°':'Convencional';$('mugHandle').checked=!!state.mugHandle;$('mugHandleControls').style.display=state.mugHandle?'flex':'none';$('mugCorpo').textContent=mugZone()==='corpo'?'✓ Arte geral':'Editar arte geral';$('mugAsa').textContent=mugZone()==='asa'?'✓ Asa':'Editar asa';$('mugW').value=mugArea().w;$('mugH').value=mugArea().h;const c=$('mugOtherPreview');c.style.display=state.mugHandle?'block':'none';if(state.mugHandle){const z=mugZone()==='asa'?'corpo':'asa',a=z==='asa'?mugArea():state.product==='caneca'&&state.mugMode==='360'?{w:270,h:97}:PRODUCTS[state.product],d=state.mugDesigns?.[z];c.width=500;c.height=Math.max(1,Math.round(500*a.h/a.w));const g=c.getContext('2d');g.fillStyle=d?.bg||'#ffffff';g.fillRect(0,0,c.width,c.height);g.scale(.5,.5);for(const it of d?.items||[])if(!it.hidden)drawElement(g,it,false);c.title='Toque para editar '+z;}}
 
 const artH = () => Math.round(1000 * product().h/product().w);
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastHandle);toastHandle=setTimeout(()=>el.classList.remove('show'),3300);}
@@ -824,15 +827,15 @@ function stageGradient(g){
  g.fillStyle='rgba(78,58,40,.17)';g.beginPath();g.ellipse(550,532,325,26,0,0,Math.PI*2);g.fill();
  g.fillStyle='rgba(66,53,39,.08)';g.beginPath();g.ellipse(550,532,256,13,0,0,Math.PI*2);g.fill();
 }
-function drawWrappedTexture(g,source,left,right,top,bottom,angle){
+function drawWrappedTexture(g,source,left,right,top,bottom,angle,fullWrap=false){
  // Image width covers approx. 275° of cup circumference with an unprintable handle gap.
  // Clip and warp the source as if wrapped around an illustrated cylinder.
- const width=right-left,spread=275*Math.PI/180,shift=angle*Math.PI/180;
+ const width=right-left,spread=(fullWrap?360:275)*Math.PI/180,shift=angle*Math.PI/180;
  const sxHalf=(source.width-1),cy=(top+bottom)/2;
  for(let x=Math.floor(left);x<right;x+=1){
    const u=Math.max(-.996,Math.min(.996, (x-left)/width*2-1));
    const theta=Math.asin(u);
-   const printable=(theta+shift)/spread+.5;
+   let printable=(theta+shift)/spread+.5;if(fullWrap)printable=((printable%1)+1)%1;
    if(printable<0||printable>1)continue;
    const sx=Math.min(sxHalf,Math.max(0,Math.round(printable*sxHalf)));
    const curve=(1-Math.sqrt(Math.max(0,1-u*u)));
@@ -986,7 +989,7 @@ function drawShirtArtwork(g,source,zone){
 }
 
 function mugArtworkCanvas(zone){
- const a=zone==='asa'?mugArea():state.product==='caneca'&&state.mugMode==='360'?{w:230,h:97}:PRODUCTS[state.product];
+ const a=zone==='asa'?mugArea():state.product==='caneca'&&state.mugMode==='360'?{w:270,h:97}:PRODUCTS[state.product];
  const c=document.createElement('canvas');c.width=1000;c.height=Math.max(1,Math.round(1000*a.h/a.w));const g=c.getContext('2d');
  const d=zone===mugZone()?{items:state.items,bg:state.bg}:state.mugDesigns?.[zone];
  if(zone==='corpo'){g.fillStyle=d?.bg||'#fff';g.fillRect(0,0,c.width,c.height);}
@@ -1003,7 +1006,7 @@ function renderMockup(){
  if(three){
    let drawn=false;
    try{
-     drawn=mock3d.render(state.product,isMug()?mugArtworkCanvas('corpo'):artworkCanvas(1000,artH(),false,state.product==='camiseta'),mockAngle,state.mugFinishColor,state.product==='camiseta'?{zone:state.shirtZone,bodyColor:state.shirtColor,trimColor:state.shirtTrimColor,collarColor:state.shirtCollarColor,artworks:allShirtArtworks()}:isMug()?{handleArt:state.mugHandle?mugArtworkCanvas('asa'):null}:null)!==false;
+     drawn=mock3d.render(state.product,isMug()?mugArtworkCanvas('corpo'):artworkCanvas(1000,artH(),false,state.product==='camiseta'),mockAngle,state.mugFinishColor,state.product==='camiseta'?{zone:state.shirtZone,bodyColor:state.shirtColor,trimColor:state.shirtTrimColor,collarColor:state.shirtCollarColor,artworks:allShirtArtworks()}:isMug()?{fullWrap:state.product==='caneca'&&state.mugMode==='360',handleArt:state.mugHandle?mugArtworkCanvas('asa'):null}:null)!==false;
    }catch(err){
      console.error('Falha no mockup 3D, usando prévia de segurança:',err);
    }
@@ -1069,7 +1072,7 @@ function renderMockup(){
  g.save();g.clip();
  // Estampa dentro de área útil: sem cobrir bordas e sem inverter texto.
  const printTop=top+14,printBottom=bottom-12;
- drawWrappedTexture(g,source,left+14,right-14,printTop,printBottom,mockAngle);
+ drawWrappedTexture(g,source,left+14,right-14,printTop,printBottom,mockAngle,state.product==='caneca'&&state.mugMode==='360');
  const shadow=g.createLinearGradient(left,0,right,0);
  shadow.addColorStop(0,'rgba(14,46,67,.46)');shadow.addColorStop(.08,'rgba(14,46,67,.20)');
  shadow.addColorStop(.26,'rgba(255,255,255,.05)');shadow.addColorStop(.49,'rgba(255,255,255,.15)');
@@ -1538,7 +1541,7 @@ const PROJECT_CHOICE_STEPS={
  caneca:{title:'Qual caneca você quer criar?',description:'Escolha o modelo de caneca para montar a arte.',overline:'CANECAS',parent:'root',items:[
   {product:'caneca',label:'Caneca tradicional',detail:'Medida 21 × 9,7 cm',icon:'☕',photo:'produto-caneca.webp',tone:'is-purple',arrow:'✓'},
   {product:'chopp',label:'Caneca de chopp',detail:'Medida 20,5 × 14,5 cm',icon:'🍺',photo:'produto-chopp.webp?v=1170',tone:'is-teal',arrow:'✓'},
-  {product:'caneca',format:'360',label:'Caneca tradicional 360°',detail:'Medida 23 × 9,7 cm',icon:'☕',photo:'produto-caneca.webp',tone:'is-blue',arrow:'✓'}
+  {product:'caneca',format:'360',label:'Caneca tradicional 360°',detail:'Medida 27 × 9,7 cm',icon:'☕',photo:'produto-caneca.webp',tone:'is-blue',arrow:'✓'}
  ]},
  azulejo:{title:'Qual tamanho de azulejo?',description:'Selecione a medida do azulejo para começar o layout.',overline:'AZULEJOS',parent:'root',items:[
   {product:'azulejo20',label:'20 × 20 cm',detail:'Área quadrada maior',icon:'▦',photo:'produto-azulejo.webp',tone:'is-green',arrow:'✓'},
