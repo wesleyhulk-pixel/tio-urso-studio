@@ -1323,7 +1323,7 @@ async function encodeMp4WithWebCodecs(config,button,startAngle,duration){
   const count=fps*duration;
   for(let i=0;i<count;i++){
    if(encoderError)throw encoderError;
-   paintMp4Frame(canvas,g,startAngle,i/count);
+   paintMp4Frame(canvas,g,startAngle,i/Math.max(1,count-1));
    await nextPaint();
    const frame=new VideoFrame(canvas,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps)});
    try{encoder.encode(frame,{keyFrame:i%48===0});}finally{frame.close();}
@@ -1376,7 +1376,9 @@ async function exportMockupMp4(){
  const button=$('exportMockupMp4');
  if(button.disabled)return;
  if(!rotaryProducts.has(state.product)){toast('MP4 360° disponível para canecas, squeeze e camiseta.');return;}
- const release=setButtonBusy(button,true,'Verificando MP4…'),startAngle=mockAngle,duration=mp4Duration();
+ const release=setButtonBusy(button,true,'Verificando MP4…'),previousAngle=mockAngle,duration=mp4Duration();
+ // Canecas sempre começam pela asa; outros produtos preservam o ângulo escolhido.
+ const startAngle=['caneca','chopp'].includes(state.product)?180:previousAngle;
  const durationPicker=$('mp4Duration');durationPicker.disabled=true;
  try{
   const config=await mp4EncoderConfig(),type=mp4RecorderType();
@@ -1388,7 +1390,7 @@ async function exportMockupMp4(){
  }catch(error){
   console.error('Falha na exportação MP4:',error);
   toast('Falha ao exportar MP4: '+error.message);
- }finally{durationPicker.disabled=false;updateMockAngle(startAngle);release();}
+ }finally{durationPicker.disabled=false;updateMockAngle(previousAngle);release();}
 }
 $('exportMockupMp4')?.addEventListener('click',exportMockupMp4);
 $('clearArtwork')?.addEventListener('click',async()=>{
