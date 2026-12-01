@@ -1280,7 +1280,12 @@ function setButtonBusy(button,busy,labelBusy='Processando…'){
  button.innerHTML=busy?labelBusy:original;
  return ()=>setButtonBusy(button,false,labelBusy);
 }
-const MP4_SETTINGS={width:720,height:1280,fps:24,duration:6,bitrate:3800000};
+const MP4_SETTINGS={width:720,height:1280,fps:24,duration:30,bitrate:3800000};
+const MP4_DURATIONS=[6,12,20,30,33];
+function mp4Duration(){const value=Number($('mp4Duration')?.value);return MP4_DURATIONS.includes(value)?value:MP4_SETTINGS.duration;}
+function syncMp4Duration(){const duration=mp4Duration();$('mp4ExportHint').textContent=`Vídeo MP4 360° · ${duration} segundos por volta · 24 FPS · H.264 (depende do navegador).`;try{localStorage.setItem('tioMp4Duration',String(duration));}catch(_){} }
+try{const saved=Number(localStorage.getItem('tioMp4Duration'));if(MP4_DURATIONS.includes(saved))$('mp4Duration').value=String(saved);}catch(_){}
+$('mp4Duration')?.addEventListener('change',syncMp4Duration);syncMp4Duration();
 function mp4RecorderType(){
  if(typeof MediaRecorder==='undefined'||typeof MediaRecorder.isTypeSupported!=='function')return null;
  return ['video/mp4;codecs="avc1.42E01F"','video/mp4;codecs="avc1.42001F"','video/mp4;codecs=h264','video/mp4']
@@ -1302,8 +1307,8 @@ function paintMp4Frame(canvas,g,startAngle,progress){
  g.clearRect(0,0,canvas.width,canvas.height);
  g.drawImage(image,0,0,canvas.width,canvas.height);
 }
-async function encodeMp4WithWebCodecs(config,button,startAngle){
- const {width,height,fps,duration}=MP4_SETTINGS;
+async function encodeMp4WithWebCodecs(config,button,startAngle,duration){
+ const {width,height,fps}=MP4_SETTINGS;
  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
  const g=canvas.getContext('2d',{alpha:false});
  if(!g)throw new Error('Não foi possível preparar o vídeo.');
@@ -1331,8 +1336,8 @@ async function encodeMp4WithWebCodecs(config,button,startAngle){
   return muxer.finalize();
  }finally{try{encoder.close();}catch(_){}}
 }
-async function encodeMp4WithMediaRecorder(mimeType,button,startAngle){
- const {width,height,duration,bitrate}=MP4_SETTINGS;
+async function encodeMp4WithMediaRecorder(mimeType,button,startAngle,duration){
+ const {width,height,bitrate}=MP4_SETTINGS;
  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
  const g=canvas.getContext('2d',{alpha:false});
  if(!g||!canvas.captureStream)throw new Error('Gravação de canvas não disponível.');
@@ -1371,18 +1376,19 @@ async function exportMockupMp4(){
  const button=$('exportMockupMp4');
  if(button.disabled)return;
  if(!rotaryProducts.has(state.product)){toast('MP4 360° disponível para canecas, squeeze e camiseta.');return;}
- const release=setButtonBusy(button,true,'Verificando MP4…'),startAngle=mockAngle;
+ const release=setButtonBusy(button,true,'Verificando MP4…'),startAngle=mockAngle,duration=mp4Duration();
+ const durationPicker=$('mp4Duration');durationPicker.disabled=true;
  try{
   const config=await mp4EncoderConfig(),type=mp4RecorderType();
   if(!config&&!type)throw new Error('Seu navegador não oferece H.264/MP4. Atualize o Chrome ou tente em outro dispositivo.');
-  const blob=config?await encodeMp4WithWebCodecs(config,button,startAngle):await encodeMp4WithMediaRecorder(type,button,startAngle);
+  const blob=config?await encodeMp4WithWebCodecs(config,button,startAngle,duration):await encodeMp4WithMediaRecorder(type,button,startAngle,duration);
   if(blob.size<2000)throw new Error('O arquivo MP4 parece incompleto.');
   downloadBlob(blob,safeFilename('mp4','mockup-360'));
   toast('MP4 360° salvo! Qualidade superior ao GIF.');
  }catch(error){
   console.error('Falha na exportação MP4:',error);
   toast('Falha ao exportar MP4: '+error.message);
- }finally{updateMockAngle(startAngle);release();}
+ }finally{durationPicker.disabled=false;updateMockAngle(startAngle);release();}
 }
 $('exportMockupMp4')?.addEventListener('click',exportMockupMp4);
 $('clearArtwork')?.addEventListener('click',async()=>{
