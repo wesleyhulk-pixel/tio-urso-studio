@@ -3,7 +3,7 @@
   'use strict';
   if('serviceWorker' in navigator) {
     window.addEventListener('load', async () => {
-      let accepted=false, reloading=false, dismissed=null, registration;
+      let accepted=false, reloading=false, dismissed=null, registration, checking=false;
       const showUpdate=()=>{
         const worker=registration?.waiting;
         if(!worker || !navigator.serviceWorker.controller || worker===dismissed || document.getElementById('studioUpdateNotice')) return;
@@ -14,7 +14,7 @@
         panel.style.cssText='position:fixed;z-index:10000;bottom:calc(88px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92vw,420px);box-sizing:border-box;padding:18px;border-radius:18px;background:#0b2036;color:white;box-shadow:0 8px 32px #0005;font:14px system-ui';
         panel.innerHTML='<strong style="font-size:17px">🐻 Nova versão disponível!</strong><p>Salve seu projeto antes de atualizar. Você pode continuar criando e atualizar mais tarde.</p><div style="display:flex;gap:8px"><button type="button" style="flex:1;padding:12px;border:0;border-radius:10px;background:#63e3eb;color:#0b2036;font-weight:700">Atualizar agora</button><button type="button" style="flex:1;padding:12px;border:1px solid #ffffff55;border-radius:10px;background:transparent;color:white">Mais tarde</button></div>';
         const [apply,later]=panel.querySelectorAll('button');
-        later.onclick=()=>{dismissed=worker;panel.remove();};
+        later.onclick=()=>{dismissed=worker;panel.remove();setTimeout(()=>{dismissed=null;showUpdate();},300000);};
         apply.onclick=async()=>{
           const confirmed=await new Promise(resolve=>{
             if(document.getElementById('studioUpdateConfirm')){resolve(false);return;}
@@ -43,14 +43,16 @@
       });
       try{
         registration=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
-        const watch=worker=>{if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='installed')showUpdate();});};
+        const watch=worker=>{if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='installed'){showUpdate();const status=document.getElementById('studioUpdateStatus');if(status&&registration.waiting)status.textContent='Atualização disponível.';}});};
         registration.addEventListener('updatefound',()=>watch(registration.installing));
         watch(registration.installing);showUpdate();
-        const check=()=>{if(navigator.onLine)registration.update().then(showUpdate).catch(err=>console.warn('PWA update:',err));};
+        const check=async(manual=false)=>{const status=document.getElementById('studioUpdateStatus');if(checking)return;if(!navigator.onLine){if(manual)status.textContent='Sem conexão. Tente novamente.';return;}checking=true;if(manual){dismissed=null;status.textContent='Verificando…';}try{await registration.update();showUpdate();if(manual)status.textContent=registration.waiting?'Atualização disponível.':registration.installing?'Baixando atualização…':'Nenhuma atualização do aplicativo encontrada.';}catch(err){if(manual)status.textContent='Não foi possível verificar. Tente novamente.';console.warn('PWA update:',err);}finally{checking=false;}};
+        const footer=document.querySelector('main footer');if(footer){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='↻ Verificar atualizações';b.style.cssText='display:block;margin:12px auto';const status=document.createElement('small');status.id='studioUpdateStatus';status.setAttribute('aria-live','polite');footer.append(b,status);b.onclick=()=>check(true);}
         check();
-        setInterval(()=>{if(!document.hidden)check();},300000);
+        setInterval(()=>{if(!document.hidden)check();},60000);
+        window.addEventListener('focus',()=>check());window.addEventListener('pageshow',()=>check());
         document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
-        window.addEventListener('online',check);
+        window.addEventListener('online',()=>check());
       }catch(err){console.warn('PWA:',err);}
     }, {once:true});
   }
