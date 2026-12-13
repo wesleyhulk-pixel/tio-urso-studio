@@ -47,7 +47,7 @@
 .studio-technical p{margin:10px 0 0}
 @media(prefers-reduced-motion:reduce){.studio-nav .tab,.mockup-actions-grid .btn{transition:none}}
 </style>
-<style>#studioBack{flex:none;width:40px;height:40px;display:grid;place-items:center;background:#ffffff12;color:#fff;border:1px solid #ffffff35;border-radius:12px;padding:0}#studioBack[hidden]{display:none!important}</style></head>
+<style>#studioBack{flex:none;width:40px;height:40px;display:grid;place-items:center;background:#ffffff12;color:#fff;border:1px solid #ffffff35;border-radius:12px;padding:0}#studioBack[hidden]{display:none!important}</style><style>.laser-home-actions{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:2}.laser-home-actions .btn{min-width:0;width:auto;padding:12px 10px;font-size:13px;white-space:nowrap}.laser-launch{background:#0b243c!important;color:#83e1e8!important;border:1px solid #62cbd8!important}#studioLaserDialog{width:min(90vw,480px);box-sizing:border-box;border:1px solid #b9dce5;border-radius:22px;padding:24px;background:#edf5fa;color:#102f44}#studioLaserDialog::backdrop{background:#071d37bb}@media(max-width:600px){.home-hero-card:has(.laser-home-actions){grid-template-columns:minmax(0,1fr) 75px}.laser-home-actions{width:calc(100% + 89px);flex-wrap:nowrap}.home-hero-mascot{margin-bottom:55px}}</style></head>
 <body>
  <div id="pwaIntro" role="dialog" aria-modal="true" aria-label="Abertura do Tio Urso Studio">
    <canvas id="pwaIntroCanvas" width="540" height="960" role="img" aria-label="Um tapão diagonal de urso rasga a tela e revela Tio Urso Oficial Studio"></canvas>
@@ -66,7 +66,7 @@
         <span class="eyebrow">✦ FAÇA SUA IDEIA ACONTECER</span>
         <h1>Crie. Personalize.<br><em>Visualize. Venda.</em></h1>
         <p>Artes, mockups e orçamentos para seus produtos personalizados, direto do celular.</p>
-        <button class="btn btn-white hero-launch" type="button" id="newProjectHome">＋ Novo projeto <span>→</span></button>
+        <div class="laser-home-actions"><button class="btn btn-white hero-launch" type="button" id="newProjectHome">＋ Novo projeto</button><button class="btn laser-launch" type="button" id="studioLaserOpen">⚡ Studio Laser</button></div>
       </div>
       <img class="home-hero-mascot" src="mascote-home.png?v=1180" alt="Mascote Tio Urso Studio com caneca e pincel">
     </div>
@@ -410,5 +410,5 @@ document.addEventListener('DOMContentLoaded',()=>{
  close();sync();
 });
 </script>
-</body>
+<dialog id="studioLaserDialog" aria-labelledby="studioLaserTitle"><h2 id="studioLaserTitle">⚡ Studio Laser</h2><p>Nosso ambiente de projetos para corte e gravação a laser está em desenvolvimento.</p><p>Em breve: caixas, dobradiças, expositores e organizadores.</p><form method="dialog"><button class="btn primary" type="submit">← Voltar</button></form></dialog><script>document.getElementById("studioLaserOpen").addEventListener("click",function(){document.getElementById("studioLaserDialog").showModal()});</script></body>
 </html>
