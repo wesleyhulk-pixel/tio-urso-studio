@@ -218,12 +218,12 @@ function updateProductSpecificUI(){
  }
 }
 function canvasFont(it){const family=String(it.font||'Arial').replace(/[\"\\]/g,'');return `bold ${it.fontSize||65}px \"${family}\"`;}
-function itemDimensions(it){
+function itemDimensions(it,cache=imageCache){
  if(it.kind==='text'){const size=it.fontSize||65;ctx.save();ctx.font=canvasFont(it);const w=ctx.measureText(it.text||' ').width;ctx.restore();return {w:Math.max(w,20),h:size*1.18};}
- const img=imageCache.get(it.id);return {w:it.baseW||330,h:it.baseH||(img?330*img.naturalHeight/img.naturalWidth:200)};
+ const img=cache.get(it.id);return {w:it.baseW||330,h:it.baseH||(img?330*img.naturalHeight/img.naturalWidth:200)};
 }
-function drawElement(g,it,selection=false){
- const {w,h}=itemDimensions(it);g.save();g.globalAlpha=Math.max(0,Math.min(1,Number(it.opacity ?? 1)));g.translate(it.x,it.y);g.rotate((it.rotation||0)*Math.PI/180);g.scale(it.scale||1,it.scale||1);
+function drawElement(g,it,selection=false,cache=imageCache){
+ const {w,h}=itemDimensions(it,cache);g.save();g.globalAlpha=Math.max(0,Math.min(1,Number(it.opacity ?? 1)));g.translate(it.x,it.y);g.rotate((it.rotation||0)*Math.PI/180);g.scale(it.scale||1,it.scale||1);
  if(it.kind==='text'){
   const size=it.fontSize||65;
   g.font=canvasFont(it);g.textBaseline='middle';g.textAlign='center';
@@ -234,7 +234,7 @@ function drawElement(g,it,selection=false){
   if((it.shadowBlur||0)>0){g.shadowColor=it.shadowColor||'#293f4b';g.shadowBlur=it.shadowBlur||0;g.shadowOffsetX=4;g.shadowOffsetY=4;}
   g.fillText(it.text||' ',0,0);
 }
- else{const img=imageCache.get(it.id);if(img?.complete&&img.naturalWidth)g.drawImage(img,-w/2,-h/2,w,h);}
+ else{const img=cache.get(it.id);if(img?.complete&&img.naturalWidth)g.drawImage(img,-w/2,-h/2,w,h);}
  // A borda de seleção agora é um overlay HTML com alças, nunca vai para PNG/MP4.
  g.restore();
 }
@@ -1572,6 +1572,104 @@ async function galleryRestore(entry){
   updateMeasurements();render();resetHistory();activeGalleryId=entry.id;switchView('editor');toast('Arte aberta da galeria.');
  }catch(e){toast('Falha ao abrir arte: '+e.message);}
 }
+
+ // Exportação da galeria: não altera o editor, nem os projetos salvos.
+ function galleryExportAreas(data){
+  const active={items:data.items||[],bg:data.bg||'#ffffff'};
+  if(data.product==='camiseta'){
+   const zone=SHIRT_AREAS[data.shirtZone]?data.shirtZone:'frente';
+   return Object.entries(SHIRT_AREAS).map(([key,size])=>({key,size,design:key===zone?active:data.shirtDesigns?.[key]})).filter(a=>a.design?.items?.length||a.key===zone);
+  }
+  if(['caneca','chopp'].includes(data.product)){
+   const zone=data.mugZone==='asa'&&data.mugHandle?'asa':'corpo';
+   const keys=data.mugHandle?['corpo','asa']:['corpo'];
+   return keys.map(key=>{
+    const size=key==='asa'?{w:Number(data.mugHandleW)||80,h:Number(data.mugHandleH)||15}:data.product==='caneca'&&data.mugMode==='360'?{w:270,h:97}:PRODUCTS[data.product];
+    let design=key===zone?active:data.mugDesigns?.[key]||{items:[],bg:'#ffffff'};
+    if(key==='corpo'&&data.product==='caneca'&&data.mugMode==='360'&&Number(data.mugWrapWidth)!==270){
+     const f=230/270;design={...design,items:design.items.map(it=>({...it,x:500+(it.x-500)*f,y:it.y*f,scale:(it.scale||1)*f}))};
+    }
+    return {key,size,design};
+   }).filter(a=>a.design.items.length||a.key===zone);
+  }
+  return [{key:'arte',size:PRODUCTS[data.product],design:active}];
+ }
+ function galleryExportName(entry){return (galleryName(entry).normalize('NFC').replace(/[^\p{L}\p{N} _-]/gu,'-').trim().slice(0,90)||'projeto');}
+ async function galleryArtworkFile(area,data,base,mirror){
+  const {size,design,key}=area;
+  if(!size||!Number.isFinite(size.w)||!Number.isFinite(size.h)||size.w<=0||size.h<=0)throw new Error('Dimensões inválidas.');
+  const items=design.items.filter(it=>!it.hidden);
+  const fonts=[...new Set(items.filter(it=>it.kind==='text').map(it=>it.font||'Arial'))];
+  for(const family of fonts){
+   const info=data.customFonts?.[family];
+   if(/^TUS_[a-z0-9]+$/i.test(family)&&typeof info?.src==='string'&&info.src.length<=4000000){
+    if(!document.fonts?.check(canvasFont({font:family})))await loadCustomFont(family,info.src);
+    else if(![...document.fonts].some(f=>f.family===family&&f.status==='loaded'))await loadCustomFont(family,info.src);
+   }
+  }
+  if(document.fonts)await Promise.race([Promise.all(fonts.map(font=>document.fonts.load(canvasFont({font})).catch(()=>[]))),new Promise(r=>setTimeout(r,6500))]);
+  const cache=new Map(await Promise.all(items.filter(it=>it.kind==='image').map(async it=>[it.id,await decodeImage(it.src)])));
+  const c=document.createElement('canvas');c.width=mmtoPx(size.w);c.height=mmtoPx(size.h);
+  const g=c.getContext('2d'),h=Math.round(1000*size.h/size.w);
+  if(mirror){g.translate(c.width,0);g.scale(-1,1);}
+  g.scale(c.width/1000,c.height/h);
+  g.fillStyle=design.bg||'#ffffff';g.fillRect(0,0,1000,h);
+  for(const it of items)drawElement(g,it,false,cache);
+  const blob=await png300(await toBlob(c));
+  return {name:base+'-'+key+(mirror?'-espelhada':'')+'.png',blob};
+ }
+ async function galleryOriginalFile(it,base,i){
+  const img=await decodeImage(it.src);
+  const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);
+  return {name:base+'-imagem-'+(i+1)+'.png',blob:await toBlob(c)};
+ }
+ // ZIP sem dependências: arquivos PNG já são comprimidos.
+ async function galleryZip(files){
+  const enc=new TextEncoder(),parts=[],central=[];let offset=0,centralSize=0;
+  for(const file of files){
+   const name=enc.encode(file.name),bytes=new Uint8Array(await file.blob.arrayBuffer()),crc=crc32(bytes);
+   const local=new Uint8Array(30+name.length),v=new DataView(local.buffer);
+   v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint16(12,33,true);v.setUint32(14,crc,true);v.setUint32(18,bytes.length,true);v.setUint32(22,bytes.length,true);v.setUint16(26,name.length,true);local.set(name,30);
+   const cd=new Uint8Array(46+name.length),d=new DataView(cd.buffer);
+   d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x800,true);d.setUint16(14,33,true);d.setUint32(16,crc,true);d.setUint32(20,bytes.length,true);d.setUint32(24,bytes.length,true);d.setUint16(28,name.length,true);d.setUint32(42,offset,true);cd.set(name,46);
+   parts.push(local,bytes);central.push(cd);centralSize+=cd.length;offset+=local.length+bytes.length;
+  }
+  const end=new Uint8Array(22),e=new DataView(end.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,centralSize,true);e.setUint32(16,offset,true);
+  return new Blob([...parts,...central,end],{type:'application/zip'});
+ }
+ function galleryDownloadDialog(entry){
+  if(document.getElementById('studioActionConfirm'))return;
+  const data=entry.project;
+  if(!data||!PRODUCTS[data.product]){toast('Projeto incompatível.');return;}
+  const areas=galleryExportAreas(data),seen=new Set(),images=[];
+  for(const a of areas)for(const it of a.design.items||[])if(it.kind==='image'&&it.src&&!seen.has(it.id)){seen.add(it.id);images.push(it);}
+  const d=document.createElement('dialog');d.id='studioActionConfirm';
+  d.style.cssText='box-sizing:border-box;width:min(90vw,400px);max-height:85dvh;overflow:auto;border:1px solid #28556b;border-radius:24px;padding:20px;background:#0b2036;color:#f4fbff;font:15px system-ui;text-align:center';
+  d.innerHTML='<style>#studioActionConfirm::backdrop{background:#061426b8;backdrop-filter:blur(4px)}</style><h2>Baixar projeto</h2><p data-name></p><label style="display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0"><input type="checkbox" data-mirror> Espelhar arte completa</label><div data-options style="display:grid;gap:8px"></div><p style="font-size:12px;color:#c7d7e5">Arte completa em 300 DPI. Imagens individuais são as imagens salvas, sem edição do projeto.</p><button type="button" data-close style="padding:12px;border-radius:10px;width:100%">Fechar</button>';
+  d.querySelector('[data-name]').textContent=galleryName(entry);
+  const options=d.querySelector('[data-options]'),base=galleryExportName(entry);
+  let busy=false;
+  const add=(label,make,zipName,thumb)=>{
+   const b=document.createElement('button');b.type='button';b.style.cssText='display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;border:0;border-radius:10px;background:#eef7fa;color:#15546a;font-weight:700';
+   if(thumb){const img=document.createElement('img');img.src=thumb;img.alt='';img.style.cssText='width:48px;height:40px;object-fit:contain;background:white;border-radius:4px';b.append(img);}
+   b.append(document.createTextNode(label));options.append(b);
+   b.onclick=async()=>{if(busy)return;busy=true;const buttons=[...d.querySelectorAll('button')];buttons.forEach(x=>x.disabled=true);
+    try{const files=await make(d.querySelector('[data-mirror]').checked);if(!files.length)throw new Error('Nenhuma imagem disponível.');
+     if(zipName)downloadBlob(await galleryZip(files),base+'-'+zipName+'.zip');else downloadBlob(files[0].blob,files[0].name);
+     toast('Download preparado.');
+    }catch(e){toast('Falha ao baixar: '+e.message);}
+    finally{busy=false;buttons.forEach(x=>x.disabled=false);}
+   };
+  };
+  const complete=async mirror=>{const files=[];for(const a of areas)files.push(await galleryArtworkFile(a,data,base,mirror));return files;};
+  const originals=async()=>{const files=[];for(let i=0;i<images.length;i++)files.push(await galleryOriginalFile(images[i],base,i));return files;};
+  add('Baixar tudo (ZIP)',async mirror=>[...await complete(mirror),...await originals()],'completo');
+  add('Arte completa (PNG'+(areas.length>1?' em ZIP':'')+')',complete,areas.length>1?'artes':null);
+  if(images.length>1)add('Todas as imagens (ZIP)',originals,'imagens');
+  images.forEach((it,i)=>add('Imagem '+(i+1)+' (PNG)',async()=>[await galleryOriginalFile(it,base,i)],null,it.src));
+  d.querySelector('[data-close]').onclick=()=>{if(!busy)d.remove()};d.oncancel=e=>{e.preventDefault();if(!busy)d.remove()};document.body.append(d);try{d.showModal()}catch(e){d.remove();}
+ }
+
 function addGalleryCard(entry){
  const card=document.createElement('article');card.className='gallery-saved-card';
  const preview=document.createElement('button');preview.className='gallery-card-preview';preview.type='button';preview.setAttribute('aria-label','Abrir '+galleryCategoryLabel(entry.product));
@@ -1586,7 +1684,7 @@ function addGalleryCard(entry){
   if(!await studioConfirm('Excluir esta arte?','Esta arte será removida da galeria. Esta ação não poderá ser desfeita.','Excluir arte',true))return;
   try{await galleryDelete(entry.id);if(activeGalleryId===entry.id)activeGalleryId=null;await refreshGallery();toast('Arte excluída da galeria.');}catch(e){toast('Falha ao excluir: '+e.message);}
  });
- const rename=document.createElement('button');rename.type='button';rename.textContent='Renomear';rename.style.cssText='width:100%;margin-top:8px;padding:10px;border:1px solid #c7dce3;border-radius:12px;background:#eef7fa;color:#15546a;font-weight:700';rename.onclick=async()=>{const choice=await galleryNameDialog('Renomear arte',galleryName(entry));if(!choice)return;try{const latest=(await galleryGetAll()).find(e=>e.id===entry.id);if(!latest)return;await galleryPut({...latest,name:choice.name});await refreshGallery();toast('Arte renomeada.');}catch(e){toast('Falha ao renomear: '+e.message)}};actions.append(open,remove);footer.append(label,actions,rename);card.append(preview,footer);
+ const rename=document.createElement('button');rename.type='button';rename.textContent='Renomear';rename.style.cssText='width:100%;margin-top:8px;padding:10px;border:1px solid #c7dce3;border-radius:12px;background:#eef7fa;color:#15546a;font-weight:700';rename.onclick=async()=>{const choice=await galleryNameDialog('Renomear arte',galleryName(entry));if(!choice)return;try{const latest=(await galleryGetAll()).find(e=>e.id===entry.id);if(!latest)return;await galleryPut({...latest,name:choice.name});await refreshGallery();toast('Arte renomeada.');}catch(e){toast('Falha ao renomear: '+e.message)}};actions.append(open,remove);const download=document.createElement('button');download.type='button';download.textContent='Baixar';download.style.cssText=rename.style.cssText;download.onclick=()=>galleryDownloadDialog(entry);footer.append(label,actions,rename,download);card.append(preview,footer);
  return card;
 }
 async function refreshGallery(){
