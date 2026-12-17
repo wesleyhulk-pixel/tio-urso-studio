@@ -103,7 +103,7 @@ const MAX_HISTORY=70;
 let history=[],historyCursor=-1,lastHistoryKey=null,lastHistoryAt=0;
 let lastLayerSignature='';
 function snapshotProject(){
- return {...mugFields(),items:state.items.map(it=>({...it})),selected:state.selected,product:state.product,
+ return {...mugFields(),mugFinishColor:state.mugFinishColor,items:state.items.map(it=>({...it})),selected:state.selected,product:state.product,
  bg:state.bg,shirtZone:state.shirtZone,shirtDesigns:snapshotShirtDesigns(),shirtColor:state.shirtColor,
  shirtTrimColor:state.shirtTrimColor,shirtCollarColor:state.shirtCollarColor};
 }
@@ -112,7 +112,7 @@ function snapshotSignature(snapshot){
  const compact=snapshot.items.map(({src,...it})=>it);
  const zones=Object.fromEntries(Object.entries(snapshot.shirtDesigns||{}).map(([zone,data])=>[zone,data.items.map(({src,...it})=>it)]));
  return JSON.stringify([snapshot.product,snapshot.bg,snapshot.shirtZone,snapshot.shirtColor,
- snapshot.shirtTrimColor,snapshot.shirtCollarColor,compact,zones,snapshot.mugMode,snapshot.mugHandle,snapshot.mugZone,snapshot.mugHandleW,snapshot.mugHandleH,snapshot.mugDesigns,snapshot.mugBodyMode,snapshot.mugBodyColor,snapshot.mugStripeColor,snapshot.mugStripeHeight]);
+ snapshot.shirtTrimColor,snapshot.shirtCollarColor,compact,zones,snapshot.mugMode,snapshot.mugHandle,snapshot.mugZone,snapshot.mugHandleW,snapshot.mugHandleH,snapshot.mugDesigns,snapshot.mugBodyMode,snapshot.mugBodyColor,snapshot.mugStripeColor,snapshot.mugStripeHeight,snapshot.mugFinishColor]);
 }
 function updateHistoryUI(){
  const previous=historyCursor>0,following=historyCursor>=0&&historyCursor<history.length-1;
@@ -142,7 +142,7 @@ function recordHistory(key=null){
 function restoreHistory(){
  const shot=history[historyCursor]?.shot;if(!shot)return;
  state.items=shot.items.map(it=>({...it}));state.selected=shot.selected;
- state.product=shot.product;loadMugFields(shot);syncMugBodyControls();state.bg=shot.bg;state.shirtZone=shot.shirtZone;
+ state.product=shot.product;loadMugFields(shot);setMugFinish(shot.mugFinishColor||'#ffffff',false);syncMugBodyControls();state.bg=shot.bg;state.shirtZone=shot.shirtZone;
  state.shirtDesigns=cloneShirtDesigns(shot.shirtDesigns||{});
  state.shirtColor=shot.shirtColor;state.shirtTrimColor=shot.shirtTrimColor;
  state.shirtCollarColor=shot.shirtCollarColor;
@@ -1257,7 +1257,7 @@ document.addEventListener('keydown',event=>{
 });
 updateSceneMenuUI();
 function syncMugBodyControls(){
- const f=mugBodyFields();const mode=$('mugBodyMode');if(!mode)return;
+ const f=mugBodyFields();const mode=$('mugBodyMode');if(!mode)return;$('mugBodyControl').hidden=state.product!=='caneca';
  mode.value=f.mugBodyMode;$('mugBodySettings').hidden=f.mugBodyMode==='original';$('mugStripeSettings').hidden=f.mugBodyMode!=='tarja';
  $('mugBodyColor').value=f.mugBodyColor;$('mugStripeColor').value=f.mugStripeColor;$('mugStripeHeight').value=String(f.mugStripeHeight);$('mugStripeHeightValue').textContent=f.mugStripeHeight+'%';
  refreshColorTrigger('mugBodyColor');refreshColorTrigger('mugStripeColor');
@@ -1275,7 +1275,7 @@ function setMugFinish(hex,refresh=true){
  $('mugFinishSample').style.backgroundColor=state.mugFinishColor;
  mugFinishChoices.forEach(button=>button.classList.toggle('active',button.dataset.finish.toLowerCase()===state.mugFinishColor));
  refreshColorTrigger('mugFinishColor');
- if(refresh)renderMockup();
+ if(refresh){renderMockup();recordHistory('mug-finish');}
 }
 finishPicker.addEventListener('input',event=>setMugFinish(event.target.value));
 mugFinishChoices.forEach(button=>button.addEventListener('click',()=>setMugFinish(button.dataset.finish)));
