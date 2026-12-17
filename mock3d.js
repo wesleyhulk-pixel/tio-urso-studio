@@ -24,16 +24,17 @@ function createTioMock3D(canvas){
    vUv=uv;
  }`;
  const fs=`precision mediump float;varying vec2 vUv;varying float shade;varying float fresnel;
- uniform sampler2D tex;uniform vec3 base;uniform float textured;uniform float repeatU;uniform float materialOpacity;uniform float glassMaterial;uniform float decalOnly;uniform float fullMugWrap;
+ uniform sampler2D tex;uniform vec3 base;uniform float textured;uniform float repeatU;uniform float materialOpacity;uniform float glassMaterial;uniform float decalOnly;uniform float fullMugWrap;uniform float mugSurfaceMode;uniform float mugStripeHeight;
  void main(){
    vec2 artUv=vUv;
    // UV original da caneca cobre 80% da circunferência; remapeia para 360° sem alterar a malha.
    if(fullMugWrap>.5)artUv.x=fract((vUv.x-.5)*.8+.5);
+   if(mugSurfaceMode>1.5)artUv.y=(vUv.y-.5)/max(.01,mugStripeHeight)+.5;
    if(decalOnly>.5 && (vUv.x<0. || vUv.x>1. || vUv.y<0. || vUv.y>1.)) discard;
    vec3 col=base;
    float inkAlpha=1.0;
    if(textured>.5 && (repeatU>.5 || (artUv.x>=0. && artUv.x<=1.)) && artUv.y>=0. && artUv.y<=1.){
-     vec4 ink=texture2D(tex,artUv);col=ink.rgb;
+     vec4 ink=texture2D(tex,artUv);col=mugSurfaceMode>.5&&mugSurfaceMode<1.5?mix(base,ink.rgb,ink.a):ink.rgb;
      if(decalOnly>.5){inkAlpha=ink.a;if(inkAlpha<.005)discard;}
    }
    float sideLight=1.0;
@@ -77,6 +78,8 @@ function createTioMock3D(canvas){
  const glassMaterial=gl.getUniformLocation(program,'glassMaterial');
  const decalOnly=gl.getUniformLocation(program,'decalOnly');
  const fullMugWrap=gl.getUniformLocation(program,'fullMugWrap');
+ const mugSurfaceMode=gl.getUniformLocation(program,'mugSurfaceMode');
+ const mugStripeHeight=gl.getUniformLocation(program,'mugStripeHeight');
 
  const texture=gl.createTexture();
  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -870,20 +873,25 @@ function normalizeMeshyGeometry(parts){
 
    const isCoffee=kind==='caneca';
    const finish=isCoffee?finishColor(mugFinishColor):[1,1,1];
-   draw(config.body,[1,1,1],true);
+   const surfaceMode=isCoffee?(shirtOptions?.mugBodyMode==='tarja'?2:shirtOptions?.mugBodyMode==='colorido'?1:0):0;
+   const bodyColor=surfaceMode?finishColor(shirtOptions?.mugBodyColor):[1,1,1];
+   gl.uniform1f(mugSurfaceMode,surfaceMode);
+   gl.uniform1f(mugStripeHeight,Math.max(.45,Math.min(1,(Number(shirtOptions?.mugStripeHeight)||80)/100)));
+   draw(config.body,bodyColor,true);
    if(kind!=='squeeze')draw(config.inside,isCoffee?finish:[.75,.80,.85],false);
    if(isCoffee)draw(config.insideFloor,finish,false);
    // Parte superior da caneca: acabamento da boca com a mesma cor
    // selecionada para o interior; nunca uma tira branca sobre a arte.
-   draw(config.trim,[.965,.978,.992],false);
+   draw(config.trim,surfaceMode?bodyColor:[.965,.978,.992],false);
    if(isCoffee && config.upperRimGlaze)draw(config.upperRimGlaze,finish,false);
    // A face exterior do aro acompanha a borda de cima da estampa.
    // Sem qualquer cilindro ou camada nova sobreposta na caneca.
-   if(isCoffee && config.outerRimPrinted)draw(config.outerRimPrinted,[1,1,1],true);
+   if(isCoffee && config.outerRimPrinted)draw(config.outerRimPrinted,bodyColor,true);
    // Caneca tradicional apenas: colore a borda inferior Meshy com o último
    // pixel da estampa para impedir a faixa branca irregular sobre a arte.
-   if(isCoffee && config.basePrinted)draw(config.basePrinted,[1,1,1],true);
+   if(isCoffee && config.basePrinted)draw(config.basePrinted,bodyColor,true);
    gl.uniform1f(fullMugWrap,0);
+   gl.uniform1f(mugSurfaceMode,0);
    draw(config.handle,isCoffee?finish:(kind==='chopp'?[.97,.98,1]:[.975,.985,1]),false);
    if(isCoffee&&config.handlePrint&&shirtOptions?.handleArt){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,shirtOptions.handleArt);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);draw(config.handlePrint,[1,1,1],true,1,false,true);gl.disable(gl.BLEND);}
    gl.flush();
