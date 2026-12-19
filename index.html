@@ -14,8 +14,8 @@
  <link rel="icon" href="./icon-512.png?v=1201c" type="image/png" sizes="512x512">
  <link rel="shortcut icon" href="./icon-192.png?v=1201c" type="image/png">
 
- <meta name="description" content="Tio Urso Studio Alpha 1.3.13 — editor de estampas, mockups e orçamentos para personalizados.">
- <title>Tio Urso Studio · Alpha 1.3.13</title>
+ <meta name="description" content="Tio Urso Studio Alpha 1.3.14 — editor de estampas, mockups e orçamentos para personalizados.">
+ <title>Tio Urso Studio · Alpha 1.3.14</title>
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Oswald:wght@700&family=Montserrat:wght@700&family=Poppins:wght@700&family=Righteous&family=Bangers&family=Lobster&family=Pacifico&family=Dancing+Script:wght@700&family=Great+Vibes&family=Permanent+Marker&family=Cinzel:wght@700&family=Playfair+Display:wght@700&family=Fredoka:wght@700&family=Satisfy&family=Kalam:wght@700&family=Abril+Fatface&family=Russo+One&family=Caveat:wght@700&family=Indie+Flower&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@
  <script>setTimeout(function(){var x=document.getElementById('pwaIntro');if(x)x.remove()},8000)</script>
 
  <header class="topbar">
-   <div class="header-inner"><button id="studioBack" type="button" aria-label="Voltar à tela anterior" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="brand-symbol" aria-hidden="true"><img src="mascote-header.png?v=1180" alt=""></div><div class="brand-name"><strong>Tio Urso <span>Studio</span></strong><small>SEU ESTÚDIO CRIATIVO NO BOLSO</small></div><span class="alpha-pill">ALPHA 1.3.13</span></div>
+   <div class="header-inner"><button id="studioBack" type="button" aria-label="Voltar à tela anterior" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="brand-symbol" aria-hidden="true"><img src="mascote-header.png?v=1180" alt=""></div><div class="brand-name"><strong>Tio Urso <span>Studio</span></strong><small>SEU ESTÚDIO CRIATIVO NO BOLSO</small></div><span class="alpha-pill">ALPHA 1.3.14</span></div>
  </header>
  <div class="app-layout">
   <main class="shell">
@@ -247,13 +247,13 @@
        <div class="action-row"><button id="downloadPng" class="btn primary" type="button">⇩ Exportar PNG</button><button id="downloadPdf" class="btn" type="button">⇩ Exportar PDF</button></div><div class="notice"><strong>Para sublimação:</strong> espelhe apenas quando necessário e desative o espelhamento adicional no software de impressão. Esta Alpha não aplica perfil ICC e não garante as cores finais. Para imprimir no tamanho certo, desative “ajustar à página” no diálogo de impressão.</div>
      </section><button type="button" class="btn ghost full-cta" data-goto="editor">← Voltar ao editor</button>
    </section>
-   <footer>🐻 Tio Urso Studio • Alpha 1.3.13 experimental • Teste de impressão obrigatório</footer>
+   <footer>🐻 Tio Urso Studio • Alpha 1.3.14 experimental • Teste de impressão obrigatório</footer>
   </main>
  </div>
  <div class="sheet-overlay" id="fontOverlay" hidden><section class="sheet" role="dialog" aria-modal="true" aria-label="Galeria de fontes"><div class="sheet-head"><div><small>PERSONALIZE SEU TEXTO</small><h2>Escolher fonte</h2></div><button class="close-sheet" data-close-sheet type="button" aria-label="Fechar fontes">✕</button></div><input id="fontSearch" class="search-input" type="search" placeholder="Buscar fonte pelo nome…"><div class="font-categories"><button type="button" class="font-category active" data-font-category="Convencionais">Convencionais</button><button type="button" class="font-category" data-font-category="Divertidas">Divertidas</button><button type="button" class="font-category" data-font-category="Formais">Formais</button><button type="button" class="font-category" data-font-category="Minhas fontes">★ Minhas fontes</button></div><div id="fontGallery" class="font-gallery"></div><button type="button" class="btn full-cta" id="fontImportAction">＋ Importar fontes TTF/OTF</button><p class="sheet-note">Selecione uma ou várias fontes TTF/OTF (até 2 MB cada). Se vierem em ZIP, extraia antes. As fontes importadas ficam disponíveis neste aparelho, inclusive em novos projetos e offline. Confira a licença para uso comercial.</p></section></div>
  <div class="sheet-overlay" id="colorOverlay" hidden>
   <section class="sheet color-sheet" role="dialog" aria-modal="true" aria-labelledby="colorModalTitle">
-    <div class="sheet-head"><div><small>ESTÚDIO DE CORES · ALPHA 1.3.13</small><h2 id="colorModalTitle">Escolher cor</h2><p class="color-subtitle" id="colorTargetLabel">Personalize qualquer tonalidade</p></div><button class="close-sheet" data-close-sheet type="button" aria-label="Fechar sem aplicar">✕</button></div>
+    <div class="sheet-head"><div><small>ESTÚDIO DE CORES · ALPHA 1.3.14</small><h2 id="colorModalTitle">Escolher cor</h2><p class="color-subtitle" id="colorTargetLabel">Personalize qualquer tonalidade</p></div><button class="close-sheet" data-close-sheet type="button" aria-label="Fechar sem aplicar">✕</button></div>
     <div class="color-studio-main">
       <div class="color-sv" id="colorSvPlane" role="group" tabindex="0" aria-label="Área de cor: deslize para os lados para mudar a saturação e para cima ou baixo para ajustar a luminosidade" aria-describedby="colorSvHint"><span id="colorSvCursor" class="color-sv-cursor" aria-hidden="true"></span></div>
       <p class="color-sv-hint" id="colorSvHint">Arraste o dedo no quadrado para ajustar o tom claro, vivo ou escuro.</p>
@@ -445,26 +445,37 @@ containerButton.onclick=()=>{const dlg=document.createElement("dialog");dlg.styl
 function chestParts(z){
  const {w,d,h,t,n,cols,rows,lock,clear}=z, finger=z.joint!=='flat', requestedFinger=z.finger??14, requestedDivider=z.divHeight??0;
  if(![w,d,h,t,n,cols,rows,clear].every(Number.isFinite)||t<2||t>12||w<8*t||d<8*t||h<5*t||n<6||n>32||!Number.isInteger(n)||!Number.isInteger(cols)||!Number.isInteger(rows)||cols<1||cols>10||rows<1||rows>10||clear<0||clear>1)throw Error("Confira dimensões, espessura, ripas, divisórias e folga.");
- const iw=w-2*t,id=d-2*t,ih=h-t,dh=requestedDivider>0?requestedDivider:ih-clear,rad=d/2-t,da=Math.PI/n,slat=2*rad*Math.sin(da/2),parts=[];
- if(!Number.isFinite(requestedDivider)||requestedDivider<0||dh>ih||dh<2*t)throw Error("Altura das divisórias deve ficar entre "+(2*t)+" e "+ih+" mm (0 = automática).");
+ const iw=w-2*t,id=d-2*t,ih=h-t,rad=d/2-t,da=Math.PI/n,slat=2*rad*Math.sin(da/2),parts=[];
+ let tray=null;
+ if(z.trayMode==="flat"||z.trayMode==="div"){
+  const H=z.trayH??24,gx=z.trayGapX??.75,gy=z.trayGapY??.75,top=z.trayTop??1,tc=z.trayMode==="div"?z.trayCols:1,tr=z.trayMode==="div"?z.trayRows:1,rawDH=z.trayMode==="div"?(z.trayDivH??0):0;
+  if(![H,gx,gy,top,tc,tr,rawDH].every(Number.isFinite)||H<Math.max(4*t,12)||gx<.25||gy<.25||gx>5||gy>10||top<.5||!Number.isInteger(tc)||!Number.isInteger(tr)||tc<1||tr<1||tc>10||tr>10||rawDH<0)throw Error("Confira altura, folgas e divisórias da bandeja.");
+  const W=iw-2*gx,D=id-2*gy,IW=W-2*t,ID=D-2*t,IH=H-t,railW=gx+2*t,railL=id,lower=ih-top-H-t,baseZ=h-top-H;
+  const DH=rawDH>0?rawDH:IH-clear,cellW=(IW-(tc-1)*t)/tc,cellD=(ID-(tr-1)*t)/tr;
+  if(lower<2*t||W<8*t||D<8*t||IW<=0||ID<=0||railW*2>=iw||cellW<3*t||cellD<3*t||(tc+tr>2&&(DH<2*t||DH>IH)))throw Error("Bandeja não cabe: reduza sua altura, folgas ou quantidade de divisórias; preserve espaço para os apoios.");
+  tray={W,D,H,IW,ID,IH,DH,gx,gy,top,tc,tr,railW,railL,lower,baseZ,cellW,cellD,cx:Array.from({length:tc-1},(_,i)=>(IW+t)*(i+1)/tc-t/2),cy:Array.from({length:tr-1},(_,i)=>(ID+t)*(i+1)/tr-t/2)};
+ }
+ const lower=tray?tray.lower:ih,maxDH=lower-clear,dh=requestedDivider>0?requestedDivider:maxDH;
+ if(!Number.isFinite(requestedDivider)||requestedDivider<0||((cols>1||rows>1)&&(dh>maxDH+1e-7||dh<2*t)))throw Error("Altura das divisórias do corpo: de "+(2*t)+" até "+maxDH.toFixed(2)+" mm. Use 0 para ajustar automaticamente abaixo da bandeja.");
  if(finger&&(!Number.isFinite(requestedFinger)||requestedFinger<2*t))throw Error("Tamanho do dedo deve ser de pelo menos "+(2*t)+" mm.");
  if(slat<2*t)throw Error("Ripas estreitas demais: reduza a quantidade ou aumente a profundidade.");
  if((iw-(cols-1)*t)/cols<3*t||(id-(rows-1)*t)/rows<3*t)throw Error("Compartimentos pequenos demais.");
  const num=x=>+x.toFixed(5),path=pts=>"M"+pts.map(p=>p.map(num).join(" ")).join(" L")+" Z",rect=(x,y,a,b)=>[[x,y],[x+a,y],[x+a,y+b],[x,y+b]],circle=(x,y,r)=>"M"+num(x-r)+" "+num(y)+" a"+r+" "+r+" 0 1 0 "+2*r+" 0 a"+r+" "+r+" 0 1 0 "+(-2*r)+" 0 Z";
  const add=(name,W,H,outline,holes=[])=>parts.push({name,w:W,h:H,path:[...holes,path(outline)].join(" ")});
- const f=finger?requestedFinger:14,seg=Math.max(3,Math.min(31,2*Math.floor(ih/(Math.max(2*t,f)*2))+1));
+ const f=finger?requestedFinger:14;
  function notches(L){const span=L-2*t,count=Math.max(3,Math.min(51,2*Math.floor(span/(2*Math.max(2*t,f)))+1));return Array.from({length:Math.floor(count/2)},(_,i)=>[t+(2*i+1)*span/count,t+(2*i+2)*span/count]);}
  function baseEdge(L,fn){const p=[fn(0,0)];for(const [a,b] of notches(L))p.push(fn(a,0),fn(a,t),fn(b,t),fn(b,0));p.push(fn(L,0));return p;}
- const base=finger?[...baseEdge(w,(x,y)=>[x,y]),...baseEdge(d,(x,y)=>[w-y,x]).slice(1),...baseEdge(w,(x,y)=>[w-x,d-y]).slice(1),...baseEdge(d,(x,y)=>[y,d-x]).slice(1,-1)]:rect(0,0,w,d);
- add("Base",w,d,base);
- function wall(W,front){
-  if(!finger)return rect(0,0,front?W:W-2*t,ih);
+ function bottom(W,D){return finger?[...baseEdge(W,(x,y)=>[x,y]),...baseEdge(D,(x,y)=>[W-y,x]).slice(1),...baseEdge(W,(x,y)=>[W-x,D-y]).slice(1),...baseEdge(D,(x,y)=>[y,D-x]).slice(1,-1)]:rect(0,0,W,D);}
+ add("Base",w,d,bottom(w,d));
+ function wall(W,front,height=h){
+  const inner=height-t,seg=Math.max(3,Math.min(31,2*Math.floor(inner/(Math.max(2*t,f)*2))+1));
+  if(!finger)return rect(0,0,front?W:W-2*t,inner);
   const p=[];const offset=i=>(i%2===0)===front?0:t;
   p.push([offset(0),0],[W-offset(0),0]);
-  for(let i=0;i<seg;i++){let y=ih*(i+1)/seg;p.push([W-offset(i),y]);if(i+1<seg)p.push([W-offset(i+1),y]);}
-  for(const [a,b] of notches(W).slice().reverse())p.push([b,ih],[b,h],[a,h],[a,ih]);
-  p.push([offset(seg-1),ih]);
-  for(let i=seg-1;i>=0;i--){let y=ih*i/seg;p.push([offset(i),y]);if(i>0)p.push([offset(i-1),y]);}
+  for(let i=0;i<seg;i++){let y=inner*(i+1)/seg;p.push([W-offset(i),y]);if(i+1<seg)p.push([W-offset(i+1),y]);}
+  for(const [a,b] of notches(W).slice().reverse())p.push([b,inner],[b,height],[a,height],[a,inner]);
+  p.push([offset(seg-1),inner]);
+  for(let i=seg-1;i>=0;i--){let y=inner*i/seg;p.push([offset(i),y]);if(i>0)p.push([offset(i-1),y]);}
   return p;
  }
  const eyeH=Math.max(12,4*t),eyeY=Math.max(20,eyeH/2+2*t),eyeW=Math.max(16,5*t),flapW=Math.max(25,eyeH+4*t),flapH=eyeY+eyeH/2+2*t;
@@ -476,19 +487,31 @@ function chestParts(z){
  add("Arco esquerdo",2*rad,rad,arc);add("Arco direito",2*rad,rad,arc);
  for(let i=0;i<n;i++)add("Ripa "+(i+1),w,slat,rect(0,0,w,slat));
  const cx=Array.from({length:cols-1},(_,i)=>(iw+t)*(i+1)/cols-t/2),cy=Array.from({length:rows-1},(_,i)=>(id+t)*(i+1)/rows-t/2);
- function divider(L,centers,top){
-  const a=t+clear,off=clear/2,depth=dh/2+clear/2,p=[[0,0]];
+ function divider(L,centers,top,H=dh){
+  const a=t+clear,off=clear/2,depth=H/2+clear/2,p=[[0,0]];
   if(top)for(const c of centers){const x=c-off;p.push([x-a/2,0],[x-a/2,depth],[x+a/2,depth],[x+a/2,0]);}
-  p.push([L,0],[L,dh]);if(!top)for(const c of centers.slice().reverse()){const x=c-off;p.push([x+a/2,dh],[x+a/2,dh-depth],[x-a/2,dh-depth],[x-a/2,dh]);}p.push([0,dh]);return p;
+  p.push([L,0],[L,H]);if(!top)for(const c of centers.slice().reverse()){const x=c-off;p.push([x+a/2,H],[x+a/2,H-depth],[x-a/2,H-depth],[x-a/2,H]);}p.push([0,H]);return p;
  }
  for(let i=0;i<rows-1;i++)add("Divisória transversal "+(i+1),iw-clear,dh,divider(iw-clear,cx,true));
  for(let i=0;i<cols-1;i++)add("Divisória longitudinal "+(i+1),id-clear,dh,divider(id-clear,cy,false));
+ if(tray){
+  const {W,D,H,IW,ID,DH,tc,tr,railW,railL}=tray;
+  add("Bandeja — fundo",W,D,bottom(W,D));
+  add("Bandeja — frente",W,finger?H:H-t,wall(W,true,H));
+  add("Bandeja — traseira",W,finger?H:H-t,wall(W,true,H));
+  add("Bandeja — lateral esquerda",finger?D:D-2*t,finger?H:H-t,wall(D,false,H));
+  add("Bandeja — lateral direita",finger?D:D-2*t,finger?H:H-t,wall(D,false,H));
+  for(let i=0;i<tr-1;i++)add("Bandeja — divisória transversal "+(i+1),IW-clear,DH,divider(IW-clear,tray.cx,true,DH));
+  for(let i=0;i<tc-1;i++)add("Bandeja — divisória longitudinal "+(i+1),ID-clear,DH,divider(ID-clear,tray.cy,false,DH));
+  add("Apoio interno esquerdo",railL,railW,rect(0,0,railL,railW));
+  add("Apoio interno direito",railL,railW,rect(0,0,railL,railW));
+ }
  if(lock){
   const tabH=eyeH,bodyH=eyeH,rr=Math.min(3.2,eyeH/2-t/2);
   add("Olhal MDF (colar na frente)",eyeW+t,bodyH,rect(0,0,eyeW+t,bodyH),[circle(t+eyeW*.60,bodyH/2,rr)]);
   add("Lingueta do fecho",flapW,flapH,rect(0,0,flapW,flapH),[path(rect((flapW-t-clear)/2,eyeY-eyeH/2-clear/2,t+clear,eyeH+clear))]);
  }
- return {parts,rad,da,slat,cx,cy,dh,iw,id,ih,cellW:(iw-(cols-1)*t)/cols,cellD:(id-(rows-1)*t)/rows};
+ return {parts,rad,da,slat,cx,cy,dh,iw,id,ih,lower,tray,cellW:(iw-(cols-1)*t)/cols,cellD:(id-(rows-1)*t)/rows};
 }
 function chestSheets(parts,sw,sh){
  const gap=3,margin=3,sheets=[];let sheet=[],x=margin,y=margin,row=0;
@@ -505,15 +528,27 @@ function chestSheets(parts,sw,sh){
 function openChest(){
  const dlg=document.createElement("dialog");dlg.style.cssText="width:min(580px,94vw);max-height:88vh;overflow:auto;box-sizing:border-box;border:1px solid #c7e0e6;border-radius:20px;padding:18px;background:#eaf3f6;color:#103347";
  const stock=material||area;
- const fields=[["w","Largura externa",180],["d","Profundidade externa",120],["h","Altura do corpo (sem tampa)",75],["t","Espessura MDF",3],["n","Ripas na tampa",10],["cols","Colunas",2],["rows","Fileiras",3],["divHeight","Altura das divisórias (0 = automática)",0],["finger","Tamanho aproximado do dedo",14],["clear","Folga de encaixe (mm)",.15],["sw","Largura da chapa",stock.w],["sh","Altura da chapa",stock.d]];
- dlg.innerHTML='<style>[data-chest] [hidden]{display:none!important}[data-chest] [data-out] .btn{margin:6px 0;width:100%}[data-chest] [data-info]{line-height:1.5}</style><h2>Modelo 12 · Caixinha baú</h2><div style="position:sticky;top:0;z-index:5;background:#eaf3f6;padding:8px 0;display:flex;gap:8px"><button class="btn primary" style="flex:1" type="button" data-plan-top>Gerar plano de corte</button><button class="btn" type="button" data-close-top>Voltar</button></div><p>Medidas em milímetros. Tampa curva facetada com ripas e arcos. Versão experimental.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+fields.map(([k,l,v])=>'<label data-field="'+k+'" style="display:grid;gap:4px;font-size:13px">'+l+'<input data-k="'+k+'" type="number" step="'+(["n","rows","cols"].includes(k)?1:.01)+'" value="'+v+'" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #b7cbd2;border-radius:8px;background:white;color:#103347"></label>').join("")+'</div><label style="display:grid;gap:5px;margin:12px 0">Tipo de encaixe<select data-joint style="padding:10px;border-radius:8px;background:white;color:#103347"><option value="flat">Plano</option><option value="finger" selected>Dedo</option></select></label><div style="display:grid;gap:8px;margin:12px 0"><label><input type="checkbox" data-div> Com divisórias</label><label><input type="checkbox" data-lock> Com fecho para cadeado</label></div><svg data-preview viewBox="0 0 320 250" style="width:100%;background:#fff;border-radius:12px;cursor:pointer" aria-label="Prévia ilustrativa do baú"></svg><button class="btn" type="button" data-toggle>Fechar tampa</button><p data-info></p><p style="font-size:13px">Montagem: no modo Plano, cole as paredes sobre a base; no modo Dedo, encaixe os cantos e a base com dedos complementares. Cole as ripas nos dois arcos. Use duas dobradiças pequenas ou dobradiça flexível externa para a tampa; o fecho opcional usa olhal de MDF colado e lingueta com dobradiça pequena. Ferragens não incluídas no corte. Confira a folga real, cole e lixe as junções das ripas. Sem compensação automática de kerf nesta versão.</p><button class="btn primary" type="button" data-plan>Gerar plano de corte</button><div data-out></div><button class="btn" type="button" data-close>Voltar</button>';
- dlg.setAttribute('data-chest','');document.body.append(dlg);const q=s=>dlg.querySelector(s);let opened=true;
- const val=()=>{const z=Object.fromEntries(fields.map(([k])=>[k,Number(q('[data-k="'+k+'"]').value)]));if(!q("[data-div]").checked){z.cols=z.rows=1;z.divHeight=0;}z.lock=q("[data-lock]").checked;z.joint=q('[data-joint]').value;return z};
+ const fields=[["w","Largura externa",180],["d","Profundidade externa",120],["h","Altura do corpo (sem tampa)",75],["t","Espessura MDF",3],["n","Ripas na tampa",10],["cols","Colunas",2],["rows","Fileiras",3],["divHeight","Altura das divisórias (0 = automática)",0],["finger","Tamanho aproximado do dedo",14],["clear","Folga de encaixe (mm)",.15],["trayH","Altura externa da bandeja",24],["trayGapX","Folga por lado (esq./dir.)",.75],["trayGapY","Folga por lado (frente/trás)",.75],["trayTop","Folga superior da bandeja",1],["trayCols","Colunas da bandeja",3],["trayRows","Fileiras da bandeja",2],["trayDivH","Altura divisórias da bandeja (0 = auto)",0],["sw","Largura da chapa",stock.w],["sh","Altura da chapa",stock.d]];
+ dlg.innerHTML='<style>[data-chest] [hidden]{display:none!important}[data-chest] [data-out] .btn{margin:6px 0;width:100%}[data-chest] [data-info]{line-height:1.5}</style><h2>Modelo 12 · Caixinha baú</h2><div style="position:sticky;top:0;z-index:5;background:#eaf3f6;padding:8px 0;display:flex;gap:8px"><button class="btn primary" style="flex:1" type="button" data-plan-top>Gerar plano de corte</button><button class="btn" type="button" data-close-top>Voltar</button></div><p>Medidas em milímetros. Tampa curva facetada com ripas e arcos. Versão experimental.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+fields.map(([k,l,v])=>'<label data-field="'+k+'" style="display:grid;gap:4px;font-size:13px">'+l+'<input data-k="'+k+'" type="number" step="'+(["n","rows","cols","trayCols","trayRows"].includes(k)?1:.01)+'" value="'+v+'" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #b7cbd2;border-radius:8px;background:white;color:#103347"></label>').join("")+'</div><label style="display:grid;gap:5px;margin:12px 0">Tipo de encaixe<select data-joint style="padding:10px;border-radius:8px;background:white;color:#103347"><option value="flat">Plano</option><option value="finger" selected>Dedo</option></select></label><div style="display:grid;gap:8px;margin:12px 0"><label><input type="checkbox" data-div> Com divisórias</label><label><input type="checkbox" data-lock> Com fecho para cadeado</label></div><label style="display:grid;gap:6px;margin:12px 0;font-weight:bold">Bandeja removível<select data-tray-mode style="padding:10px;border:1px solid #b7cbd2;border-radius:8px;background:white;color:#103347"><option value="none">Sem bandeja</option><option value="flat">Bandeja lisa</option><option value="div">Bandeja com divisórias</option></select></label><div data-tray-fields style="display:grid;grid-template-columns:1fr 1fr;gap:10px" hidden></div><p data-tray-note hidden style="font-size:13px">A bandeja descansa sobre dois apoios colados nas laterais internas. Use uma fita de tecido por baixo para facilitar a retirada (não acompanha o SVG). Com bandeja, deixe as divisórias do corpo abaixo dos apoios.</p><svg data-preview viewBox="0 0 320 250" style="width:100%;background:#fff;border-radius:12px;cursor:pointer" aria-label="Prévia ilustrativa do baú"></svg><button class="btn" type="button" data-toggle>Fechar tampa</button><button class="btn" type="button" data-tray-toggle hidden>Retirar bandeja (prévia)</button><svg data-tray-preview viewBox="0 0 320 200" style="width:100%;background:#fff;border-radius:10px;margin-top:8px" aria-label="Vista superior da bandeja" hidden></svg><p data-info></p><p style="font-size:13px">Montagem: no modo Plano, cole as paredes sobre a base; no modo Dedo, encaixe os cantos e a base com dedos complementares. Cole as ripas nos dois arcos. Use duas dobradiças pequenas ou dobradiça flexível externa para a tampa; o fecho opcional usa olhal de MDF colado e lingueta com dobradiça pequena. Ferragens não incluídas no corte. Confira a folga real, cole e lixe as junções das ripas. Sem compensação automática de kerf nesta versão.</p><button class="btn primary" type="button" data-plan>Gerar plano de corte</button><div data-out></div><button class="btn" type="button" data-close>Voltar</button>';
+ dlg.setAttribute('data-chest','');document.body.append(dlg);const q=s=>dlg.querySelector(s);let opened=true,trayVisible=true;
+ for(const k of ["trayH","trayGapX","trayGapY","trayTop","trayCols","trayRows","trayDivH"])q("[data-tray-fields]").append(q('[data-field="'+k+'"]'));
+ const val=()=>{const z=Object.fromEntries(fields.map(([k])=>[k,Number(q('[data-k="'+k+'"]').value)]));if(!q("[data-div]").checked){z.cols=z.rows=1;z.divHeight=0;}z.lock=q("[data-lock]").checked;z.joint=q('[data-joint]').value;z.trayMode=q('[data-tray-mode]').value;return z};
  function preview(z,b){
   const {w,d,h,t}=z,rad=b.rad,scale=Math.min(240/(w+d*.6),185/(h+d*.6+2*rad)),ox=160-(w+d*.58)*scale/2,oy=220-h*0;
   const p=(x,y,Z)=>[ox+(x+y*.58)*scale,oy-(Z+y*.38)*scale],poly=(pts,c)=>'<polygon points="'+pts.map(a=>p(...a).join(",")).join(" ")+'" fill="'+c+'" stroke="#79552e" stroke-width=".9" stroke-linejoin="round"/>';
   let a=poly([[0,0,0],[w,0,0],[w,d,0],[0,d,0]],"#e4c18d")+poly([[0,d,0],[w,d,0],[w,d,h],[0,d,h]],"#b88b57")+poly([[0,0,0],[0,d,0],[0,d,h],[0,0,h]],"#cfaa76");
   if(opened){for(const y of b.cy)a+=poly([[t,y+t,t],[w-t,y+t,t],[w-t,y+t,t+b.dh],[t,y+t,t+b.dh]],"#e3bf88");for(const x of b.cx)a+=poly([[x+t,t,t],[x+t,d-t,t],[x+t,d-t,t+b.dh],[x+t,t,t+b.dh]],"#e9ca98");}
+  if(opened&&b.tray){
+   const v=b.tray,z0=v.baseZ,ax=t+v.gx,ay=t+v.gy,bx=ax+v.W,by=ay+v.D,top=z0+v.H;
+   for(const x of [t,w-t-v.railW])a+=poly([[x,t,z0],[x+v.railW,t,z0],[x+v.railW,d-t,z0],[x,d-t,z0]],"#a88354");
+   if(trayVisible){
+    a+=poly([[ax,ay,z0+t],[bx,ay,z0+t],[bx,by,z0+t],[ax,by,z0+t]],"#f1d9ac");
+    a+=poly([[ax,by,z0],[bx,by,z0],[bx,by,top],[ax,by,top]],"#d4ac76")+poly([[ax,ay,z0],[ax,by,z0],[ax,by,top],[ax,ay,top]],"#d9b77f");
+    for(const y of v.cy)a+=poly([[ax+t,ay+t+y,z0+t],[bx-t,ay+t+y,z0+t],[bx-t,ay+t+y,z0+t+v.DH],[ax+t,ay+t+y,z0+t+v.DH]],"#e5c590");
+    for(const x of v.cx)a+=poly([[ax+t+x,ay+t,z0+t],[ax+t+x,by-t,z0+t],[ax+t+x,by-t,z0+t+v.DH],[ax+t+x,ay+t,z0+t+v.DH]],"#e9ca98");
+    a+=poly([[bx,ay,z0],[bx,by,z0],[bx,by,top],[bx,ay,top]],"#cda36a")+poly([[ax,ay,z0],[bx,ay,z0],[bx,ay,top],[ax,ay,top]],"#d9b47d");
+   }
+  }
   a+=poly([[w,0,0],[w,d,0],[w,d,h],[w,0,h]],"#c29662")+poly([[0,0,0],[w,0,0],[w,0,h],[0,0,h]],"#d9b47d");
   const angle=opened?-Math.PI*.62:0;
   const lid=(x,y,v)=>{const u=y-d;return [x,d+u*Math.cos(angle)-v*Math.sin(angle),h+u*Math.sin(angle)+v*Math.cos(angle)]};
@@ -524,7 +559,11 @@ function openChest(){
   if(z.lock){const x=w/2,yy=h-Math.max(20,Math.max(12,4*t)/2+2*t);a+=poly([[x-5,0,yy-5],[x+5,0,yy-5],[x+5,0,yy+5],[x-5,0,yy+5]],"#8b633c");if(!opened)a+=poly([[x-12,0,h],[x+12,0,h],[x+12,0,yy-9],[x-12,0,yy-9]],"#e4c18b");}
   return a;
  }
- function refresh(){q("[data-out]").replaceChildren();q('[data-field="finger"]').hidden=q("[data-joint]").value!=="finger";for(const k of ["cols","rows","divHeight"])q('[data-field="'+k+'"]').hidden=!q("[data-div]").checked;try{const z=val(),b=chestParts(z);q("[data-preview]").innerHTML=preview(z,b);const fmt=x=>x.toFixed(2).replace(".",",");q("[data-info]").innerHTML="<strong>"+b.parts.length+" peças · "+(z.cols*z.rows)+" compartimento(s)</strong><br>Espaço livre por compartimento: "+fmt(b.cellW)+" × "+fmt(b.cellD)+" × "+fmt(b.ih)+" mm (L × P × H).<br>"+(z.rows>1?(z.rows-1)+" divisória(s) transversal(is): "+fmt(b.iw-z.clear)+" × "+fmt(b.dh)+" mm.<br>":"")+(z.cols>1?(z.cols-1)+" divisória(s) longitudinal(is): "+fmt(b.id-z.clear)+" × "+fmt(b.dh)+" mm.<br>":"")+"Ripa: "+fmt(b.slat)+" mm · altura total aproximada: "+fmt(z.h+b.rad+z.t)+" mm.";}catch(e){q("[data-preview]").innerHTML="";q("[data-info]").textContent="⚠ "+e.message;}}
+ function trayPreview(b){const v=b.tray,p=q("[data-tray-preview]");p.hidden=!v;if(!v){p.innerHTML="";return;}const k=Math.min(260/v.W,145/v.D),X=(320-v.W*k)/2,Y=35+(145-v.D*k)/2;
+  let svg='<text x="160" y="21" text-anchor="middle" font-size="12" fill="#103347">Bandeja · vista superior (ilustrativa)</text><rect x="'+X+'" y="'+Y+'" width="'+v.W*k+'" height="'+v.D*k+'" fill="#b58c54" stroke="#79552e"/>';
+  const t=(v.W-v.IW)/2;for(let row=0;row<v.tr;row++)for(let col=0;col<v.tc;col++)svg+='<rect x="'+(X+(t+col*(v.cellW+t))*k)+'" y="'+(Y+(t+row*(v.cellD+t))*k)+'" width="'+v.cellW*k+'" height="'+v.cellD*k+'" fill="#f0d9af" stroke="#9a764a" stroke-width=".5"/>';p.innerHTML=svg;
+ }
+ function refresh(){q("[data-out]").replaceChildren();const tm=q("[data-tray-mode]").value;q("[data-tray-fields]").hidden=tm==="none";q("[data-tray-note]").hidden=tm==="none";q("[data-tray-toggle]").hidden=tm==="none"||!opened;for(const k of ["trayCols","trayRows","trayDivH"])q('[data-field="'+k+'"]').hidden=tm!=="div";q('[data-field="finger"]').hidden=q("[data-joint]").value!=="finger";for(const k of ["cols","rows","divHeight"])q('[data-field="'+k+'"]').hidden=!q("[data-div]").checked;try{const z=val(),b=chestParts(z);q("[data-preview]").innerHTML=preview(z,b);trayPreview(b);const fmt=x=>x.toFixed(2).replace(".",",");q("[data-info]").innerHTML="<strong>"+b.parts.length+" peças · "+(z.cols*z.rows)+" compartimento(s)</strong><br>Espaço livre por compartimento: "+fmt(b.cellW)+" × "+fmt(b.cellD)+" × "+fmt(b.lower)+" mm (L × P × H; altura abaixo dos apoios).<br>"+(z.rows>1?(z.rows-1)+" divisória(s) transversal(is): "+fmt(b.iw-z.clear)+" × "+fmt(b.dh)+" mm.<br>":"")+(z.cols>1?(z.cols-1)+" divisória(s) longitudinal(is): "+fmt(b.id-z.clear)+" × "+fmt(b.dh)+" mm.<br>":"")+"Ripa: "+fmt(b.slat)+" mm · altura total aproximada: "+fmt(z.h+b.rad+z.t)+" mm."+(b.tray?("<br><strong>Bandeja removível</strong><br>Externas: "+[b.tray.W,b.tray.D,b.tray.H].map(fmt).join(" × ")+" mm.<br>"+(b.tray.tc*b.tray.tr)+" compartimento(s) · espaço livre: "+[b.tray.cellW,b.tray.cellD,b.tray.IH].map(fmt).join(" × ")+" mm.<br>"+(b.tray.tr>1?(b.tray.tr-1)+" divisória(s) transversal(is): "+fmt(b.tray.IW-z.clear)+" × "+fmt(b.tray.DH)+" mm.<br>":"")+(b.tray.tc>1?(b.tray.tc-1)+" divisória(s) longitudinal(is): "+fmt(b.tray.ID-z.clear)+" × "+fmt(b.tray.DH)+" mm.<br>":"")+"2 apoios: "+fmt(b.tray.railL)+" × "+fmt(b.tray.railW)+" mm. Cole na horizontal, com a face superior a "+fmt(b.tray.baseZ-z.t)+" mm acima do fundo interno."):"");}catch(e){q("[data-preview]").innerHTML="";q("[data-tray-preview]").hidden=true;q("[data-info]").textContent="⚠ "+e.message;}}
  function svg(items,w,h){return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'mm" height="'+h+'mm" viewBox="0 0 '+w+' '+h+'"><g fill="none" stroke="#000" stroke-width="0.1">'+items.map(p=>'<g transform="translate('+p.x+' '+p.y+')'+(p.rot?' translate('+p.w+' 0) rotate(90)':'')+'"><path d="'+p.path+'"/></g>').join("")+'</g></svg>'}
  function download(data,name){const url=URL.createObjectURL(new Blob([data],{type:"image/svg+xml"})),a=document.createElement("a");a.href=url;a.download=name+".svg";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
  function button(parent,label,fn){const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=label;b.onclick=fn;parent.append(b);}
@@ -533,7 +572,8 @@ function openChest(){
   const select=document.createElement("select");select.style.cssText="width:100%;margin:12px 0;padding:9px";b.parts.forEach((p,i)=>{const o=document.createElement("option");o.value=i;o.textContent=p.name+' · '+p.w.toFixed(2)+' × '+p.h.toFixed(2)+' mm';select.append(o)});out.append(select);button(out,"Baixar peça individual",()=>{const p=b.parts[+select.value];download(svg([{...p,x:3,y:3}],p.w+6,p.h+6),"bau-peca-"+(+select.value+1));});
  }catch(e){out.textContent="⚠ "+e.message;}out.scrollIntoView({block:"start",behavior:"smooth"});};
  q("[data-plan-top]").onclick=()=>q("[data-plan]").click();q("[data-close-top]").onclick=()=>dlg.close();
- function toggle(){opened=!opened;q("[data-toggle]").textContent=opened?"Fechar tampa":"Abrir tampa";try{const z=val();q("[data-preview]").innerHTML=preview(z,chestParts(z));}catch(e){}}
+ function toggle(){opened=!opened;q("[data-toggle]").textContent=opened?"Fechar tampa":"Abrir tampa";q("[data-tray-toggle]").hidden=!opened||q("[data-tray-mode]").value==="none";try{const z=val();q("[data-preview]").innerHTML=preview(z,chestParts(z));}catch(e){}}
+ q("[data-tray-toggle]").onclick=()=>{trayVisible=!trayVisible;q("[data-tray-toggle]").textContent=trayVisible?"Retirar bandeja (prévia)":"Recolocar bandeja (prévia)";try{const z=val();q("[data-preview]").innerHTML=preview(z,chestParts(z));}catch(e){}};
  q("[data-toggle]").onclick=toggle;q("[data-preview]").onclick=toggle;dlg.addEventListener("input",e=>{if(!e.target.closest("[data-out]"))refresh()});q("[data-close]").onclick=()=>dlg.close();dlg.addEventListener("close",()=>dlg.remove(),{once:true});refresh();dlg.showModal();
 }
 const chestButton=containerButton.cloneNode(false);chestButton.removeAttribute("id");chestButton.innerHTML='<span aria-hidden="true" style="font-size:46px;width:84px;text-align:center">🧰</span><span><strong>Caixinha baú</strong><br><small>Modelo 12 · tampa curva, fecho e divisórias opcionais</small></span>';containerButton.after(chestButton);chestButton.onclick=openChest;
