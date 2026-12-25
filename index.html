@@ -14,8 +14,8 @@
  <link rel="icon" href="./icon-512.png?v=1201c" type="image/png" sizes="512x512">
  <link rel="shortcut icon" href="./icon-192.png?v=1201c" type="image/png">
 
- <meta name="description" content="Tio Urso Studio Alpha 1.3.40 — editor de estampas, mockups e orçamentos para personalizados.">
- <title>Tio Urso Studio · Alpha 1.3.40</title>
+ <meta name="description" content="Tio Urso Studio Alpha 1.3.41 — editor de estampas, mockups e orçamentos para personalizados.">
+ <title>Tio Urso Studio · Alpha 1.3.41</title>
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Oswald:wght@700&family=Montserrat:wght@700&family=Poppins:wght@700&family=Righteous&family=Bangers&family=Lobster&family=Pacifico&family=Dancing+Script:wght@700&family=Great+Vibes&family=Permanent+Marker&family=Cinzel:wght@700&family=Playfair+Display:wght@700&family=Fredoka:wght@700&family=Satisfy&family=Kalam:wght@700&family=Abril+Fatface&family=Russo+One&family=Caveat:wght@700&family=Indie+Flower&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@
  <script>setTimeout(function(){var x=document.getElementById('pwaIntro');if(x)x.remove()},8000)</script>
 
  <header class="topbar">
-   <div class="header-inner"><button id="studioBack" type="button" aria-label="Voltar à tela anterior" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="brand-symbol" aria-hidden="true"><img src="mascote-header.png?v=1180" alt=""></div><div class="brand-name"><strong>Tio Urso <span>Studio</span></strong><small>SEU ESTÚDIO CRIATIVO NO BOLSO</small></div><span class="alpha-pill">ALPHA 1.3.40</span></div>
+   <div class="header-inner"><button id="studioBack" type="button" aria-label="Voltar à tela anterior" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="brand-symbol" aria-hidden="true"><img src="mascote-header.png?v=1180" alt=""></div><div class="brand-name"><strong>Tio Urso <span>Studio</span></strong><small>SEU ESTÚDIO CRIATIVO NO BOLSO</small></div><span class="alpha-pill">ALPHA 1.3.41</span></div>
  </header>
  <div class="app-layout">
   <main class="shell">
@@ -247,13 +247,13 @@
        <div class="action-row"><button id="downloadPng" class="btn primary" type="button">⇩ Exportar PNG</button><button id="downloadPdf" class="btn" type="button">⇩ Exportar PDF</button></div><div class="notice"><strong>Para sublimação:</strong> espelhe apenas quando necessário e desative o espelhamento adicional no software de impressão. Esta Alpha não aplica perfil ICC e não garante as cores finais. Para imprimir no tamanho certo, desative “ajustar à página” no diálogo de impressão.</div>
      </section><button type="button" class="btn ghost full-cta" data-goto="editor">← Voltar ao editor</button>
    </section>
-   <footer>🐻 Tio Urso Studio • Alpha 1.3.40 experimental • Teste de impressão obrigatório</footer>
+   <footer>🐻 Tio Urso Studio • Alpha 1.3.41 experimental • Teste de impressão obrigatório</footer>
   </main>
  </div>
  <div class="sheet-overlay" id="fontOverlay" hidden><section class="sheet" role="dialog" aria-modal="true" aria-label="Galeria de fontes"><div class="sheet-head"><div><small>PERSONALIZE SEU TEXTO</small><h2>Escolher fonte</h2></div><button class="close-sheet" data-close-sheet type="button" aria-label="Fechar fontes">✕</button></div><input id="fontSearch" class="search-input" type="search" placeholder="Buscar fonte pelo nome…"><div class="font-categories"><button type="button" class="font-category active" data-font-category="Convencionais">Convencionais</button><button type="button" class="font-category" data-font-category="Divertidas">Divertidas</button><button type="button" class="font-category" data-font-category="Formais">Formais</button><button type="button" class="font-category" data-font-category="Minhas fontes">★ Minhas fontes</button></div><div id="fontGallery" class="font-gallery"></div><button type="button" class="btn full-cta" id="fontImportAction">＋ Importar fontes TTF/OTF</button><p class="sheet-note">Selecione uma ou várias fontes TTF/OTF (até 2 MB cada). Se vierem em ZIP, extraia antes. As fontes importadas ficam disponíveis neste aparelho, inclusive em novos projetos e offline. Confira a licença para uso comercial.</p></section></div>
  <div class="sheet-overlay" id="colorOverlay" hidden>
   <section class="sheet color-sheet" role="dialog" aria-modal="true" aria-labelledby="colorModalTitle">
-    <div class="sheet-head"><div><small>ESTÚDIO DE CORES · ALPHA 1.3.40</small><h2 id="colorModalTitle">Escolher cor</h2><p class="color-subtitle" id="colorTargetLabel">Personalize qualquer tonalidade</p></div><button class="close-sheet" data-close-sheet type="button" aria-label="Fechar sem aplicar">✕</button></div>
+    <div class="sheet-head"><div><small>ESTÚDIO DE CORES · ALPHA 1.3.41</small><h2 id="colorModalTitle">Escolher cor</h2><p class="color-subtitle" id="colorTargetLabel">Personalize qualquer tonalidade</p></div><button class="close-sheet" data-close-sheet type="button" aria-label="Fechar sem aplicar">✕</button></div>
     <div class="color-studio-main">
       <div class="color-sv" id="colorSvPlane" role="group" tabindex="0" aria-label="Área de cor: deslize para os lados para mudar a saturação e para cima ou baixo para ajustar a luminosidade" aria-describedby="colorSvHint"><span id="colorSvCursor" class="color-sv-cursor" aria-hidden="true"></span></div>
       <p class="color-sv-hint" id="colorSvHint">Arraste o dedo no quadrado para ajustar o tom claro, vivo ou escuro.</p>
@@ -1621,24 +1621,44 @@ function shadowFlatGrid(w,D,t,step){
  const xs=Array.from({length:nx+1},(_,i)=>i*w/nx),zs=Array.from({length:nz+1},(_,i)=>i===0?0:t+(D-t)*(i-1)/(nz-1));
  return {w,D,t,nx,nz,xs,zs,bits:new Uint8Array(nx*nz)};
 }
-function shadowFlatConnected(g,bridge,web){
- const {nx,nz,bits,xs}=g,N=bits.length,seen=new Uint8Array(N),queue=new Int32Array(N),dist=new Int32Array(N),prev=new Int32Array(N);dist.fill(-1);prev.fill(-1);
- function neighbors(p,fn){const x=p%nx,y=Math.floor(p/nx);if(x>0)fn(p-1);if(x<nx-1)fn(p+1);if(y>0)fn(p-nx);if(y<nz-1)fn(p+nx);}
- let tail=0,head=0;
- for(let i=0;i<nx;i++){const p=nx+i;if(bits[p]){seen[p]=1;queue[tail++]=p;}}
- while(head<tail){const p=queue[head++];neighbors(p,q=>{if(bits[q]&&!seen[q]){seen[q]=1;queue[tail++]=q;}});}
- // A distância até o material ligado à base orienta pontes curtas.
- for(let p=0;p<N;p++)if(seen[p])dist[p]=0;
- head=0;while(head<tail){const p=queue[head++];neighbors(p,q=>{if(dist[q]<0&&q>=nx){dist[q]=dist[p]+1;prev[q]=p;queue[tail++]=q;}});}
- let islands=0,bridges=0,removed=0,added=0;const radius=Math.max(0,Math.ceil((web/(xs[1]-xs[0])-1)/2));
- for(let p=nx;p<N;p++)if(bits[p]&&!seen[p]){
-  let a=0,b=1,best=p;queue[0]=p;seen[p]=2;
-  while(a<b){const v=queue[a++];if(dist[v]>=0&&dist[v]<dist[best])best=v;neighbors(v,q=>{if(bits[q]&&!seen[q]){seen[q]=2;queue[b++]=q;}});}
-  islands++;
-  if(bridge&&bridges<250&&dist[best]>=0){bridges++;let v=best;while(v>=nx&&dist[v]>0){const x=v%nx,y=Math.floor(v/nx);for(let j=Math.max(1,y-radius);j<=Math.min(nz-1,y+radius);j++)for(let i=Math.max(0,x-radius);i<=Math.min(nx-1,x+radius);i++){const q=i+nx*j;if(!bits[q]){bits[q]=1;seen[q]=1;added++;}}v=prev[v];}}
-  else for(let i=0;i<b;i++){if(bits[queue[i]]){bits[queue[i]]=0;removed++;}}
+function shadowFlatConnected(g,bridge,web,L){
+ const {nx,nz,bits,xs,zs}=g,N=bits.length,labels=new Int32Array(N),queue=new Int32Array(N),parts=[null];
+ const neighbors=(p,fn)=>{const x=p%nx,y=Math.floor(p/nx);if(x>0)fn(p-1);if(x<nx-1)fn(p+1);if(y>1)fn(p-nx);if(y<nz-1)fn(p+nx);};
+ // Identify each solid island once; the continuous bottom strip is component 1.
+ for(let p=nx;p<N;p++)if(bits[p]&&!labels[p]){
+  const id=parts.length;let head=0,tail=1;queue[0]=p;labels[p]=id;
+  while(head<tail){const v=queue[head++];neighbors(v,q=>{if(bits[q]&&!labels[q]){labels[q]=id;queue[tail++]=q;}});}
+  parts.push(tail);
  }
- // Resolve contatos somente por vértice: não são ligações físicas nem contornos simples.
+ const islands=parts.length-2;let bridges=0,removed=0,added=0;
+ if(bridge&&islands>0){
+  // Multi-source weighted wavefront. Prefer short connections between neighboring islands,
+  // with high cost for empty cells projecting large or unwanted shadows.
+  const owner=labels.slice(),dist=new Float64Array(N),prev=new Int32Array(N),cost=new Float32Array(N);dist.fill(Infinity);prev.fill(-1);
+  const heap=[],less=(a,b)=>a[0]<b[0]||a[0]===b[0]&&a[1]<b[1];
+  function push(v){let k=heap.length;heap.push(v);while(k>0){const p=(k-1)>>1;if(!less(v,heap[p]))break;heap[k]=heap[p];k=p;}heap[k]=v;}
+  function pop(){const a=heap[0],v=heap.pop();if(heap.length){let k=0;while(k*2+1<heap.length){let j=k*2+1;if(j+1<heap.length&&less(heap[j+1],heap[j]))j++;if(!less(heap[j],v))break;heap[k]=heap[j];k=j;}heap[k]=v;}return a;}
+  for(let p=nx;p<N;p++){
+   const j=Math.floor(p/nx),z=(zs[j]+zs[j+1])/2,mag=L/(L-z);
+   cost[p]=Math.max(.05,Math.pow(mag/4,2.5)*(.12+.88*(1-(g.cover?.[p]||0))));
+   if(labels[p])dist[p]=0;
+  }
+  // Only boundary cells need to seed the heap; all material is already at distance zero.
+  for(let p=nx;p<N;p++)if(labels[p])neighbors(p,q=>{if(!labels[q]&&cost[q]<dist[q]){dist[q]=cost[q];owner[q]=labels[p];prev[q]=p;push([dist[q],q]);}});
+  while(heap.length){const [d,p]=pop();if(d!==dist[p])continue;neighbors(p,q=>{if(labels[q])return;const nd=d+cost[q];if(nd<dist[q]){dist[q]=nd;owner[q]=owner[p];prev[q]=p;push([nd,q]);}});}
+  const edges=new Map();
+  for(let p=nx;p<N;p++)if(owner[p])neighbors(p,q=>{if(q<=p||!owner[q]||owner[q]===owner[p])return;const a=Math.min(owner[p],owner[q]),b=Math.max(owner[p],owner[q]),key=a*parts.length+b,weight=dist[p]+dist[q];const last=edges.get(key);if(!last||weight<last.weight)edges.set(key,{a,b,p,q,weight});});
+  const parent=Int32Array.from({length:parts.length},(_,i)=>i),find=x=>{while(parent[x]!==x){parent[x]=parent[parent[x]];x=parent[x];}return x;};
+  // Kruskal joins islands to each other instead of drawing a separate ray to the base.
+  const radius=Math.max(0,Math.ceil((web/(xs[1]-xs[0])-1)/2));
+  function path(p){let guard=N;while(p>=nx&&!labels[p]&&guard-->0){const x=p%nx,y=Math.floor(p/nx);for(let j=Math.max(1,y-radius);j<=Math.min(nz-1,y+radius);j++)for(let i=Math.max(0,x-radius);i<=Math.min(nx-1,x+radius);i++){const q=i+nx*j;if(!bits[q]){bits[q]=1;added++;}}p=prev[p];}}
+  for(const e of [...edges.values()].sort((a,b)=>a.weight-b.weight)){const x=find(e.a),y=find(e.b);if(x===y)continue;parent[x]=y;path(e.p);path(e.q);bridges++;if(bridges>=islands)break;}
+ }
+ // Only export material connected to the solid bottom. Unbridged islands are discarded.
+ const seen=new Uint8Array(N);let head=0,tail=0;
+ for(let p=nx;p<2*nx;p++)if(bits[p]){seen[p]=1;queue[tail++]=p;}
+ while(head<tail){const p=queue[head++];neighbors(p,q=>{if(bits[q]&&!seen[q]){seen[q]=1;queue[tail++]=q;}});}
+ for(let p=nx;p<N;p++)if(bits[p]&&!seen[p]){bits[p]=0;removed++;}
  let repaired=0;
  for(let pass=0;pass<Math.max(nx,nz);pass++){let changed=0;for(let j=1;j<nz-1;j++)for(let i=0;i<nx-1;i++){
   const p=i+nx*j,a=bits[p],b=bits[p+1],c=bits[p+nx],d=bits[p+nx+1];
@@ -1674,28 +1694,28 @@ function shadowFlatBuild(m,z){
  const parts=[],walls=[],slots=[];let stats={islands:0,bridges:0,removed:0,added:0,repaired:0};
  function add(name,w,h,cuts,engrave=[],art="",reuse=[]){parts.push({name,w,h,cuts,path:cuts.join(" "),engrave,art,reuse});}
  for(const [wallNo,[name,axis,sign,w,n]] of defs.entries()){
-  const g=shadowFlatGrid(w,D,t,step),{nx,nz,xs,zs,bits}=g,tabN=Math.max(2,Math.round(Math.min(14,w*.18)/(xs[1]-xs[0]))),tabs=[.24,.76].map(v=>{const s=Math.max(1,Math.min(nx-tabN-1,Math.round(nx*v-tabN/2)));return [s,s+tabN];});
+  const g=shadowFlatGrid(w,D,t,step),{nx,nz,xs,zs,bits}=g;g.cover=new Float32Array(bits.length);const tabN=Math.max(2,Math.round(Math.min(14,w*.18)/(xs[1]-xs[0]))),tabs=[.24,.76].map(v=>{const s=Math.max(1,Math.min(nx-tabN-1,Math.round(nx*v-tabN/2)));return [s,s+tabN];});
   for(const [s,e] of tabs){for(let i=s;i<e;i++)bits[i]=1;const x0=xs[s]-w/2,x1=xs[e]-w/2;
    if(axis==="y")slots.push(rect(W/2+x0-fit/2,H/2-sign*n-(t+fit)/2,x1-x0+fit,t+fit));
    else slots.push(rect(W/2+sign*n-(t+fit)/2,H/2-x1-fit/2,t+fit,x1-x0+fit));
   }
   for(let j=1;j<nz;j++)for(let i=0;i<nx;i++){
    const u=(xs[i]+xs[i+1])/2-w/2,z0=(zs[j]+zs[j+1])/2;
-   if(z0<t+root){bits[i+nx*j]=1;continue;}
+   if(z0<t+root){bits[i+nx*j]=1;g.cover[i+nx*j]=1;continue;}
    let hits=0,total=0;
    // Espessura real da chapa e área da célula: exige cobertura da máscara para reduzir borrões.
    for(const dn of [-t/2,0,t/2])for(const dz of [-.32,0,.32])for(const du of [-.32,.32]){
     const v=u+du*(xs[i+1]-xs[i]),zz=z0+dz*(zs[j+1]-zs[j]),k=L/(L-zz),normal=sign*(n+dn);
     if(shadowFlatSample(m,(axis==="y"?v:normal)*k,(axis==="y"?normal:v)*k))hits++;total++;
    }
-   if(hits/total>=coverage)bits[i+nx*j]=1;
+   g.cover[i+nx*j]=hits/total;if(hits/total>=coverage)bits[i+nx*j]=1;
   }
-  const st=shadowFlatConnected(g,bridge,web);for(const k of Object.keys(stats))stats[k]+=st[k];
+  const opticalBits=bits.slice();const st=shadowFlatConnected(g,bridge,web,L);for(const k of Object.keys(stats))stats[k]+=st[k];
   const loops=shadowFlatContours(g),holes=loops.filter(p=>p.area<0),reuse=[];
   for(const p of holes)if(p.xy.length===4){const xx=p.xy.map(a=>a[0]),yy=p.xy.map(a=>a[1]),x=Math.min(...xx),y=Math.min(...yy);reuse.push([x,y,Math.max(...xx)-x,Math.max(...yy)-y]);}
   const marks=Array.from({length:wallNo+1},(_,i)=>"M"+F(3+i*1.4)+" "+F(t+.6)+" V"+F(t+2));
   add("Parede "+name.toLowerCase()+" · recorte de sombra",w,D,loops.map(p=>p.path),marks,"",reuse);
-  walls.push({...g,axis,sign,n});
+  walls.push({...g,axis,sign,n,opticalBits});
  }
  const central=9.5,hd=4,wire=[W/2+9,H/2+1,10,4];
  // Chapa de fundo. O tubo metálico e o conjunto LED são externos, não peças cortadas.
@@ -1711,20 +1731,21 @@ function shadowFlatBuild(m,z){
  add("Tampa decorativa · gravação do SVG",cw,ch,[circle(cw/2,ch/2,central/2),rect(...wire2),circle(cw/2,ch/2-H*.32,hd/2),circle(cw/2,ch/2+H*.32,hd/2),rect(0,0,cw,ch)],[],art.join(" "));
  return {parts,walls,stats,W,H,t,L,D};
 }
-function shadowFlatProjection(b,m,canvas,target){
+function shadowFlatProjection(b,m,canvas,target,optical=false){
  const ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height,range=Math.max(3400,2*(Math.abs(m.x)+m.w/2+100),2*(Math.abs(m.y)+m.h/2+100)),to=(x,y)=>[W/2+x*W/range,H/2-y*H/range];
  ctx.fillStyle="#fff3cd";ctx.fillRect(0,0,W,H);ctx.fillStyle="#1d2024";
  if(target){const x0=m.x-m.w/2,y0=m.y+m.h/2;for(let j=0;j<m.ph;j++){let i=0;while(i<m.pw){if(!m.data[i+j*m.pw]){i++;continue;}const s=i++;while(i<m.pw&&m.data[i+j*m.pw])i++;const p=to(x0+s*m.w/m.pw,y0-j*m.h/m.ph);ctx.fillRect(p[0],p[1],(i-s)*m.w/m.pw*W/range,m.h/m.ph*H/range+.15);}}return range;}
  const k=b.L/(b.L-Math.min(2*b.t,b.D)),p=to(-b.W/2*k,b.H/2*k);ctx.fillRect(p[0],p[1],b.W*k*W/range,b.H*k*H/range);
  // Projeta o volume de cada segmento contínuo na parede: união dos oito vértices do prisma.
  function hull(points){points.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);const lo=[],hi=[];for(const p of points){while(lo.length>1&&cross(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p);}for(const p of [...points].reverse()){while(hi.length>1&&cross(hi[hi.length-2],hi[hi.length-1],p)<=0)hi.pop();hi.push(p);}return lo.slice(0,-1).concat(hi.slice(0,-1));}
- for(const g of b.walls){const {nx,nz,xs,zs,bits,w,n,axis,sign}=g;
+ for(const g of b.walls){const {nx,nz,xs,zs,w,n,axis,sign}=g,bits=optical?g.opticalBits:g.bits;
   for(let j=1;j<nz;j++){let i=0;while(i<nx){if(!bits[i+nx*j]){i++;continue;}const s=i++;while(i<nx&&bits[i+nx*j])i++;const vertices=[];
    for(const u of [xs[s]-w/2,xs[i]-w/2])for(const dn of [-b.t/2,b.t/2])for(const z of [zs[j],zs[j+1]]){const k=b.L/(b.L-z),v=sign*(n+dn);vertices.push(to((axis==="y"?u:v)*k,(axis==="y"?v:u)*k));}
    const ps=hull(vertices);if(ps.length){ctx.beginPath();ctx.moveTo(...ps[0]);for(const p of ps.slice(1))ctx.lineTo(...p);ctx.closePath();ctx.fill();}
   }}
  }return range;
 }
+function shadowFlatQuality(target,pred){const w=target.width,h=target.height,a=target.getContext("2d").getImageData(0,0,w,h).data,b=pred.getContext("2d").getImageData(0,0,w,h).data;let inter=0,union=0;for(let i=0;i<a.length;i+=4){const x=a[i]<140,y=b[i]<140;if(x||y)union++;if(x&&y)inter++;}return union?inter/union:0;}
 function shadowFlatSvg(items,w,h,preview){
  if(!preview)return containerV4Svg(items,w,h,"cut");
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'+items.map(p=>'<g transform="translate('+p.x+' '+p.y+')'+(p.rot?' translate('+p.w+' 0) rotate(90)':'')+'"><path d="'+p.path+'" fill="#e6c397" fill-rule="evenodd" stroke="#79552e" stroke-width=".16"/>'+(p.art?'<path d="'+p.art+'" fill="#79552e"/>':"")+p.engrave.map(d=>'<path d="'+d+'" fill="none" stroke="#087f92" stroke-width=".25"/>').join("")+'</g>').join("")+'</svg>';
@@ -1750,13 +1771,13 @@ async function shadowReadSvg(file){
 
 
 function openShadowCustom(){
- const stock=material||area,dlg=document.createElement("dialog"),F=[["W","Largura da luminária",120],["H","Altura da luminária",150],["t","Espessura real do MDF",3],["L","Centro do LED até a parede",86],["D","Profundidade das paredes",82],["size","Maior lado da sombra",1425],["x","Posição X da sombra",562.54],["y","Posição Y da sombra",428.98],["fit","Folga total dos rasgos",.15],["web","Largura mínima das pontes",1.2],["sw","Largura da chapa",stock.w],["sh","Altura da chapa",stock.d],["gap","Distância entre peças",1],["margin","Margem da chapa",2]];
+ const stock=material||area,dlg=document.createElement("dialog"),F=[["W","Largura da luminária",120],["H","Altura da luminária",150],["t","Espessura real do MDF",3],["L","Centro do LED até a parede",86],["D","Profundidade das paredes",82],["size","Maior lado da sombra",1425],["x","Posição X da sombra",562.54],["y","Posição Y da sombra",428.98],["fit","Folga total dos rasgos",.15],["web","Largura aproximada das pontes",.8],["sw","Largura da chapa",stock.w],["sh","Altura da chapa",stock.d],["gap","Distância entre peças",1],["margin","Margem da chapa",2]];
  dlg.style.cssText="width:min(660px,94vw);max-height:88vh;overflow:auto;box-sizing:border-box;border:1px solid #c7e0e6;border-radius:20px;padding:16px;background:#eaf3f6;color:#103347";dlg.setAttribute("data-shadowflat","");
- dlg.innerHTML='<style>[data-shadowflat] input[type=number],[data-shadowflat] select{width:100%;box-sizing:border-box;padding:8px;border:1px solid #b7cbd2;border-radius:8px;background:white;color:#103347}[data-shadowflat] canvas{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;background:white;border-radius:8px}[data-shadowflat] [data-out] .btn{width:100%;margin:4px 0}</style><h2>Modelo 19 · Luminária de sombra personalizada</h2><p><strong>FASE DE TESTES · corte a laser em MDF</strong></p><p>Quatro paredes planas, base com encaixes e tampa decorativa. Exportação de corte SVG e gravação PNG. Sem impressora 3D.</p><div style="display:flex;gap:6px;position:sticky;top:0;z-index:3;background:#eaf3f6;padding:8px 0"><button class="btn primary" type="button" data-gen style="flex:1">Gerar plano de corte</button><button class="btn" data-close type="button">Voltar</button></div><label style="display:block;margin:10px 0">Imagem vetorizada SVG em preto e branco<input type="file" accept=".svg,image/svg+xml" data-file style="display:block;width:100%;margin-top:6px"></label><p data-fileinfo>Ou utilize o desenho de teste.</p><button class="btn" data-demo type="button">Usar desenho de teste</button><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0">'+F.map(([k,l,v])=>'<label style="font-size:13px">'+l+' (mm)<input type="number" data-k="'+k+'" value="'+v+'" step=".01"></label>').join("")+'<label>Passo de contorno<select data-k="step"><option value=".75">0,75 mm · rápido</option><option value=".5" selected>0,5 mm · padrão</option><option value=".35">0,35 mm · detalhado</option></select></label><label>Fidelidade à máscara<select data-k="coverage"><option value=".5">50% · mais material</option><option value=".83" selected>83% · reduzir borrões</option><option value="1">100% · evitar sombra fora do desenho</option></select></label><label>Limiar preto/branco<input type="number" data-k="threshold" value="150" min="1" max="254"></label><label>Região de sombra<select data-k="invert"><option value="0">Preto</option><option value="1">Branco opaco</option></select></label></div><label style="display:block;margin:10px 0"><input type="checkbox" data-bridge checked> Unir ilhas com pontes (podem alterar a sombra)</label><label style="display:block;margin:10px 0"><input type="checkbox" data-reuse checked> Aproveitar recortes retangulares seguros</label><p data-status role="status" aria-live="polite"></p><h3>Máscara vetorial</h3><canvas width="400" height="250" data-input></canvas><h3>Sombra desejada · referência</h3><canvas width="420" height="420" data-target></canvas><h3>Sombra prevista pelas peças de MDF</h3><canvas width="420" height="420" data-preview></canvas><p data-scale></p><p><small>Simulação de fonte pontual, incluindo a espessura do MDF. Não promete reprodução exata: detalhes finos, regiões próximas ao centro, pontes e recortes podem desaparecer ou deformar. O LED real, tubo e fios podem acrescentar sombras.</small></p><div data-out></div><details open><summary><strong>Montagem experimental</strong></summary><ol><li>Corte as paredes, base e tampa. Grave a tampa e as marcas das paredes primeiro, antes de cortar, com a mesma origem e escala.</li><li>Introduza os dois dedos de cada parede nos rasgos correspondentes da base, mantendo as paredes perpendiculares à base e o lado dos dedos junto à parede. As marcas identificam: 1 traço = superior, 2 = inferior, 3 = direita, 4 = esquerda. Visto de frente para a parede, deixe as marcas no extremo esquerdo das chapas superior/inferior e no extremo inferior das laterais. As faces podem ficar voltadas para dentro ou fora conforme a orientação. Faça montagem a seco; confira a resistência de cada recorte.</li><li>Fixe a base com ancoragem adequada. A tampa decorativa é opcional e apoia sobre a base, entre as paredes. Alinhe o furo central e a passagem de fio.</li><li>Use tubo/suporte metálico externo de diâmetro compatível com o furo de 9,5 mm, fixado mecanicamente, para posicionar o centro luminoso na distância indicada. LED de emissão lateral ampla e baixa tensão, dissipação adequada e fios protegidos; não encoste LED quente no MDF. Não use chama nem ligação direta à rede elétrica.</li><li>Confira a sombra numa bancada, longe de pessoas e objetos inflamáveis. Teste kerf, fragilidade, ventilação e fixação antes de instalar.</li></ol><p>Contornos nominais, sem compensação automática do kerf. A largura das pontes é aproximada; traços originais podem ficar mais estreitos. O tubo, LED, circuito e fixadores não fazem parte do corte.</p></details><button class="btn primary" data-gen2 type="button" style="width:100%">Gerar plano de corte</button><button class="btn" data-close2 type="button">Voltar</button>';
+ dlg.innerHTML='<style>[data-shadowflat] input[type=number],[data-shadowflat] select{width:100%;box-sizing:border-box;padding:8px;border:1px solid #b7cbd2;border-radius:8px;background:white;color:#103347}[data-shadowflat] canvas{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;background:white;border-radius:8px}[data-shadowflat] [data-out] .btn{width:100%;margin:4px 0}</style><h2>Modelo 19 · Luminária de sombra personalizada</h2><p><strong>FASE DE TESTES · corte a laser em MDF</strong></p><p>Quatro paredes planas, base com encaixes e tampa decorativa. Exportação de corte SVG e gravação PNG. Sem impressora 3D.</p><div style="display:flex;gap:6px;position:sticky;top:0;z-index:3;background:#eaf3f6;padding:8px 0"><button class="btn primary" type="button" data-gen style="flex:1">Gerar plano de corte</button><button class="btn" data-close type="button">Voltar</button></div><label style="display:block;margin:10px 0">Imagem vetorizada SVG em preto e branco<input type="file" accept=".svg,image/svg+xml" data-file style="display:block;width:100%;margin-top:6px"></label><p data-fileinfo>Ou utilize o desenho de teste.</p><button class="btn" data-demo type="button">Usar desenho de teste</button><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0">'+F.map(([k,l,v])=>'<label style="font-size:13px">'+l+' (mm)<input type="number" data-k="'+k+'" value="'+v+'" step=".01"></label>').join("")+'<label>Passo de contorno<select data-k="step"><option value=".75">0,75 mm · rápido</option><option value=".5" selected>0,5 mm · padrão</option><option value=".35">0,35 mm · detalhado</option></select></label><label>Fidelidade à máscara<select data-k="coverage"><option value=".5">50% · mais material</option><option value=".83" selected>83% · reduzir borrões</option><option value="1">100% · evitar sombra fora do desenho</option></select></label><label>Limiar preto/branco<input type="number" data-k="threshold" value="150" min="1" max="254"></label><label>Região de sombra<select data-k="invert"><option value="0">Preto</option><option value="1">Branco opaco</option></select></label></div><label style="display:block;margin:10px 0"><input type="checkbox" data-bridge checked> Unir ilhas com pontes inteligentes (podem alterar a sombra)</label><label style="display:block;margin:10px 0"><input type="checkbox" data-reuse checked> Aproveitar recortes retangulares seguros</label><p data-status role="status" aria-live="polite"></p><h3>Máscara vetorial</h3><canvas width="400" height="250" data-input></canvas><h3>Sombra desejada · referência</h3><canvas width="420" height="420" data-target></canvas><h3>Projeção óptica sem pontes · apenas diagnóstico</h3><canvas width="420" height="420" data-optical></canvas><h3>Sombra prevista pelas peças de MDF</h3><canvas width="420" height="420" data-preview></canvas><p data-scale></p><p data-quality role="status" style="font-weight:600"></p><p><small>Simulação de fonte pontual, incluindo a espessura do MDF. Não promete reprodução exata: detalhes finos, regiões próximas ao centro, pontes e recortes podem desaparecer ou deformar. O LED real, tubo e fios podem acrescentar sombras.</small></p><div data-out></div><details open><summary><strong>Montagem experimental</strong></summary><ol><li>Corte as paredes, base e tampa. Grave a tampa e as marcas das paredes primeiro, antes de cortar, com a mesma origem e escala.</li><li>Introduza os dois dedos de cada parede nos rasgos correspondentes da base, mantendo as paredes perpendiculares à base e o lado dos dedos junto à parede. As marcas identificam: 1 traço = superior, 2 = inferior, 3 = direita, 4 = esquerda. Visto de frente para a parede, deixe as marcas no extremo esquerdo das chapas superior/inferior e no extremo inferior das laterais. As faces podem ficar voltadas para dentro ou fora conforme a orientação. Faça montagem a seco; confira a resistência de cada recorte.</li><li>Fixe a base com ancoragem adequada. A tampa decorativa é opcional e apoia sobre a base, entre as paredes. Alinhe o furo central e a passagem de fio.</li><li>Use tubo/suporte metálico externo de diâmetro compatível com o furo de 9,5 mm, fixado mecanicamente, para posicionar o centro luminoso na distância indicada. LED de emissão lateral ampla e baixa tensão, dissipação adequada e fios protegidos; não encoste LED quente no MDF. Não use chama nem ligação direta à rede elétrica.</li><li>Confira a sombra numa bancada, longe de pessoas e objetos inflamáveis. Teste kerf, fragilidade, ventilação e fixação antes de instalar.</li></ol><p>Contornos nominais, sem compensação automática do kerf. A largura das pontes é aproximada; traços originais podem ficar mais estreitos. O tubo, LED, circuito e fixadores não fazem parte do corte.</p></details><button class="btn primary" data-gen2 type="button" style="width:100%">Gerar plano de corte</button><button class="btn" data-close2 type="button">Voltar</button>';
  document.body.append(dlg);const q=s=>dlg.querySelector(s),field=k=>q('[data-k="'+k+'"]'),status=q("[data-status]"),out=q("[data-out]");let source=null,busy=false,revision=0;
  const save=(blob,name)=>{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);};
  const yieldUI=()=>new Promise(ok=>setTimeout(ok,25));
- function reset(){revision++;out.replaceChildren();for(const id of ["[data-preview]","[data-target]"]){const p=q(id);p.getContext("2d").clearRect(0,0,p.width,p.height);}q("[data-scale]").textContent="";}
+ function reset(){revision++;out.replaceChildren();for(const id of ["[data-preview]","[data-target]","[data-optical]"]){const p=q(id);p.getContext("2d").clearRect(0,0,p.width,p.height);}q("[data-scale]").textContent="";q("[data-quality]").textContent="";}
  function demo(){reset();const pw=384,ph=384,can=document.createElement("canvas");can.width=pw;can.height=ph;const ctx=can.getContext("2d");ctx.fillStyle="#000";ctx.beginPath();ctx.moveTo(192,330);ctx.bezierCurveTo(15,203,22,60,112,45);ctx.bezierCurveTo(157,38,187,82,192,109);ctx.bezierCurveTo(197,82,227,38,272,45);ctx.bezierCurveTo(362,60,369,203,192,330);ctx.fill();source={pw,ph,rgba:ctx.getImageData(0,0,pw,ph).data,aspect:1};q("[data-fileinfo]").textContent="Desenho de teste: coração.";drawInput();}
  function input(){if(!source)throw Error("Importe SVG ou use o desenho de teste.");const z={...Object.fromEntries(F.map(([k])=>[k,field(k).value===""?NaN:Number(field(k).value)])),step:Number(field("step").value),coverage:Number(field("coverage").value),bridge:q("[data-bridge]").checked},th=Number(field("threshold").value),inv=field("invert").value==="1";
  if(![z.size,z.x,z.y,th].every(Number.isFinite)||z.size<100||z.size>3000||Math.abs(z.x)>1600||Math.abs(z.y)>1600||th<1||th>254)throw Error("Confira tamanho (100–3000 mm), posição (±1600 mm) e limiar.");
@@ -1768,11 +1789,11 @@ function openShadowCustom(){
  async function generate(){if(busy)return;busy=true;q("[data-gen]").disabled=q("[data-gen2]").disabled=true;const rev=revision;out.replaceChildren();try{
   const {z,m}=input();if(![z.sw,z.sh,z.gap,z.margin].every(Number.isFinite)||z.sw>area.w||z.sh>area.d||z.gap<.8||z.gap>10||z.margin<1||z.margin>20)throw Error("Confira chapa, margem e distância de 0,8 a 10 mm.");
   status.textContent="Calculando quatro paredes e pontes…";await yieldUI();const b=shadowFlatBuild(m,z);if(rev!==revision)return;
-  const range=shadowFlatProjection(b,m,q("[data-target]"),true);shadowFlatProjection(b,m,q("[data-preview]"),false);q("[data-scale]").textContent="Mesma escala nas duas imagens: "+(range/1000).toFixed(2)+" × "+(range/1000).toFixed(2)+" m.";
+  const range=shadowFlatProjection(b,m,q("[data-target]"),true);shadowFlatProjection(b,m,q("[data-optical]"),false,true);shadowFlatProjection(b,m,q("[data-preview]"),false);q("[data-scale]").textContent="Mesma escala nas três imagens: "+(range/1000).toFixed(2)+" × "+(range/1000).toFixed(2)+" m.";const quality=shadowFlatQuality(q("[data-target]"),q("[data-preview]")),ideal=shadowFlatQuality(q("[data-target]"),q("[data-optical]"));q("[data-quality]").textContent="Sobreposição da sombra com o desenho: "+Math.round(quality*100)+"% · sem pontes: "+Math.round(ideal*100)+"%. "+(quality<.55?"⚠ Resultado insuficiente; não corte antes de ajustar.":"Ainda requer validação óptica e física.");q("[data-quality]").style.color=quality<.55?"#a13d20":"#103347";
   status.textContent="Organizando peças na chapa…";await yieldUI();if(rev!==revision)return;const sheets=laserNest(b.parts,z.sw,z.sh,{gap:z.gap,margin:z.margin,rotate:true,reuse:q("[data-reuse]").checked});
   status.textContent="Plano pronto · "+b.stats.islands+" ilha(s), "+b.stats.bridges+" ponte(s), "+b.stats.removed+" célula(s) removida(s), "+b.stats.repaired+" contato(s) diagonal(is) corrigido(s).";
   const label=document.createElement("p");label.textContent=sheets.length+" chapa(s) · "+b.parts.length+" peças · "+sheets.flat().filter(p=>p.nested).length+" em recortes reaproveitados. PNG e SVG na mesma origem e escala: "+z.sw+" × "+z.sh+" mm. Grave antes do corte.";out.append(label);
-  const btn=(host,label,fn)=>{const x=document.createElement("button");x.type="button";x.className="btn";x.textContent=label;x.onclick=fn;host.append(x);},svg=(items,w,h,n)=>save(new Blob([shadowFlatSvg(items,w,h,false)],{type:"image/svg+xml"}),n+".svg");
+  const btn=(host,label,fn)=>{const x=document.createElement("button");x.type="button";x.className="btn";x.textContent=label;x.onclick=fn;host.append(x);},svg=(items,w,h,n)=>{if(quality<.55&&!confirm("A sombra simulada ainda está pouco semelhante ao desenho. Baixar somente para teste?"))return;save(new Blob([shadowFlatSvg(items,w,h,false)],{type:"image/svg+xml"}),n+".svg");};
   btn(out,"Baixar simulação da sombra (PNG)",()=>q("[data-preview]").toBlob(x=>x&&save(x,"sombra-prevista-mdf.png"),"image/png"));
   sheets.forEach((items,i)=>{const sec=document.createElement("section");sec.style.cssText="background:white;border-radius:10px;margin:10px 0;padding:8px";sec.innerHTML="<strong>Chapa "+(i+1)+" · "+items.length+" peças</strong>"+shadowFlatSvg(items,z.sw,z.sh,true);sec.querySelector("svg").style.cssText="width:100%;height:auto;max-height:400px";const n="luminaria-sombra-mdf-chapa-"+(i+1)+"-"+z.sw+"x"+z.sh+"mm";btn(sec,"Baixar SVG · corte",()=>svg(items,z.sw,z.sh,n+"-corte"));if(items.some(p=>p.art||p.engrave.length))btn(sec,"Baixar PNG · gravação",()=>png(items,z.sw,z.sh,n+"-gravacao"));out.append(sec);});
   const sec=document.createElement("section");sec.innerHTML="<h3>Peças individuais</h3><select></select>";const sel=sec.querySelector("select");b.parts.forEach((p,i)=>{const o=document.createElement("option");o.value=i;o.textContent=p.name;sel.append(o);});btn(sec,"Baixar peça · SVG corte",()=>{const p=b.parts[+sel.value];svg([{...p,x:2,y:2}],p.w+4,p.h+4,"luminaria-mdf-peca-"+(+sel.value+1)+"-corte");});btn(sec,"Baixar peça · PNG gravação",()=>{const p=b.parts[+sel.value];if(!p.art&&!p.engrave.length){alert("Esta peça não tem gravação.");return;}png([{...p,x:2,y:2}],p.w+4,p.h+4,"luminaria-mdf-peca-"+(+sel.value+1)+"-gravacao");});out.append(sec);laserPriceAttach(out,sheets,z.sw,z.sh,z.t);
