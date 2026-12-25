@@ -14,8 +14,8 @@
  <link rel="icon" href="./icon-512.png?v=1201c" type="image/png" sizes="512x512">
  <link rel="shortcut icon" href="./icon-192.png?v=1201c" type="image/png">
 
- <meta name="description" content="Tio Urso Studio Alpha 1.3.38 — editor de estampas, mockups e orçamentos para personalizados.">
- <title>Tio Urso Studio · Alpha 1.3.38</title>
+ <meta name="description" content="Tio Urso Studio Alpha 1.3.39 — editor de estampas, mockups e orçamentos para personalizados.">
+ <title>Tio Urso Studio · Alpha 1.3.39</title>
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Oswald:wght@700&family=Montserrat:wght@700&family=Poppins:wght@700&family=Righteous&family=Bangers&family=Lobster&family=Pacifico&family=Dancing+Script:wght@700&family=Great+Vibes&family=Permanent+Marker&family=Cinzel:wght@700&family=Playfair+Display:wght@700&family=Fredoka:wght@700&family=Satisfy&family=Kalam:wght@700&family=Abril+Fatface&family=Russo+One&family=Caveat:wght@700&family=Indie+Flower&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@
  <script>setTimeout(function(){var x=document.getElementById('pwaIntro');if(x)x.remove()},8000)</script>
 
  <header class="topbar">
-   <div class="header-inner"><button id="studioBack" type="button" aria-label="Voltar à tela anterior" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="brand-symbol" aria-hidden="true"><img src="mascote-header.png?v=1180" alt=""></div><div class="brand-name"><strong>Tio Urso <span>Studio</span></strong><small>SEU ESTÚDIO CRIATIVO NO BOLSO</small></div><span class="alpha-pill">ALPHA 1.3.38</span></div>
+   <div class="header-inner"><button id="studioBack" type="button" aria-label="Voltar à tela anterior" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="brand-symbol" aria-hidden="true"><img src="mascote-header.png?v=1180" alt=""></div><div class="brand-name"><strong>Tio Urso <span>Studio</span></strong><small>SEU ESTÚDIO CRIATIVO NO BOLSO</small></div><span class="alpha-pill">ALPHA 1.3.39</span></div>
  </header>
  <div class="app-layout">
   <main class="shell">
@@ -247,13 +247,13 @@
        <div class="action-row"><button id="downloadPng" class="btn primary" type="button">⇩ Exportar PNG</button><button id="downloadPdf" class="btn" type="button">⇩ Exportar PDF</button></div><div class="notice"><strong>Para sublimação:</strong> espelhe apenas quando necessário e desative o espelhamento adicional no software de impressão. Esta Alpha não aplica perfil ICC e não garante as cores finais. Para imprimir no tamanho certo, desative “ajustar à página” no diálogo de impressão.</div>
      </section><button type="button" class="btn ghost full-cta" data-goto="editor">← Voltar ao editor</button>
    </section>
-   <footer>🐻 Tio Urso Studio • Alpha 1.3.38 experimental • Teste de impressão obrigatório</footer>
+   <footer>🐻 Tio Urso Studio • Alpha 1.3.39 experimental • Teste de impressão obrigatório</footer>
   </main>
  </div>
  <div class="sheet-overlay" id="fontOverlay" hidden><section class="sheet" role="dialog" aria-modal="true" aria-label="Galeria de fontes"><div class="sheet-head"><div><small>PERSONALIZE SEU TEXTO</small><h2>Escolher fonte</h2></div><button class="close-sheet" data-close-sheet type="button" aria-label="Fechar fontes">✕</button></div><input id="fontSearch" class="search-input" type="search" placeholder="Buscar fonte pelo nome…"><div class="font-categories"><button type="button" class="font-category active" data-font-category="Convencionais">Convencionais</button><button type="button" class="font-category" data-font-category="Divertidas">Divertidas</button><button type="button" class="font-category" data-font-category="Formais">Formais</button><button type="button" class="font-category" data-font-category="Minhas fontes">★ Minhas fontes</button></div><div id="fontGallery" class="font-gallery"></div><button type="button" class="btn full-cta" id="fontImportAction">＋ Importar fontes TTF/OTF</button><p class="sheet-note">Selecione uma ou várias fontes TTF/OTF (até 2 MB cada). Se vierem em ZIP, extraia antes. As fontes importadas ficam disponíveis neste aparelho, inclusive em novos projetos e offline. Confira a licença para uso comercial.</p></section></div>
  <div class="sheet-overlay" id="colorOverlay" hidden>
   <section class="sheet color-sheet" role="dialog" aria-modal="true" aria-labelledby="colorModalTitle">
-    <div class="sheet-head"><div><small>ESTÚDIO DE CORES · ALPHA 1.3.38</small><h2 id="colorModalTitle">Escolher cor</h2><p class="color-subtitle" id="colorTargetLabel">Personalize qualquer tonalidade</p></div><button class="close-sheet" data-close-sheet type="button" aria-label="Fechar sem aplicar">✕</button></div>
+    <div class="sheet-head"><div><small>ESTÚDIO DE CORES · ALPHA 1.3.39</small><h2 id="colorModalTitle">Escolher cor</h2><p class="color-subtitle" id="colorTargetLabel">Personalize qualquer tonalidade</p></div><button class="close-sheet" data-close-sheet type="button" aria-label="Fechar sem aplicar">✕</button></div>
     <div class="color-studio-main">
       <div class="color-sv" id="colorSvPlane" role="group" tabindex="0" aria-label="Área de cor: deslize para os lados para mudar a saturação e para cima ou baixo para ajustar a luminosidade" aria-describedby="colorSvHint"><span id="colorSvCursor" class="color-sv-cursor" aria-hidden="true"></span></div>
       <p class="color-sv-hint" id="colorSvHint">Arraste o dedo no quadrado para ajustar o tom claro, vivo ou escuro.</p>
@@ -1609,6 +1609,157 @@ function openCradleU(){
 }
 function cradleUButton(){const b=containerButton.cloneNode(false);b.innerHTML='<span aria-hidden="true" style="display:grid;place-items:center;width:76px;height:76px;flex-shrink:0;background:#fff;border-radius:8px;color:#79552e;font-size:34px">⊏</span><span><strong>Suporte de parede — Berço em U</strong><br><small>Modelo 18 · encaixe lateral · protótipo sem foto</small></span>';b.onclick=openCradleU;return b;}
 
-const lampButton=faithLampButton(),squareMagButton=squareToolButton("magnet"),squareMirrorButton=squareToolButton("mirror");const cradleButton=cradleUButton();const libraryAnchor=document.createElement("div");modelButton.before(libraryAnchor);laserCatalog=createLaserCatalog([modelButton,g("laserLidOpen"),g("laserSlideOpen"),hingeButton,orgButton,customButton,drawerButton,personalDrawerButton,stackButton,stairButton,containerButton,chestButton,deskButton,paperButton,lampButton,squareMagButton,squareMirrorButton,cradleButton],[[1,"Caixa básica","boxes","begin","caixa aberta fechada"],[2,"Caixa com tampa","boxes","begin","tampa removível"],[3,"Caixa com tampa deslizante","boxes","middle","tampa corrediça"],[4,"Caixa com dobradiça integrada","boxes","advanced","articulação pivô"],[5,"Caixa organizadora / Expositor","organizers","begin","linhas colunas nichos"],[6,"Organizador personalizado","organizers","middle","nichos independentes"],[7,"Organizador com gavetas","organizers","middle","gavetas removíveis"],[8,"Organizador personalizado com gavetas","organizers","advanced","nichos independentes gavetas"],[9,"Organizador empilhável","organizers","middle","módulos independentes"],[10,"Expositor em escada","displays","middle","painel estoque degraus"],[11,"Container modular","displays","advanced","carrinhos miniaturas colecionáveis cunha acetato frente removível padrão tio urso"],[12,"Caixinha baú","boxes","advanced","tampa curva cadeado fecho dobradiça"],[13,"Organizador multifuncional","office","advanced","marcadores canetas gaveta"],[14,"Organizador de documentos","office","advanced","papel A3 A4 A5 bandeja patrulha maria da penha"],[15,"Luminária da Fé","lamps","advanced","cruz sombra Cristo LED protótipo"],[16,"Esquadro magnético","tools","begin","ímã sanduíche 90 graus alinhamento"],[17,"Esquadro para espelhos","tools","begin","vidro apoio suspenso magnético recuo"],[18,"Suporte de parede — Berço em U","tools","middle","projetor suporte parede base encaixe lateral dedos quatro furos cruz"]]);libraryAnchor.replaceWith(laserCatalog.host);
+const lampButton=faithLampButton(),squareMagButton=squareToolButton("magnet"),squareMirrorButton=squareToolButton("mirror");
+/* Modelo 19 · Luminária de sombra personalizada — motor próprio experimental.
+   Projeção por raios de um emissor pontual; geometria em grade volumétrica, em mm. */
+function shadowGrid(w,h,d,step,inside){
+ const nx=Math.ceil(w/step),ny=Math.ceil(h/step),nz=Math.ceil(d/step),dx=w/nx,dy=h/ny,dz=d/nz,N=nx*ny*nz;
+ if(N>6500000)throw Error("Grade muito grande para o celular. Aumente a resolução em mm.");
+ const bits=new Uint8Array(N),index=(i,j,k)=>i+nx*(j+ny*k);
+ for(let k=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)if(inside((i+.5)*dx-w/2,(j+.5)*dy-h/2,(k+.5)*dz,i,j,k))bits[index(i,j,k)]=1;
+ return {w,h,d,nx,ny,nz,dx,dy,dz,bits,index};
+}
+function shadowMaskSample(mask,x,y){
+ const i=Math.floor((x-mask.x)/mask.w*mask.pw+mask.pw/2),j=Math.floor(mask.ph/2-(y-mask.y)/mask.h*mask.ph);
+ if(i<0||j<0||i>=mask.pw||j>=mask.ph)return false;
+ return mask.data[i+j*mask.pw]===1;
+}
+function shadowComponents(g,bridge){
+ const {nx,ny,nz,bits,index}=g,N=bits.length,plane=nx*ny,seen=new Uint8Array(N),queue=new Int32Array(N);
+ let islands=0,removed=0,bridges=0;
+ const ring=(i,j)=>Math.abs((i+.5)*g.dx-g.w/2)>=g.w/2-3||Math.abs((j+.5)*g.dy-g.h/2)>=g.h/2-3;
+ const visit=(s,mark)=>{let head=0,tail=1;queue[0]=s;seen[s]=mark;let low=s;
+  while(head<tail){const p=queue[head++],i=p%nx,j=Math.floor(p/nx)%ny,k=Math.floor(p/plane);if(p<low)low=p;
+   const push=q=>{if(bits[q]&&!seen[q]){seen[q]=mark;queue[tail++]=q;}};
+   if(i>0)push(p-1);if(i<nx-1)push(p+1);if(j>0)push(p-nx);if(j<ny-1)push(p+nx);if(k>0)push(p-plane);if(k<nz-1)push(p+plane);
+  }return {tail,low};};
+ for(let p=0;p<plane;p++)if(bits[p]&&!seen[p])visit(p,1);
+ for(let p=plane;p<N;p++)if(bits[p]&&!seen[p]){
+  const {tail,low}=visit(p,2);islands++;
+  if(bridge&&bridges<150){const i=low%nx,j=Math.floor(low/nx)%ny,k=Math.floor(low/plane);
+   for(let yy=Math.max(0,j-1);yy<=Math.min(ny-1,j+1);yy++)for(let xx=Math.max(0,i-1);xx<=Math.min(nx-1,i+1);xx++)if(ring(xx,yy))for(let zz=0;zz<=k;zz++){const q=index(xx,yy,zz);bits[q]=1;seen[q]=1;}
+   bridges++;
+  }else{for(let j=0;j<tail;j++)bits[queue[j]]=0;removed+=tail;}
+ }
+ return {islands,bridges,removed};
+}
+function shadowWall(mask,z){
+ const led=86,wall=shadowGrid(120,150,82,z.step,(x,y,h)=>{
+  if(Math.abs(x)<57&&Math.abs(y)<72)return false;
+  if(h<20)return true; // cinta traseira contínua para encaixar a caixa
+  const f=led/(led-h);
+  return shadowMaskSample(mask,x*f,y*f);
+ });
+ const stats=shadowComponents(wall,z.bridge);return {wall,...stats};
+}
+// Cada face exposta vira dois triângulos orientados para fora. Verificação de incidência das arestas.
+function shadowSTL(g,name){
+ const {nx,ny,nz,dx,dy,dz,w,h,bits,index}=g,plane=nx*ny,V=(nx+1)*(ny+1)*(nz+1),edges=new Map();
+ const defs=[
+  [-1,0,0,[[0,0,0],[0,0,1],[0,1,1],[0,1,0]]],
+  [1,0,0,[[1,0,0],[1,1,0],[1,1,1],[1,0,1]]],
+  [0,-1,0,[[0,0,0],[1,0,0],[1,0,1],[0,0,1]]],
+  [0,1,0,[[0,1,0],[0,1,1],[1,1,1],[1,1,0]]],
+  [0,0,-1,[[0,0,0],[0,1,0],[1,1,0],[1,0,0]]],
+  [0,0,1,[[0,0,1],[1,0,1],[1,1,1],[0,1,1]]]
+ ];
+ function exposed(fn){for(let k=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){if(!bits[index(i,j,k)])continue;for(const d of defs){const x=i+d[0],y=j+d[1],z=k+d[2];if(x>=0&&x<nx&&y>=0&&y<ny&&z>=0&&z<nz&&bits[index(x,y,z)])continue;fn(i,j,k,d);}}}
+ let faces=0;exposed(()=>faces++);if(!faces)throw Error("Peça vazia: "+name);
+ if(faces>650000)throw Error("Malha muito pesada. Use passo maior (mm).");
+ const bytes=new Uint8Array(84+faces*100),view=new DataView(bytes.buffer);for(let i=0;i<Math.min(name.length,80);i++)bytes[i]=name.charCodeAt(i)&255;view.setUint32(80,faces*2,true);
+ let at=84;
+ const vertId=(i,j,k)=>i+(nx+1)*(j+(ny+1)*k);
+ exposed((i,j,k,d)=>{
+  const vs=d[3].map(([a,b,c])=>[i+a,j+b,k+c]);const ids=vs.map(p=>vertId(...p));
+  for(let q=0;q<4;q++){const A=ids[q],B=ids[(q+1)%4],key=Math.min(A,B)*V+Math.max(A,B);edges.set(key,(edges.get(key)||0)+1);}
+  for(const tri of [[0,1,2],[0,2,3]]){for(let q=0;q<3;q++){view.setFloat32(at,d[q],true);at+=4;}for(const q of tri){const p=vs[q];for(const v of [p[0]*dx-w/2,p[1]*dy-h/2,p[2]*dz]){view.setFloat32(at,v,true);at+=4;}}view.setUint16(at,0,true);at+=2;}
+ });
+ let bad=0;for(const n of edges.values())if(n!==2)bad++;
+ return {bytes,triangles:faces*2,bad};
+}
+function shadowParts(mask,z,wall){
+ // Caixa própria, com fundo, abertura lateral para fio e apoio central; tampa separada.
+ const grid=(w,h,d,s,fn)=>shadowGrid(w,h,d,s,fn);
+ const box=()=>grid(113.6,143.6,20,.8,(x,y,k)=>{
+  const hole=x>53&&Math.abs(y)<7&&k>4&&k<13;
+  if(hole)return false;
+  if(k<3)return true;
+  if(Math.abs(x)>53.8||Math.abs(y)>68.8)return true;
+  const rad=Math.hypot(x,y);return k<8&&rad>=4.9&&rad<=7.8&&!(x>0&&Math.abs(y)<2.3);
+ });
+ const tube=()=>grid(9,9,76.15,.4,(x,y)=>Math.hypot(x,y)<=4.5&&Math.hypot(x,y)>=2.1);
+ const ring=(height)=>grid(11.1,11.1,height,.35,(x,y)=>Math.hypot(x,y)<=5.55&&Math.hypot(x,y)>=2.25);
+ const lid=()=>grid(113.4,143.4,3,.75,(x,y,k)=>{
+  if(Math.hypot(x,y)<5.4)return false;
+  if(k<2)return true;
+  return shadowMaskSample({...mask,x:0,y:0,w:mask.w/Math.max(mask.w/103,mask.h/133),h:mask.h/Math.max(mask.w/103,mask.h/133)},x,y);
+ });
+ return [
+  ["01-caixa-aberta.stl",box],["02-paredes-personalizadas.stl",()=>wall],["03-tubo-do-led.stl",tube],["04-arruela-de-apoio.stl",()=>ring(3.2)],["05-arruela-superior.stl",()=>ring(2)],["06-tampa-em-relevo.stl",lid]
+ ];
+}
+function shadowPreview(canvas,g){
+ const ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height,range=3400,L=86,img=ctx.createImageData(W,H),{nx,ny,nz,dx,dy,dz,bits,index}=g;
+ const hit=(x,y,z)=>{const i=Math.floor((x+60)/dx),j=Math.floor((y+75)/dy),k=Math.floor(z/dz);return i>=0&&i<nx&&j>=0&&j<ny&&k>=0&&k<nz&&bits[index(i,j,k)];};
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+  const x=(i+.5-W/2)*range/W,y=(H/2-j-.5)*range/H,m=Math.max(Math.abs(x)/60,Math.abs(y)/75),n=Math.max(Math.abs(x)/57,Math.abs(y)/72);
+  let dark=m<=1; // sombra aproximada da caixa central
+  if(!dark&&n>0){const a=Math.max(0,1/n),b=Math.min(1,1/m);if(b>=a){const steps=Math.max(2,Math.ceil((b-a)*Math.max(Math.abs(x),Math.abs(y),L)/Math.min(dx,dy,dz)*2));for(let k=0;k<=steps;k++){const u=a+(b-a)*k/steps;if(hit(x*u,y*u,L*(1-u))){dark=true;break;}}}}
+  const p=4*(i+W*j);img.data[p]=dark?26:255;img.data[p+1]=dark?28:245;img.data[p+2]=dark?32:210;img.data[p+3]=255;
+ }
+ ctx.putImageData(img,0,0);
+}
+function shadowZip(files){
+ const enc=new TextEncoder(),table=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let b=0;b<8;b++)c=(c&1)?0xedb88320^(c>>>1):c>>>1;table[i]=c>>>0;}
+ const crc=a=>{let c=0xffffffff;for(const b of a)c=table[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0;};
+ const local=[],central=[];let offset=0,cs=0;
+ for(const [name,data] of files){const n=enc.encode(name),v=crc(data),head=new Uint8Array(30+n.length),a=new DataView(head.buffer);a.setUint32(0,0x04034b50,true);a.setUint16(4,20,true);a.setUint16(6,0x800,true);a.setUint32(14,v,true);a.setUint32(18,data.length,true);a.setUint32(22,data.length,true);a.setUint16(26,n.length,true);head.set(n,30);
+  const cent=new Uint8Array(46+n.length),b=new DataView(cent.buffer);b.setUint32(0,0x02014b50,true);b.setUint16(4,20,true);b.setUint16(6,20,true);b.setUint16(8,0x800,true);b.setUint32(16,v,true);b.setUint32(20,data.length,true);b.setUint32(24,data.length,true);b.setUint16(28,n.length,true);b.setUint32(42,offset,true);cent.set(n,46);local.push(head,data);central.push(cent);offset+=head.length+data.length;cs+=cent.length;
+ }
+ const tail=new Uint8Array(22),e=new DataView(tail.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,offset,true);return new Blob([...local,...central,tail],{type:"application/zip"});
+}
+async function shadowReadSvg(file){
+ if(!file||file.size>5*1024*1024)throw Error("Selecione SVG de até 5 MB.");
+ const raw=await file.text(),doc=new DOMParser().parseFromString(raw,"image/svg+xml"),root=doc.documentElement;
+ if(root.localName!=="svg"||doc.querySelector("parsererror")||doc.doctype)throw Error("SVG inválido.");
+ if(doc.querySelector("script,foreignObject,iframe,image,animate,animateTransform,set,filter,style")||/javascript:|@import|url\s*\(\s*['"]?(?!#)/i.test(raw))throw Error("Use SVG vetorial simples, sem imagens incorporadas, filtros, estilos CSS ou recursos externos.");
+ for(const el of doc.querySelectorAll("*"))for(const a of el.attributes){if(/^on/i.test(a.name)||(/(?:^|:)href$/i.test(a.name)&&!a.value.startsWith("#")))throw Error("Referência externa não permitida.");}
+ const vb=(root.getAttribute("viewBox")||"").trim().split(/[\s,]+/).map(Number);let w,h;
+ if(vb.length===4&&vb.every(Number.isFinite)&&vb[2]>0&&vb[3]>0){w=vb[2];h=vb[3];}else{w=parseFloat(root.getAttribute("width"));h=parseFloat(root.getAttribute("height"));if(!(w>0&&h>0))throw Error("SVG precisa de viewBox ou dimensões.");root.setAttribute("viewBox","0 0 "+w+" "+h);}
+ const s=1024/Math.max(w,h),pw=Math.max(1,Math.round(w*s)),ph=Math.max(1,Math.round(h*s));root.setAttribute("width",pw);root.setAttribute("height",ph);
+ const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(root)],{type:"image/svg+xml"}));
+ try{const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(Error("Não foi possível renderizar o SVG."));im.src=u;});const canvas=document.createElement("canvas");canvas.width=pw;canvas.height=ph;const ctx=canvas.getContext("2d");ctx.drawImage(im,0,0,pw,ph);return {pw,ph,rgba:ctx.getImageData(0,0,pw,ph).data,aspect:w/h};}finally{URL.revokeObjectURL(u);}
+}
+function openShadowCustom(){
+ const dlg=document.createElement("dialog");dlg.style.cssText="width:min(660px,94vw);max-height:90vh;overflow:auto;box-sizing:border-box;border:1px solid #c7e0e6;border-radius:20px;padding:16px;background:#eaf3f6;color:#103347";dlg.setAttribute("data-shadowcustom","");
+ dlg.innerHTML='<style>[data-shadowcustom] input[type=number],[data-shadowcustom] select{width:100%;box-sizing:border-box;padding:8px;border:1px solid #b7cbd2;border-radius:8px;background:white;color:#103347}[data-shadowcustom] canvas{display:block;width:100%;height:auto;max-height:330px;object-fit:contain;background:white;border-radius:8px}[data-shadowcustom] [data-out] .btn{width:100%;margin:4px 0}</style><h2>Modelo 19 · Luminária de sombra personalizada</h2><p><strong>FASE DE TESTES · impressão 3D (STL)</strong></p><p>Motor próprio de projeção inversa, sem serviços externos. Corpo nominal 120 × 150 mm; centro luminoso a 86 mm da parede. Não é conversão exata do modelo de referência e não é um projeto de corte MDF.</p><div style="display:flex;gap:6px;position:sticky;top:0;z-index:3;background:#eaf3f6;padding:8px 0"><button class="btn primary" type="button" data-gen style="flex:1">Gerar protótipo</button><button class="btn" data-close type="button">Voltar</button></div><label style="display:block;margin:10px 0">Imagem vetorizada SVG em preto e branco<input type="file" accept=".svg,image/svg+xml" data-file style="display:block;width:100%;margin-top:6px"></label><p data-fileinfo>Ou utilize o desenho de teste.</p><button class="btn" data-demo type="button">Usar desenho de teste</button><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0"><label>Maior lado da sombra (mm)<input type="number" data-k="size" value="1425" step="25"></label><label>Deslocamento X (mm)<input type="number" data-k="x" value="600" step="25"></label><label>Deslocamento Y (mm)<input type="number" data-k="y" value="400" step="25"></label><label>Passo da malha (mm)<select data-k="step"><option value="1.5">1,5 · rápido</option><option value="1" selected>1 · padrão</option><option value=".75">0,75 · mais detalhe</option></select></label><label>Limiar preto/branco<input type="number" data-k="threshold" value="150" min="1" max="254"></label><label>Região de sombra<select data-k="invert"><option value="0">Preto</option><option value="1">Branco opaco</option></select></label></div><label style="display:block;margin:10px 0"><input type="checkbox" data-bridge checked> Tentar unir ilhas por pontes verticais (alteram a sombra)</label><p data-status role="status" aria-live="polite"></p><h3>Máscara vetorial</h3><canvas width="400" height="250" data-input></canvas><h3>Projeção estimada na parede · 3,4 × 3,4 m</h3><canvas width="420" height="420" data-preview></canvas><p><small>Prévia geométrica de luz pontual. Não simula tamanho do emissor, difusão, intensidade, caixa completa ou todos os acessórios. A sombra da estrutura e a área central são inevitáveis; ajuste a posição do SVG.</small></p><div data-out></div><details open><summary><strong>Montagem experimental e segurança</strong></summary><p>As seis peças são geometrias novas, aproximadas. Caixa com abertura de fio, paredes de 3 mm nominais, tubo com canal, duas arruelas e tampa em relevo. A cinta traseira das paredes encaixa sobre a caixa; a tampa apoia sobre a caixa, e o tubo entra no apoio central. O LED de emissão lateral precisa de adaptação mecânica independente, com centro a 86 mm da parede. Teste as folgas, o alinhamento e a resistência em retalhos. Nenhum LED, circuito, dissipador ou suporte de parede está incluído.</p><p>Use apenas LED de baixa tensão com fonte adequada e dissipação conforme o fabricante; mantenha fios protegidos e não permita aquecimento do plástico. Não conecte à rede elétrica diretamente. Não use chama. Não instale sobre pessoas sem validar a fixação. Confira balanços, suportes de impressão, componentes desconectados e reparo de malha no fatiador. Não há exportação 3MF nem prévia 3D nesta fase.</p></details><button class="btn" data-close2 type="button">Voltar</button>';
+ document.body.append(dlg);const q=s=>dlg.querySelector(s),field=k=>q('[data-k="'+k+'"]'),status=q("[data-status]"),out=q("[data-out]");let source=null,generated=null,busy=false,revision=0;
+ const save=(blob,name)=>{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);};
+ const yieldUI=()=>new Promise(ok=>setTimeout(ok,25));
+ function reset(){revision++;generated=null;out.replaceChildren();const p=q("[data-preview]");p.getContext("2d").clearRect(0,0,p.width,p.height);}
+ function demo(){reset();const pw=512,ph=512,can=document.createElement("canvas");can.width=pw;can.height=ph;const ctx=can.getContext("2d");ctx.fillStyle="#000";ctx.beginPath();ctx.moveTo(256,440);ctx.bezierCurveTo(20,270,30,80,150,60);ctx.bezierCurveTo(210,50,250,110,256,145);ctx.bezierCurveTo(262,110,302,50,362,60);ctx.bezierCurveTo(482,80,492,270,256,440);ctx.fill();source={pw,ph,rgba:ctx.getImageData(0,0,pw,ph).data,aspect:1};q("[data-fileinfo]").textContent="Desenho de teste: coração.";drawInput();}
+ function mask(){if(!source)throw Error("Importe um SVG ou use o desenho de teste.");const size=Number(field("size").value),x=Number(field("x").value),y=Number(field("y").value),step=Number(field("step").value),th=Number(field("threshold").value),inv=field("invert").value==="1";
+ if(![size,x,y,step,th].every(Number.isFinite)||size<100||size>3000||Math.abs(x)>1600||Math.abs(y)>1600||th<1||th>254)throw Error("Confira tamanho (100–3000 mm), posição (±1600 mm) e limiar.");
+ const {pw,ph,rgba,aspect}=source,w=aspect>=1?size:size*aspect,h=aspect>=1?size/aspect:size,data=new Uint8Array(pw*ph);let count=0;for(let i=0;i<data.length;i++){const k=i*4,L=.2126*rgba[k]+.7152*rgba[k+1]+.0722*rgba[k+2];if(rgba[k+3]>=128&&(inv?L>=th:L<th)){data[i]=1;count++;}}if(!count)throw Error("Nenhuma região de sombra. Confira limiar e inversão.");return {mask:{pw,ph,w,h,x,y,data},step,bridge:q("[data-bridge]").checked};}
+ function drawInput(){try{const m=mask().mask,c=q("[data-input]"),ctx=c.getContext("2d"),tmp=document.createElement("canvas");tmp.width=m.pw;tmp.height=m.ph;const t=tmp.getContext("2d"),im=t.createImageData(m.pw,m.ph);for(let i=0;i<m.data.length;i++){const v=m.data[i]?0:255;im.data.set([v,v,v,255],i*4);}t.putImageData(im,0,0);ctx.fillStyle="white";ctx.fillRect(0,0,c.width,c.height);const s=Math.min(c.width/m.pw,c.height/m.ph);ctx.drawImage(tmp,(c.width-m.pw*s)/2,(c.height-m.ph*s)/2,m.pw*s,m.ph*s);status.textContent="Máscara pronta. Gere o protótipo para calcular as paredes.";}catch(e){status.textContent=e.message;}}
+ async function run(fn){if(busy)return;busy=true;q("[data-gen]").disabled=true;try{await yieldUI();await fn();}catch(e){status.textContent="⚠ "+e.message;}finally{busy=false;q("[data-gen]").disabled=false;}}
+ q("[data-file]").onchange=async()=>{if(busy)return;reset();const rev=revision;source=null;try{const v=await shadowReadSvg(q("[data-file]").files[0]);if(rev!==revision)return;source=v;q("[data-fileinfo]").textContent=q("[data-file]").files[0].name;drawInput();}catch(e){status.textContent="⚠ "+e.message;}};
+ q("[data-demo]").onclick=()=>{if(!busy)demo();};dlg.addEventListener("input",e=>{if(e.target.matches('[data-k],[data-bridge]')){reset();if(source)drawInput();}});
+ q("[data-gen]").onclick=()=>run(async()=>{
+  const z=mask(),rev=revision;status.textContent="Calculando paredes e conectividade…";await yieldUI();const res=shadowWall(z.mask,z);if(rev!==revision)return;shadowPreview(q("[data-preview]"),res.wall);const specs=shadowParts(z.mask,z,res.wall);generated={res,specs};out.replaceChildren();
+  status.textContent="Protótipo gerado · "+res.islands+" ilha(s) detectada(s), "+res.bridges+" tentativa(s) de ponte, "+res.removed+" células isoladas removidas. Validação de arestas ocorre na exportação.";
+  const btn=(label,fn)=>{const b=document.createElement("button");b.className="btn";b.type="button";b.textContent=label;b.onclick=fn;out.append(b);};
+  btn("Baixar prévia da sombra (PNG)",()=>q("[data-preview]").toBlob(b=>b&&save(b,"sombra-previa.png"),"image/png"));
+  for(const [name,make] of specs)btn("Baixar "+name.replace(/^\d+-/,""),()=>run(async()=>{if(!generated||rev!==revision)return;status.textContent="Gerando "+name+"…";await yieldUI();const m=shadowSTL(make(),name);if(rev!==revision)return;status.textContent=name+" · "+m.triangles+" triângulos · "+m.bad+" arestas com incidência irregular. "+(m.bad?"Repare no fatiador antes de imprimir.":"Ainda requer inspeção no fatiador.");save(new Blob([m.bytes],{type:"model/stl"}),name);}));
+  btn("Baixar projeto completo · ZIP com 6 STL",()=>run(async()=>{if(!generated||rev!==revision)return;const files=[],notes=[];for(const [name,make] of specs){status.textContent="Preparando "+name+"…";await yieldUI();if(rev!==revision)return;const m=shadowSTL(make(),name);files.push([name,m.bytes]);notes.push(name+": "+m.triangles+" triângulos, "+m.bad+" arestas irregulares.");}
+   const note="Tio Urso Studio - Modelo 19 - FASE DE TESTES\nDimensões nominais: 120 x 150 mm. Centro LED: 86 mm da parede.\nGeometrias próprias em grade; não são réplicas nem possuem capacidade estrutural validada.\nCaixa: 113,6 x 143,6 x 20 mm; tampa apoia no topo; paredes com cinta traseira de 20 mm; tubo no apoio central. Ajuste LED lateral, dissipador, cabos e fixação externa. Confira encaixes e repare malhas no fatiador. Nunca use chama ou conexão direta à rede elétrica.\nIlhas: "+res.islands+"; tentativas de ponte: "+res.bridges+"; células removidas: "+res.removed+".\n"+notes.join("\n");
+   files.push(["LEIA-ME.txt",new TextEncoder().encode(note)]);save(shadowZip(files),"tio-urso-luminaria-sombra-teste.zip");status.textContent="ZIP gerado. "+notes.filter(n=>!/,\s*0 arestas/.test(n)).length+" peça(s) com arestas irregulares; confira o LEIA-ME e o fatiador.";
+  }));
+ });
+ q("[data-close]").onclick=q("[data-close2]").onclick=()=>{revision++;dlg.close();};dlg.addEventListener("close",()=>{revision++;dlg.remove();},{once:true});demo();dlg.showModal();
+}
+function shadowCustomButton(){const b=document.createElement("button");b.type="button";b.className="laser-model";b.style.display="flex";b.innerHTML='<span aria-hidden="true" style="display:grid;place-items:center;width:76px;height:76px;flex-shrink:0;background:#fff2ce;border-radius:8px;font-size:36px">☀</span><span><strong>Luminária de sombra personalizada</strong><br><small>Modelo 19 · FASE DE TESTES · SVG para STL</small></span>';b.onclick=openShadowCustom;return b;}
+
+const cradleButton=cradleUButton();const shadowButton=shadowCustomButton();const libraryAnchor=document.createElement("div");modelButton.before(libraryAnchor);laserCatalog=createLaserCatalog([modelButton,g("laserLidOpen"),g("laserSlideOpen"),hingeButton,orgButton,customButton,drawerButton,personalDrawerButton,stackButton,stairButton,containerButton,chestButton,deskButton,paperButton,lampButton,squareMagButton,squareMirrorButton,cradleButton,shadowButton],[[1,"Caixa básica","boxes","begin","caixa aberta fechada"],[2,"Caixa com tampa","boxes","begin","tampa removível"],[3,"Caixa com tampa deslizante","boxes","middle","tampa corrediça"],[4,"Caixa com dobradiça integrada","boxes","advanced","articulação pivô"],[5,"Caixa organizadora / Expositor","organizers","begin","linhas colunas nichos"],[6,"Organizador personalizado","organizers","middle","nichos independentes"],[7,"Organizador com gavetas","organizers","middle","gavetas removíveis"],[8,"Organizador personalizado com gavetas","organizers","advanced","nichos independentes gavetas"],[9,"Organizador empilhável","organizers","middle","módulos independentes"],[10,"Expositor em escada","displays","middle","painel estoque degraus"],[11,"Container modular","displays","advanced","carrinhos miniaturas colecionáveis cunha acetato frente removível padrão tio urso"],[12,"Caixinha baú","boxes","advanced","tampa curva cadeado fecho dobradiça"],[13,"Organizador multifuncional","office","advanced","marcadores canetas gaveta"],[14,"Organizador de documentos","office","advanced","papel A3 A4 A5 bandeja patrulha maria da penha"],[15,"Luminária da Fé","lamps","advanced","cruz sombra Cristo LED protótipo"],[16,"Esquadro magnético","tools","begin","ímã sanduíche 90 graus alinhamento"],[17,"Esquadro para espelhos","tools","begin","vidro apoio suspenso magnético recuo"],[18,"Suporte de parede — Berço em U","tools","middle","projetor suporte parede base encaixe lateral dedos quatro furos cruz"],[19,"Luminária de sombra personalizada","lamps","advanced","fase de testes SVG STL impressão 3D sombra foto retrato logotipo LED"]]);libraryAnchor.replaceWith(laserCatalog.host);
 g("galleryLaserOpen").onclick=()=>{galleryRoute=true;resetBasicMenu();library(false,true)};g("studioLaserOpen").addEventListener("click",()=>{galleryRoute=false});const saveBar=document.createElement("div");saveBar.style.cssText="margin:16px 0;display:grid;gap:8px";const saveGallery=projectButton("Salvar na galeria",()=>library(true));saveGallery.className="btn primary";saveBar.append(saveGallery,projectStatus);panel.append(saveBar);resetBasicMenu();["lbW","lbD","lbH","lbT","lbFinger","lbBolt","lbNutW","lbNutT","lbBoltL","lbLidH","lbLidGap"].forEach(id=>g(id).addEventListener("input",draw))})();</script></body>
 </html>
