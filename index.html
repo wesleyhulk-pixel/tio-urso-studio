@@ -1845,7 +1845,7 @@ function challengeBox(z){
  const sy=t+Math.min(12,C/4),entry=rect((A-slot)/2,sy-slotGap/2,slot,slotGap);
  if(sy-slotGap/2<t+2||sy+slotGap/2>D-t-2)throw Error("A abertura precisa manter margem na tampa.");
  const parts=[],add=(name,w,h,outer,holes=[],art=null)=>{const cuts=[...holes,outer];parts.push({name,w,h,cuts,path:cuts.join(" "),engrave:[],art});};
- const cols=Math.ceil(Math.sqrt(z.count)),rows=Math.ceil(z.count/cols),pad=2*r+t+3,head=30,foot=12,cellW=(W-2*pad)/cols,cellH=(H-head-foot)/rows;
+ const cols=Math.ceil(Math.sqrt(z.count)),rows=Math.ceil(z.count/cols),pad=2*r+t+3,head=r+t+24,foot=Math.max(12,r+t+6),cellW=(W-2*pad)/cols,cellH=(H-head-foot)/rows;
  if(cellW<(z.mode==="free"?11:9)||cellH<(z.mode==="free"?9:7)||head<r+t+4||foot<r+t+3)throw Error("A face é pequena para os campos. Aumente largura/altura ou reduza campos por face.");
  const art=k=>({values:a.values[k],mode:z.mode,title:(z.title||"COFRE DO DESAFIO").slice(0,80),name:(z.name||"").slice(0,80),phrase:(z.phrase||(z.mode==="free"?"Só abra quando estiver cheio!":"Não abra antes de atingir a meta!")).slice(0,100),goal:a.total,face:k+1,faces:a.faces,cols,rows,pad,head,foot,cellW,cellH});
  const gap=Math.max(18,slotGap*2+5),run=C-gap,drop=Math.min(28,B/3),rampLen=Math.hypot(run,drop),angle=Math.atan2(drop,run),rampW=innerW-.4;
@@ -1866,11 +1866,11 @@ function challengeArt(p){
  const a=p.art;if(!a)return [];
  const items=[],line=(x,y,w,h)=>items.push({kind:"rect",x,y,w,h}),label=(x,y,s,size,bold=false,max=p.originalW||p.w)=>items.push({kind:"text",x,y,s:String(s),size,bold,max});
  const W=p.originalW||p.w,H=p.originalH||p.h,fmt=v=>v.toLocaleString("pt-BR");
- label(W/2,13,a.title,5,true,W-2*a.pad);
- label(W/2,20,a.mode==="goal"?"META R$ "+fmt(a.goal):"SEM META · DESAFIO LIVRE",4.5,true,W-2*a.pad);
- label(W/2,26,[a.name,a.faces>1?"FACE "+a.face+"/"+a.faces:""].filter(Boolean).join(" · "),3,false,W-2*a.pad);
+ label(W/2,a.head-17,a.title,5,true,W-2*a.pad);
+ label(W/2,a.head-10,a.mode==="goal"?"META R$ "+fmt(a.goal):"SEM META · DESAFIO LIVRE",4.5,true,W-2*a.pad);
+ label(W/2,a.head-4,[a.name,a.faces>1?"FACE "+a.face+"/"+a.faces:""].filter(Boolean).join(" · "),3,false,W-2*a.pad);
  a.values.forEach((v,i)=>{const x=a.pad+i%a.cols*a.cellW,y=a.head+Math.floor(i/a.cols)*a.cellH;line(x+.35,y+.35,a.cellW-.7,a.cellH-.7);if(v!==null)label(x+a.cellW/2,y+a.cellH/2,fmt(v),Math.min(3.9,a.cellH*.43),false,a.cellW-2);});
- label(W/2,H-7,a.phrase,3.1,true,W-2*a.pad);return items;
+ label(W/2,H-a.foot+3,a.phrase,3.1,true,W-2*a.pad);return items;
 }
 function challengePreview(items,w,h){
  const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[ch]));
